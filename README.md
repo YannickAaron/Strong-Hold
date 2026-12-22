@@ -50,6 +50,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Release history
 
+**[0.25.3](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.3) · Troop selection.** Quick clicks and trackpad taps keep their original position when you move away. Fast selection boxes keep both corners, even if you press, drag and release within one frame.
+
 **[0.25.2](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.2) · Report a problem.** [Record a short log](#report-a-problem-on-mac) for gameplay, performance, LAN, loading, sound or controls. Share it privately or draft a GitHub issue.
 
 **[0.25.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.0) · King of the Hill.** Two ways up the fort, allied reinforcements and a compact scoreboard. LAN outposts stop recruiting at your army limit. Everyone in the match needs 0.25.0.
@@ -67,6 +69,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.3](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.3) | 22 Dec 2026 | **Troop selection.** Quick clicks and fast drags keep their positions with SH1 and modern controls. **Edge scrolling on Mac.** Push Map Scrolling recognizes fractional positions along the top and left edges of Retina displays and continues when Lock Cursor to Window moves the pointer back inside. The optional recorder includes more detail about mouse timing and cursor locking. |
 | [0.25.2](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.2) | 22 Dec 2026 | **Report a Problem** in Extras and Help adds broader diagnostics, periodic saves and an optional GitHub issue draft. |
 | [0.25.1](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.1) | 22 Dec 2026 | **Input diagnostics on Mac.** Press Cmd+Shift+I to record or save a local log. Cmd+Shift+B marks a problem. Controls are unchanged. |
 | [0.25.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.0) | 22 Dec 2026 | **King of the Hill: the scoreboard.** See who is king, your score in gold and how long each side still needs to hold the hill uncontested to win. A separate 20-second timer tracks the takeover of the fort. Use − and + to switch between the compact and full scoreboard. **Getting onto the hill.** Stone markers show the scoring area. Forts have two usable staircases and clear approaches, away from starting keeps. If there is no safe site for a fort, fight for the marked ground instead. **AI lords.** Allies coordinate reinforcements, leave troops at home and move sooner when the hill is empty or a rival is close to winning. **Fix: multiplayer outposts.** All your outposts now share your army limit, including guards and siege crews. They stop recruiting at the limit and can replace losses. **Everyone in a LAN game needs 0.25.0.** Update together before joining. |
