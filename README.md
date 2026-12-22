@@ -50,6 +50,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Release history
 
+**[0.25.4](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.4) · Quick building and drag selection.** The first map click uses the building you just picked, even before the preview appears. Fast selection boxes stay visible briefly so you can see what you selected.
+
 **[0.25.3](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.3) · Troop selection.** Quick clicks and trackpad taps keep their original position when you move away. Fast selection boxes keep both corners, even if you press, drag and release within one frame.
 
 **[0.25.2](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.2) · Report a problem.** [Record a short log](#report-a-problem-on-mac) for gameplay, performance, LAN, loading, sound or controls. Share it privately or draft a GitHub issue.
@@ -69,6 +71,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.4](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.4) | 22 Dec 2026 | Fixed missed first placements and invisible fast selection boxes. Mac diagnostics now record both actions. |
 | [0.25.3](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.3) | 22 Dec 2026 | **Troop selection.** Quick clicks and fast drags keep their positions with SH1 and modern controls. **Edge scrolling on Mac.** Push Map Scrolling recognizes fractional positions along the top and left edges of Retina displays and continues when Lock Cursor to Window moves the pointer back inside. The optional recorder includes more detail about mouse timing and cursor locking. |
 | [0.25.2](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.2) | 22 Dec 2026 | **Report a Problem** in Extras and Help adds broader diagnostics, periodic saves and an optional GitHub issue draft. |
 | [0.25.1](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.1) | 22 Dec 2026 | **Input diagnostics on Mac.** Press Cmd+Shift+I to record or save a local log. Cmd+Shift+B marks a problem. Controls are unchanged. |
