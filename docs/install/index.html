@@ -98,9 +98,10 @@
         <p>LAN hosting and joining use UDP port 47777 for discovery and TCP 47778 for play.</p>
       </details>
       <details id="input-logs">
-        <summary>Optional mouse and trackpad logs</summary>
-        <p>Press <strong>Cmd+Shift+I</strong> in a game to begin. Press <strong>Cmd+Shift+B</strong> after a problem, then <strong>Cmd+Shift+I</strong> to stop and show the log in Finder. Recording also stops when you quit, after two minutes or at about 16 MiB. Use Help → Show Latest Input Log in Finder to find it later.</p>
-        <p>The app saves <code>Strong Hold Input … .log</code> in <code>~/Library/Logs</code>. It uses sysctl to read the Mac model and macOS version and build. It records display and control settings, pointer activity in the game window, modifier and scroll states, timing, game coordinates and troop selections. It captures no typed text or screenshots. Nothing is uploaded automatically. Review the file before sharing it and delete it whenever you like.</p>
+        <summary>Optional diagnostic logs and GitHub reports</summary>
+        <p>Choose <strong>Extras → Report a Problem</strong> or press <strong>Cmd+Shift+I</strong> in a game. Mark the problem with <strong>Cmd+Shift+B</strong>, then press <strong>Cmd+Shift+I</strong> to finish. Recording also stops when you quit, after two minutes or at about 16 MiB. Use Help → Show Latest Diagnostic Log to find it later.</p>
+        <p>The app saves <code>Strong Hold Diagnostics … .log</code> in <code>~/Library/Logs</code>. It uses sysctl to read the Mac model, CPU, memory size and macOS version and build. The log includes graphics, sound and control settings, game-window pointer events, modifier and scroll states, actions, game state, loading, timing and LAN connection quality. It excludes chat, player names, network addresses, typed text and screenshots. You can delete the file at any time.</p>
+        <p>Recording stays local. Choose <strong>Show in Finder</strong> to review or share privately. Choosing <strong>Draft GitHub Issue</strong> sends the version, recording duration, event counts, completion status and mark times to GitHub in the form URL. To attach the log, drag it into the form yourself. GitHub issues and attachments are public.</p>
       </details>
       <details>
         <summary>Files, saves and uninstalling</summary>
