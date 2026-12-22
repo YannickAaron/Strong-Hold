@@ -18,13 +18,13 @@ The original music, familiar lords and one more mission before bed.</p>
 
 ## King of the Hill
 
-[![King of the Hill preview: red troops have captured the fort](docs/img/hill.jpg)](https://yannickaaron.github.io/Strong-Hold/#hill)
+[![King of the Hill: red troops have captured the fort](docs/img/hill.jpg)](https://yannickaaron.github.io/Strong-Hold/#hill)
 
 In a skirmish or LAN lobby, click **Mode → King of the Hill**. Drive the guards out and hold the ring. Your team earns **one point per game second** while you’re alone. One enemy inside stops the clock. Hold for **20 seconds** to claim the fort and put your archers above the fight. First to 180, 300 or 600 wins.
 
 **[▶ Watch the fort change hands](https://yannickaaron.github.io/Strong-Hold/img/hill.mp4) · [▶ Watch the Rat take the hill](https://yannickaaron.github.io/Strong-Hold/img/hill-ai.mp4) · [See the mode picker](docs/img/hill-mode.jpg)**
 
-The mode is playable now. The footage previews the updated scoreboard and AI.
+Look for your score in gold. **Hold to win** shows how long you still need to control the hill uncontested. Use **−** to shrink the scoreboard and **+** to expand it.
 
 ## Multiplayer built for a long siege
 
@@ -50,6 +50,8 @@ The mode is playable now. The footage previews the updated scoreboard and AI.
 
 ## Release history
 
+**[0.25.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.0) · King of the Hill.** Two ways up the fort, allied reinforcements and a compact scoreboard. LAN outposts stop recruiting at your army limit. Everyone in the match needs 0.25.0.
+
 **[0.24.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.24.0) · LAN feels quicker.** See buildings as you place them, check ping per player and select troops with a quick tap. Everyone in the match needs to update together.
 
 **0.23.0–0.23.1 · Hear the German voices.** [Switch languages](https://yannickaaron.github.io/Strong-Hold/install/#language) in Player Settings and download the matching speech and text. Free Build lets you place your keep again.
@@ -63,6 +65,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.0) | 22 Dec 2026 | **King of the Hill: the scoreboard.** See who is king, your score in gold and how long each side still needs to hold the hill uncontested to win. A separate 20-second timer tracks the takeover of the fort. Use − and + to switch between the compact and full scoreboard. **Getting onto the hill.** Stone markers show the scoring area. Forts have two usable staircases and clear approaches, away from starting keeps. If there is no safe site for a fort, fight for the marked ground instead. **AI lords.** Allies coordinate reinforcements, leave troops at home and move sooner when the hill is empty or a rival is close to winning. **Fix: multiplayer outposts.** All your outposts now share your army limit, including guards and siege crews. They stop recruiting at the limit and can replace losses. **Everyone in a LAN game needs 0.25.0.** Update together before joining. |
 | [0.24.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.24.0) | 21 Dec 2026 | **Multiplayer: your ping.** A LAN game shows your ping at the top centre (green under 80 ms, yellow under 200 ms, red above). Hover over it for the ping of each player you are connected to and the input delay. **Multiplayer: buildings show at once.** A building you place appears on your screen right away instead of after the network delay, and orders take effect a little sooner. **Fix: selecting troops.** Quick clicks and trackpad taps on troops now select them every time. **Fix: multiplayer lobby.** A player who joins while the host is in another menu (picking a saved game, Options) now gets in and shows in the host's list, and the other players' map list scrolls to the map the host picks. **Fix: sound.** Streams, waterfalls, fire and the sea play at their proper level (a stream was about 12 times too loud), and a busy screen no longer piles up endless sound effects: 20 at once, like the original. **Fix: scrolling up with the mouse.** The map keeps scrolling when the mouse rests on the top edge of the screen. **Everyone in a multiplayer game needs 0.24.0:** it can't play together with older versions. |
 | [0.23.1](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.23.1) | 16 Dec 2026 | **German voice.** German now downloads the game's own texts *and* spoken lines: pick German in Options > Player Settings > Language, then "Download the game files in this language" (or a fresh install with German gets them automatically). Fix: Free Build no longer gets stuck on "Place a keep to site your castle" — the Keeps button opens while the game asks for your first keep, then locks again. |
 | [0.23.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.23.0) | 15 Dec 2026 | New: **German** — pick it in Options > Player Settings > Language (the app's menus and its own texts translate right away; the game's own texts need the game in German, set in Steam, and the spoken lines stay English). Fixes to match the original: clicking a good in the Stockpile or Armoury opens the Marketplace on it; walling in your keep says "The Keep is complete" and shows the keep icon; the stance buttons get tooltips and the white border follows your troops' real stance; the attack-here torch ring disappears on deselect; cancelling a Mangonel or Ballista clears its preview; houses and good things cycle their styles; clicking a worker shows its portrait; and the fire and attack-alert markers draw again. |
