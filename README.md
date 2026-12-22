@@ -50,6 +50,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Release history
 
+**[0.25.1](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.1) · Mouse and trackpad diagnostics.** If troop selection or scrolling fails, [record the problem](#report-a-mouse-or-trackpad-problem) and share a short log.
+
 **[0.25.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.0) · King of the Hill.** Two ways up the fort, allied reinforcements and a compact scoreboard. LAN outposts stop recruiting at your army limit. Everyone in the match needs 0.25.0.
 
 **[0.24.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.24.0) · LAN feels quicker.** See buildings as you place them, check ping per player and select troops with a quick tap. Everyone in the match needs to update together.
@@ -65,6 +67,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.1](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.1) | 22 Dec 2026 | **Input diagnostics on Mac.** Press Cmd+Shift+I to record or save a local log. Cmd+Shift+B marks a problem. Controls are unchanged. |
 | [0.25.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.0) | 22 Dec 2026 | **King of the Hill: the scoreboard.** See who is king, your score in gold and how long each side still needs to hold the hill uncontested to win. A separate 20-second timer tracks the takeover of the fort. Use − and + to switch between the compact and full scoreboard. **Getting onto the hill.** Stone markers show the scoring area. Forts have two usable staircases and clear approaches, away from starting keeps. If there is no safe site for a fort, fight for the marked ground instead. **AI lords.** Allies coordinate reinforcements, leave troops at home and move sooner when the hill is empty or a rival is close to winning. **Fix: multiplayer outposts.** All your outposts now share your army limit, including guards and siege crews. They stop recruiting at the limit and can replace losses. **Everyone in a LAN game needs 0.25.0.** Update together before joining. |
 | [0.24.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.24.0) | 21 Dec 2026 | **Multiplayer: your ping.** A LAN game shows your ping at the top centre (green under 80 ms, yellow under 200 ms, red above). Hover over it for the ping of each player you are connected to and the input delay. **Multiplayer: buildings show at once.** A building you place appears on your screen right away instead of after the network delay, and orders take effect a little sooner. **Fix: selecting troops.** Quick clicks and trackpad taps on troops now select them every time. **Fix: multiplayer lobby.** A player who joins while the host is in another menu (picking a saved game, Options) now gets in and shows in the host's list, and the other players' map list scrolls to the map the host picks. **Fix: sound.** Streams, waterfalls, fire and the sea play at their proper level (a stream was about 12 times too loud), and a busy screen no longer piles up endless sound effects: 20 at once, like the original. **Fix: scrolling up with the mouse.** The map keeps scrolling when the mouse rests on the top edge of the screen. **Everyone in a multiplayer game needs 0.24.0:** it can't play together with older versions. |
 | [0.23.1](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.23.1) | 16 Dec 2026 | **German voice.** German now downloads the game's own texts *and* spoken lines: pick German in Options > Player Settings > Language, then "Download the game files in this language" (or a fresh install with German gets them automatically). Fix: Free Build no longer gets stuck on "Place a keep to site your castle" — the Keeps button opens while the game asks for your first keep, then locks again. |
@@ -117,6 +120,15 @@ Something wrong? [Open an issue](https://github.com/YannickAaron/Strong-Hold/iss
 `~/Library/Logs/Strong Hold.log`.
 
 </details>
+
+## Report a mouse or trackpad problem
+
+1. In a game press **Cmd+Shift+I** (Help → Record Input Diagnostics). Look for **REC: Input**.
+2. Reproduce the problem and press **Cmd+Shift+B** right after each failure.
+3. Press **Cmd+Shift+I** again. Finder selects the log. To find it later, use **Help → Show Latest Input Log in Finder**.
+4. Review the file before sharing. If you [open a public issue](https://github.com/YannickAaron/Strong-Hold/issues), include what happened at each mark and whether you used a mouse or trackpad.
+
+Recording is optional and saves locally. [What the input log contains](https://yannickaaron.github.io/Strong-Hold/install/#input-logs)
 
 ## Behind the port
 
