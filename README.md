@@ -1,116 +1,65 @@
-<p align="center"><img src="docs/img/icon.png" width="128" alt="App icon: a sand-stone tower with a crimson pennant"></p>
-
 <h1 align="center">Strong Hold</h1>
+<p align="center"><b>Stronghold Crusader: Definitive Edition, native on Apple Silicon.</b><br>
+The original music, familiar lords and one more mission before bed.</p>
 
-<p align="center"><b>A native Mac engine for Stronghold Crusader: Definitive Edition.</b><br>
-No Windows, no CrossOver: open the app, sign in to Steam once, play.</p>
+<p align="center"><a href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg"><b>Download for Mac</b></a> · <a href="https://yannickaaron.github.io/Strong-Hold/install/">Install &amp; Steam guide</a> · <a href="https://yannickaaron.github.io/Strong-Hold/install/#language">Switch languages</a> · <a href="https://yannickaaron.github.io/Strong-Hold/ios/">iPhone &amp; iPad</a> · <a href="https://yannickaaron.github.io/Strong-Hold/">Website &amp; videos</a></p>
 
-<p align="center"><a href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg"><b>Download for Mac</b></a> · <a href="https://yannickaaron.github.io/Strong-Hold/ios/">iPhone &amp; iPad</a> · <a href="https://yannickaaron.github.io/Strong-Hold/">Website</a> · <a href="https://github.com/YannickAaron/Strong-Hold-source">Source code</a></p>
+[![A walled castle overlooking the sea, running in Strong Hold on Mac](docs/img/castle.jpg)](https://yannickaaron.github.io/Strong-Hold/#video)
 
-![A skirmish on Crater Lake running in the native engine](docs/img/game.jpg)
+**Free, unofficial fan port.** You need an M1 or newer Mac, macOS 12+, about 9.5 GB free and your own [Definitive Edition on Steam](https://store.steampowered.com/app/3024040/). Use an existing installation or sign in to Steam during setup. No Windows, CrossOver or Mac Steam client required.
 
-**Built in Rust, native on Apple Silicon.** The original game is a Unity front end driving a Windows-only
-simulation library. This project rebuilds that simulation from scratch in Rust and draws it with Metal: no Windows,
-no CrossOver, no emulation. Your castles, your economy and the lords you fight run as native code, checked tick by
-tick against the original.
+## What carries over 1:1
 
-| 120 fps | 12× fast-forward | ~1 s | 41 MB |
-|:---:|:---:|:---:|:---:|
-| steady frame rate | about 500 ticks a second (normal: 40) | to load a save | download, engine only |
+| [![Crusader Trail map](docs/img/trail.jpg)](docs/img/trail.jpg) | [![Armies and siege towers on the march](docs/img/siege.jpg)](docs/img/siege.jpg) | [![The coat of arms editor](docs/img/arms.jpg)](docs/img/arms.jpg) |
+|---|---|---|
+| **The Trail.** Classic, Extreme, Sands of Time, ranks and custom trails. Return to the historical campaigns with their story pages. | **The battle.** The same troop orders, stances, rally flags, hotkeys and rival lords. Play skirmishes with Advanced Options or build in peace in Free Build. | **Your castle.** Your colours and shield, the scribe, reports, market, original voices, music and lord videos. Earn all 40 achievements locally. |
 
-[▶ Watch it run](https://yannickaaron.github.io/Strong-Hold/#video) · measured on an M1 Max
+[▶ Watch castle life on Mac](https://yannickaaron.github.io/Strong-Hold/#video) · The simulation is checked against the original as development continues.
 
-## You need
+## King of the Hill
 
-- A Mac with Apple Silicon (M1 or newer), macOS 12 or newer
-- [Stronghold Crusader: Definitive Edition](https://store.steampowered.com/app/3024040/) on your Steam account
-- About 9.5 GB of free disk space
-- Optional: the Steam app on your phone, to sign in by scanning a code
+[![King of the Hill preview: red troops have captured the fort](docs/img/hill.jpg)](https://yannickaaron.github.io/Strong-Hold/#hill)
 
-## Install
+In a skirmish or LAN lobby, click **Mode → King of the Hill**. Drive the guards out and hold the ring. Your team earns **one point per game second** while you’re alone. One enemy inside stops the clock. Hold for **20 seconds** to claim the fort and put your archers above the fight. First to 180, 300 or 600 wins.
 
-1. [Download the app](https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg) (always the newest version; older ones: [Releases](https://github.com/YannickAaron/Strong-Hold/releases)).
-2. Open it and drag **Strong Hold** into Applications.
-3. The first time only, because the app isn't notarized by Apple yet:
-   - macOS 14: right-click the app and choose **Open**.
-   - macOS 15 or newer: open it once, then go to System Settings › Privacy & Security and click **Open Anyway**.
-4. Follow the setup window. Afterwards the app opens straight to the main menu.
+**[▶ Watch the fort change hands](https://yannickaaron.github.io/Strong-Hold/img/hill.mp4) · [▶ Watch the Rat take the hill](https://yannickaaron.github.io/Strong-Hold/img/hill-ai.mp4) · [See the mode picker](docs/img/hill-mode.jpg)**
 
-## First start
+The mode is playable now. The footage previews the updated scoreboard and AI.
 
-The app brings the engine, not the game. The first time you open it, a setup window gets the graphics, sounds, maps
-and videos from **your own copy** of the game, once:
+## Multiplayer built for a long siege
 
-| | |
+| [![Two-player game with ping and new houses](docs/img/lan.jpg)](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4) | [![Four co-op trails](docs/img/coop.jpg)](docs/img/coop.jpg) |
 |---|---|
-| ![Setup before the download](docs/img/setup-steam.jpg) | **Check, then sign in to Steam.** Setup checks for a Steam account that owns the game, about 9.5 GB free and an internet connection. Then scan a code with the Steam app on your phone, or use your user name, password and Steam Guard code. The Steam app for Mac doesn't need to be installed. |
-| ![Setup with a copy found](docs/img/setup.jpg) | **Already on this Mac?** A copy of the game found on the Mac (for example in CrossOver) is used directly: one click, no download. |
-| ![Setup preparing the assets](docs/img/setup-progress.jpg) | **Download and prepare.** Your copy downloads (about 6.2 GB), then its assets are prepared for the native engine in a few minutes. |
+| **[▶ See LAN play](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4)** · Buildings show up immediately. Hover over your ping to check each connection. | **Fight side by side.** Play co-op trails, chat privately or by team, send insults and change speed or pause for everyone. |
 
-Your Steam sign-in goes to Steam through Valve's open-source DepotDownloader, which the app carries. Your password is
-passed to it once and never saved. The game's files go to `~/Library/Application Support/Strong Hold`.
-
-## What the app does on your Mac
-
-**Internet: three things, nothing else.**
-1. **Updates**, from GitHub only. Once a day and when you press Check for updates in Extras, the app asks for the latest
-   release and the lists of published custom lords and maps. It sends only the app's version (GitHub sees your IP
-   address, like any website). It downloads only when you click Update (the new app, ~13 MB) or Get / Update on a lord
-   or a map, and installs
-   nothing whose SHA-256 differs from the one GitHub lists for that file.
-2. **Steam**, only when you choose to download the game: Valve's open-source DepotDownloader signs in and downloads from
-   Steam. The password you type goes to it once, through its input: never saved, never written to the log, never on a
-   command line.
-3. **LAN games**, only when you host or join: your local network (UDP port 47777 to find games, TCP 47778 to play).
-
-**No telemetry**, no analytics, no ads, no account of ours.
-
-**Files:** the app writes only to `~/Library/Application Support/Strong Hold` (your copy of the game, the prepared
-assets, settings, saves, maps, imported lords) and `~/Library/Logs/Strong Hold.log`, and, when you click Update, its
-own app: the new version goes next to it, and Restart to update swaps the two. A copy of the game in CrossOver is only read
-(its saves show up in Load Game too, and can't be deleted from here), and so is its CustomLords folder; a lord's .zip you import is only read. DepotDownloader (.NET) may leave an empty `IsolatedStorage` folder next to ours. To
-uninstall, drag the app to the Bin and delete those folders.
-
-**Other programs** it starts: DepotDownloader (Steam download), macOS's `curl` (update check and downloads), `shasum`
-(checking them), `tar`, `hdiutil`, `ditto` and `codesign` (unpacking and checking an update), `open` (when you click to
-show a folder or the releases page, and to start the updated app), `date` (once, for your time zone on the save list).
-
-**Check it yourself:** the [source code](https://github.com/YannickAaron/Strong-Hold-source) of everything above (all of the app except the simulation, which has
-no network or file code), and every release's SHA-256 and VirusTotal scan.
-
-## What it supports
-
-| | |
-|---|---|
-| **Single player** | Skirmish against AI lords (Advanced Skirmish Options, Extreme, King of the Hill, your own lords from the game's CustomLords folder), the historical campaigns with story pages, the Crusader Trail with Sands of Time, ranks, Customize, Skirmish Masters and custom trails, the tutorial, Free Build with events and powers |
-| **Multiplayer** | Local network (LAN) games, King of the Hill, co-op Crusader Trail, chat to chosen players or teams, insults, pause, game speed for everyone, multiplayer saves |
-| **Map Editor** | Shape the land (heights, ground types, water, trees, rocks, animals), place keeps, buildings, walls and troops, starting goods; your maps play in Custom Skirmish and Sandbox |
-| **Your lord** | Player name, colour and coat of arms editor, shown on troops, flags, lobby, trails and score screens |
-| **The game's own feel** | Original music, speech, advisor and lord videos, win/lose videos, in-game Help pages, score screens with graphs, reports, building panels, market trading, tooltips, the original hotkeys |
-| **On the Mac** | Native Metal at 120 fps, 12× fast-forward, menu bar, trackpad zoom and rotate, full screen / borderless / windowed, saves in your Library, updates itself in two clicks (and your custom lords) |
-
-The port is in active development; parts of the simulation are still being checked against the original.
-Not yet: online multiplayer (Steam), Intel Macs.
+- Host or join on the same local network. Custom maps travel with the lobby. Spectators can join a running game without taking a player slot.
+- Drop out and rejoin. If the host leaves, another player takes over. Save the match and finish it another evening.
+- Use the **same version** on every Mac. Steam matchmaking isn’t supported.
 
 ## Beyond the original
 
-A fan port can add what the original never had. Everything here lives outside the simulation, which stays byte for
-byte the original's, so saves, replays and LAN games stay exact. Rule changes are opt-in.
-
-| | |
+| [![Lord David](docs/lord-david/poster.jpg)](https://yannickaaron.github.io/Strong-Hold/lord-david/) | [![Competitive Start and the optional Sassanid Knight](docs/img/rules.jpg)](docs/img/rules.jpg) |
 |---|---|
-| **Custom lords** | AI lords from a .zip with their own face, voice, castles, story video and reactions to the battle; Lord David von Lindschied is the first, and published lords install and update from Extras |
-| **Extended rules** | An opt-in lobby switch for new units and rules; first in: the Sassanid Knight (a lancer whose first blow after a six-tile charge strikes twice as hard) and the Sassanid Stable; classic games untouched; custom lords such as Lord David play the same with it on or off |
-| **Modes and lobby** | King of the Hill (short, normal, long), a clear game mode picker, Competitive Start, custom maps that travel to everyone in a LAN game, a Maps catalog in Extras |
-| **Controls** | Click one unit out of a group, filter a selection by troop type, rally points by a flag per troop type or the number keys, add to a group, select all of a type, more hotkeys, units on an even clock when the Mac is busy |
-| **Sturdier multiplayer** | A new host takes over when the host leaves, the host checks every message before it reaches the game, a frozen peer no longer freezes everyone, dropped players rejoin, spectators follow along |
-| **Tools** | Replays of every game, a frame trace and judder score for tuning, an in-app updater, a simulation proven tick by tick against the original engine |
+| **[Meet Lord David von Lindschied](https://yannickaaron.github.io/Strong-Hold/lord-david/)** · Get custom lords and maps in Extras or import a lord from ZIP. Lords can bring their own castles, voices, stories and reactions. | **Pick your rules.** Extended adds the Sassanid Stable and a knight whose first hit after a six-tile charge does double damage. Competitive Start gives each human 100 wood, 100 bread and no gold. |
+
+- **Command your army.** Pull one soldier from a group, filter by troop type and send reinforcements to separate rally flags.
+- **Watch the turning point.** Save solo and LAN replays, seek through the battle and check the graphs with F3.
+- **Make your own battlefield.** Shape terrain in the Map Editor, place keeps and troops, then play the map in Custom Skirmish or Sandbox.
+- **Play on Mac.** Trackpad zoom and rotation, windowed or full screen, in-app updates. Tests on an M1 Max reached 120 fps and 12× fast-forward.
+- **[Play on iPhone & iPad](https://yannickaaron.github.io/Strong-Hold/ios/)** with touch controls and the Mac iPhone Builder.
 
 ## Release history
 
-Every release: [Releases](https://github.com/YannickAaron/Strong-Hold/releases). Update in the app: click the update
-button in the main menu or Extras, then Restart to update (if the app can't replace itself, e.g. run from the DMG, the
-button opens the download page instead). Your game files, settings and saves stay.
+**[0.24.0](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.24.0) · LAN feels quicker.** See buildings as you place them, check ping per player and select troops with a quick tap. Everyone in the match needs to update together.
+
+**0.23.0–0.23.1 · Hear the German voices.** [Switch languages](https://yannickaaron.github.io/Strong-Hold/install/#language) in Player Settings and download the matching speech and text. Free Build lets you place your keep again.
+
+**0.22.0–0.22.1 · Take the Trail with you.** The iPhone Builder adds touch play. Winning a reloaded campaign or trail mission now unlocks the next one.
+
+Choose **Update → Restart to update** from the main menu or Extras. Your saves and settings stay in place. [Changelog](https://yannickaaron.github.io/Strong-Hold/#releases) · [All releases](https://github.com/YannickAaron/Strong-Hold/releases)
+
+<details>
+<summary>Full version-by-version release notes</summary>
 
 | Version | Date | What's new |
 |---|---|---|
@@ -163,6 +112,12 @@ button opens the download page instead). Your game files, settings and saves sta
 
 Something wrong? [Open an issue](https://github.com/YannickAaron/Strong-Hold/issues) and attach
 `~/Library/Logs/Strong Hold.log`.
+
+</details>
+
+## Behind the port
+
+Strong Hold runs natively in Rust and Metal. [Source code (excluding the simulation)](https://github.com/YannickAaron/Strong-Hold-source) · [Privacy, files and uninstalling](https://yannickaaron.github.io/Strong-Hold/install/#privacy) · [Report an issue](https://github.com/YannickAaron/Strong-Hold/issues)
 
 ## Legal
 

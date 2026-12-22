@@ -1,292 +1,308 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strong Hold: a native Mac engine for Stronghold Crusader</title>
-<meta name="description" content="A native Apple Silicon port of Stronghold Crusader: Definitive Edition's engine. Brings its own engine, uses your own copy of the game.">
-<link rel="icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #1f160e; --bg2: #2a1e13; --panel: #33251699; --gold: #dbb562; --gold2: #f0d79a;
-    --text: #ece0c4; --dim: #b8a78a; --crimson: #8c1f17; --crimson2: #a8291f; --line: #5a4228;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 "Libre Baskerville", Baskerville, Georgia, serif; }
-  a { color: var(--gold2); }
-  h1, h2, h3 { font-family: Cinzel, Copperplate, "Trajan Pro", serif; color: var(--gold); letter-spacing: .04em; font-weight: 700; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-
-  header.hero { position: relative; min-height: 78vh; display: flex; align-items: flex-end; background: #000 url(img/hero.jpg) 18% 20% / cover no-repeat; }
-  header.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0008 0%, #0003 35%, var(--bg) 100%); }
-  .hero .wrap { position: relative; z-index: 1; padding-bottom: 48px; }
-  .hero h1 { font-size: clamp(34px, 6vw, 68px); line-height: 1.05; margin: 0 0 6px; text-shadow: 0 2px 18px #000; }
-  .hero .sub { font-style: italic; font-size: clamp(17px, 2.2vw, 22px); color: var(--text); text-shadow: 0 1px 10px #000; margin: 0 0 26px; max-width: 760px; }
-  .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font: 700 16px/1 "Libre Baskerville", serif; text-decoration: none; margin: 0 10px 10px 0; }
-  .btn.primary { background: var(--crimson); color: #fff; border: 1px solid var(--crimson2); box-shadow: 0 4px 18px #0007; }
-  .btn.primary:hover { background: var(--crimson2); }
-  .btn.ghost { color: var(--gold2); border: 1px solid var(--gold); background: #0006; }
-  .badges { color: var(--dim); font-size: 14px; margin-top: 10px; }
-  .badges a { color: var(--dim); }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0 22px; }
-  .stats div { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-  .stats b { display: block; font: 700 34px/1.1 Cinzel, serif; color: var(--gold); margin-bottom: 6px; }
-  .stats span { color: var(--dim); font-size: 15px; }
-
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  section h2 { font-size: 30px; margin: 0 0 18px; }
-  .lead { max-width: 800px; color: var(--text); }
-  figure { margin: 0; }
-  figure img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 10px 40px #000a; }
-  figcaption { color: var(--dim); font-size: 14px; font-style: italic; margin-top: 8px; }
-
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 26px; }
-  .step { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .step .n { font: 700 28px Cinzel, serif; color: var(--crimson2); }
-  .step h3 { margin: 4px 0 8px; font-size: 19px; }
-  .step p { margin: 0; color: var(--dim); font-size: 15px; }
-
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 26px; }
-  ul.checks { list-style: none; padding: 0; margin: 0; }
-  ul.checks li { padding: 6px 0 6px 30px; position: relative; }
-  ul.checks li::before { content: "✓"; position: absolute; left: 4px; color: var(--gold); font-weight: 700; }
-  ol.install li { margin: 6px 0; }
-  code { background: #0005; padding: 2px 6px; border-radius: 4px; font-size: 14px; color: var(--gold2); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } header.hero { min-height: 64vh; } }
-  .note { background: var(--bg2); border-left: 3px solid var(--crimson2); padding: 14px 18px; border-radius: 6px; color: var(--dim); font-size: 15px; }
-  .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 26px; }
-  .feat div { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-  .feat h3 { margin: 0 0 6px; font-size: 18px; }
-  .feat p { margin: 0; color: var(--dim); font-size: 15px; }
-  .rel { list-style: none; padding: 0; margin: 26px 0 0; border-left: 2px solid var(--line); }
-  .rel li { position: relative; padding: 0 0 22px 24px; }
-  .rel li::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--crimson2); border: 2px solid var(--bg); }
-  .rel li:first-child::before { background: var(--gold); }
-  .rel b { font-family: Cinzel, serif; color: var(--gold); font-size: 18px; }
-  .rel .d { color: var(--dim); font-size: 14px; margin-left: 8px; }
-  .rel p { margin: 4px 0 0; color: var(--dim); font-size: 15px; }
-  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--dim); font-size: 13px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strong Hold · Stronghold Crusader: Definitive Edition on Mac</title>
+  <meta name="description" content="Return to the Crusader Trail on Apple Silicon. See the native fan port in action, fight for the hill, play LAN co-op and meet a new rival. Requires your Steam copy.">
+  <meta property="og:image" content="https://yannickaaron.github.io/Strong-Hold/img/hero.jpg">
+  <link rel="icon" href="img/icon.png">
+  <link rel="preload" href="cinzel-semibold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>Strong Hold</h1>
-    <p class="sub">A native Mac engine for Stronghold Crusader: Definitive Edition, rebuilt from scratch in Rust and drawn with Metal. Native on Apple Silicon: no Windows, no CrossOver, no emulation. Open the app, sign in to Steam once, play.</p>
-    <a class="btn primary" href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg">Download for Mac</a>
-    <a class="btn ghost" href="ios/">iPhone &amp; iPad</a>
-    <a class="btn ghost" href="#video">Watch it run</a>
-    <a class="btn ghost" href="#releases">What's new</a>
-    <div class="badges">Free · 41 MB · macOS 12 or newer · Apple Silicon · Requires your own copy of the game on Steam · <a href="https://github.com/YannickAaron/Strong-Hold/releases">All releases</a> · <a href="https://github.com/YannickAaron/Strong-Hold-source">Source code</a> · <a href="#privacy">Privacy</a> · <a href="ios/">On iPhone and iPad</a></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="img/icon.png" width="44" height="44" alt="">Strong Hold</a>
+    <nav aria-label="Main">
+      <a href="#features" aria-label="The original, one to one"><span>The original</span><span>1:1</span></a>
+      <a href="#hill">King of the Hill</a>
+      <a href="#multiplayer">Multiplayer</a>
+      <a href="#beyond">Extras</a>
+      <a href="#releases">Changelog</a>
+    </nav>
+    <a class="guide" href="install/">Install guide <span aria-hidden="true">→</span></a>
   </div>
 </header>
-
 <main>
-<section id="video">
-  <div class="wrap">
-    <h2>Rust. Native. Fast.</h2>
-    <p class="lead">Every tick of the simulation runs as native Apple Silicon code, written in Rust and checked against the original game tick by tick. The picture comes straight from Metal. Nothing is translated or emulated on the way.</p>
-    <figure style="margin-top:22px">
-      <video src="img/gameplay.mp4" poster="img/gameplay.jpg" autoplay muted loop playsinline controls preload="metadata" style="width:100%;display:block;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 40px #000a"></video>
-      <figcaption>Recorded straight from the engine: the main menu, a town at normal speed, then fast-forward.</figcaption>
-    </figure>
-    <div class="stats">
-      <div><b>120 fps</b><span>steady frame rate, 8.3 ms a frame</span></div>
-      <div><b>12×</b><span>fast-forward: about 500 game ticks a second, the game's normal pace is 40</span></div>
-      <div><b>~1 s</b><span>to load a save or start a mission</span></div>
-      <div><b>41 MB</b><span>download: the engine only, no game files</span></div>
-    </div>
-    <p class="note">Measured on a MacBook Pro with M1 Max. The simulation is a ground-up port of the original engine's logic, so battles, economy and AI play out the way they do in the original.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>The castle, natively</h2>
-    <p class="lead">The original game is a Unity front end driving a Windows-only simulation library. This project reverse engineers that simulation and ports it to Rust, tick for tick, and draws it with Metal. Your castles, your economy and the lords you fight run on the Mac itself, verified against recordings of the original.</p>
-    <figure style="margin-top:26px">
-      <img src="img/game.jpg" alt="A skirmish on Crater Lake running in the native engine: keep, walls, archers on the tower, the build bar and minimap">
-      <figcaption>A skirmish on Crater Lake, simulated and drawn by the native engine.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="ios">
-  <div class="wrap two" style="align-items:center">
-    <div>
-      <h2>Also on iPhone and iPad</h2>
-      <p class="lead">The same engine runs on your iPhone and iPad. The iPhone Builder, a Mac app that comes with every release, packs the game from your own copy into an app for your device: 60 fps on an iPhone 16 Pro, 120 fps on a 2018 iPad Pro, with touch controls made for the game.</p>
-      <a class="btn primary" href="ios/">Strong Hold on iPhone and iPad</a>
-    </div>
-    <a href="ios/" style="display:block"><img src="ios/iphone.jpg" alt="Strong Hold on an iPhone 16 Pro: a skirmish with the build bar and minimap" style="width:100%;display:block;border-radius:22px;border:6px solid #0b0b0d;box-shadow:0 0 0 2px #3a3a40,0 10px 40px #000a"></a>
-  </div>
-</section>
-
-<section id="first-start">
-  <div class="wrap">
-    <h2>First start: three clicks</h2>
-    <p class="lead">The app brings the engine, not the game. The first time you open it, a setup window gets the graphics, sounds, maps and videos from your own copy of the game, once.</p>
-    <div class="steps">
-      <div class="step"><div class="n">I</div><h3>Check</h3><p>Setup checks for a Steam account that owns the game, about 9.5 GB of free space and an internet connection. A copy already on the Mac (for example in CrossOver) is found and used directly.</p></div>
-      <div class="step"><div class="n">II</div><h3>Sign in to Steam</h3><p>Scan a code with the Steam app on your phone, or sign in with your user name, password and Steam Guard code. The Steam app for Mac doesn't need to be installed.</p></div>
-      <div class="step"><div class="n">III</div><h3>Download and prepare</h3><p>Your copy of the game downloads (about 6.2 GB) and its assets are prepared for the native engine in about two minutes. Then the main menu opens.</p></div>
-    </div>
-    <div class="shots">
-      <figure><img src="img/setup-steam.jpg" alt="The setup window before download: checks for a Steam account, free space and internet"><figcaption>Setup with no game on the Mac yet.</figcaption></figure>
-      <figure><img src="img/setup.jpg" alt="The setup window after finding a copy of the game, with the game's loading art behind"><figcaption>A copy found on the Mac: one click.</figcaption></figure>
-      <figure><img src="img/setup-progress.jpg" alt="The setup window preparing the game's videos, progress bar at 36 percent"><figcaption>Preparing the assets, once.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap two">
-    <div>
-      <h2>Install</h2>
-      <ol class="install">
-        <li><a href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg">Download the app</a> (always the newest version).</li>
-        <li>Open it and drag the app into Applications.</li>
-        <li>The first time only: right-click the app and choose <b>Open</b>. On macOS 15 or newer, open it once, then go to System Settings › Privacy &amp; Security and click <b>Open Anyway</b>. The app isn't notarized by Apple yet.</li>
-        <li>Follow the setup window. Afterwards the app opens straight to the main menu.</li>
-      </ol>
-    </div>
-    <div>
-      <h2>You need</h2>
-      <ul class="checks">
-        <li>A Mac with Apple Silicon (M1 or newer), macOS 12 or newer</li>
-        <li><a href="https://store.steampowered.com/app/3024040/">Stronghold Crusader: Definitive Edition</a> on your Steam account</li>
-        <li>About 9.5 GB of free disk space</li>
-        <li>Optional: the Steam app on your phone, to sign in by scanning a code</li>
-      </ul>
-      <p class="note">Your Steam sign-in goes to Steam through Valve's open-source DepotDownloader, which the app carries. Your password is passed to it once and never saved.</p>
-    </div>
-  </div>
-</section>
-
-<section id="privacy">
-  <div class="wrap">
-    <h2>What the app does on your Mac</h2>
-    <p class="lead">No telemetry, no analytics, no ads, no account of ours. The internet is used for three things, nothing else:</p>
-    <div class="steps">
-      <div class="step"><div class="n">I</div><h3>Updates</h3><p>From GitHub only. Once a day, and when you press Check for updates in Extras, the app asks for the latest release and the published custom lords and maps. It sends only its version; GitHub sees your IP address, like any website. It downloads only when you click Update or Get, and installs nothing whose SHA-256 differs from the one GitHub lists.</p></div>
-      <div class="step"><div class="n">II</div><h3>Steam</h3><p>Only when you choose to download the game: Valve's open-source DepotDownloader signs in and downloads. Your password goes to it once, through its input: never saved, never logged, never on a command line.</p></div>
-      <div class="step"><div class="n">III</div><h3>LAN games</h3><p>Only when you host or join: your local network, UDP port 47777 to find games and TCP 47778 to play.</p></div>
-    </div>
-    <div class="two" style="margin-top:26px">
-      <div>
-        <h3>Files</h3>
-        <p class="lead">The app writes only to <code>~/Library/Application Support/Strong Hold</code> (your copy of the game, the prepared assets, settings, saves, maps, imported lords) and <code>~/Library/Logs/Strong Hold.log</code>, and, when you click Update, its own app (the new version goes next to it; Restart to update swaps the two). A copy of the game in CrossOver is only read (its saves show up in Load Game too, and can't be deleted from here), and so is its CustomLords folder; a lord's .zip you import is only read. DepotDownloader (.NET) may leave an empty <code>IsolatedStorage</code> folder next to ours. To uninstall, drag the app to the Bin and delete those folders.</p>
-        <p class="lead">Other programs it starts: DepotDownloader for the Steam download, macOS's <code>curl</code> for the update check and downloads, <code>shasum</code>, <code>tar</code>, <code>hdiutil</code>, <code>ditto</code> and <code>codesign</code> to check and unpack an update, <code>open</code> when you click to show a folder or the releases page and to start the updated app, <code>date</code> once for your time zone on the save list.</p>
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <p class="label">Native on Apple Silicon</p>
+        <h1>Strong Hold</h1>
+        <p class="deck">Stronghold Crusader: Definitive Edition<br>on your Mac.</p>
+        <p>Raise the walls, fill the granary and listen for the first warning from your scribe. The Crusader Trail awaits.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>
+            Download for Mac</a>
+          <a class="button outline" href="install/">How to install</a>
+        </div>
+        <p class="fine">Free fan port · macOS 12+ · Requires <a href="https://store.steampowered.com/app/3024040/">your Steam copy</a></p>
+        <a class="link" href="ios/">Play on iPhone &amp; iPad →</a>
       </div>
+    </div>
+  </section>
+
+  <section id="video" class="wrap reels" aria-label="Gameplay videos">
+    <a class="media film" href="img/gameplay.mp4" data-title="Life inside the castle">
+      <img src="img/gameplay.jpg" alt="" width="1280" height="596">
+      <span>Castle life <small>0:15</small></span>
+    </a>
+    <a class="media film" href="img/hill.mp4" data-title="King of the Hill · Fort capture preview">
+      <img src="img/hill-preview.webp" alt="" width="800" height="450">
+      <span>King of the Hill <small>0:11</small></span>
+    </a>
+    <a class="media film" href="img/lan.mp4" data-title="Two-player LAN · Building beside the keep">
+      <img src="img/lan-preview.webp" alt="" width="800" height="450">
+      <span>LAN play <small>0:08</small></span>
+    </a>
+    <a class="media film" href="lord-david/trailer.mp4" data-title="Lord David von Lindschied · Trailer">
+      <img src="lord-david/poster.jpg" alt="" width="1280" height="720">
+      <span>Lord David <small>0:36</small></span>
+    </a>
+  </section>
+
+  <section class="paper chapter" id="features">
+    <div class="wrap">
+      <div class="heading">
+        <p class="label">The 1:1 details</p>
+        <h2>Back on the Crusader Trail</h2>
+        <p>The music starts. A chicken wanders across the map. Your next rival is waiting at the end of a dotted line. Strong Hold uses the art, voices, maps and music from your own copy of the game.</p>
+      </div>
+      <div class="grid">
+        <article>
+          <a class="media" href="img/trail.jpg"><img loading="lazy" src="img/trail-preview.webp" alt="The first Crusader Trail laid out on the wooden campaign table"></a>
+          <h3>One more mission</h3>
+          <p>Take the classic trails, ride into Sands of Time or test yourself in Extreme. Chase a better rank, try a custom trail or return to <a class="media" href="img/campaigns.jpg">the historical campaigns</a>, story pages and all.</p>
+        </article>
+        <article>
+          <a class="media" href="img/castle.jpg"><img loading="lazy" src="img/castle-preview.webp" alt="A seaside keep flanked by workshops, walls and round towers"></a>
+          <h3>From wheat to bread</h3>
+          <p>Watch the miller at work, set rations and taxes, then click a good in the stockpile to trade it. The familiar reports, market, hotkeys and advisor videos are all here.</p>
+        </article>
+        <article>
+          <a class="media" href="img/siege.jpg"><img loading="lazy" src="img/siege-preview.webp" alt="Archers and siege towers massing in the desert during a campaign mission"></a>
+          <h3>Under your banner</h3>
+          <p>Pick your colours and <a class="media" href="img/arms.jpg">design your coat of arms</a>. Rally archers to the walls, set their stance and listen to the enemy lord’s taunts. All 40 original achievements are tracked locally.</p>
+        </article>
+      </div>
+      <p class="after">Start with the tutorial or settle into Free Build with events and powers. The port is still in development, and checks against the original are ongoing.</p>
+    </div>
+  </section>
+
+  <section class="chapter wine" id="hill">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="label">A Strong Hold original · Solo &amp; LAN</p>
+          <h2>King of the Hill</h2>
+          <p class="lead">One enemy spearman inside the ring can stop your whole army from scoring.</p>
+          <p>Choose <strong>Mode → King of the Hill</strong> in the skirmish or LAN lobby. Clear the guards and hold the circle with your soldiers. Your side earns <strong>one point per game second</strong> while no rivals are inside. Allies score together.</p>
+          <p>Hold it alone for <strong>20 seconds</strong> to claim the fort. Your archers take the high ground, but the stairs stay open to both sides. Leave enough troops at home to protect your lord.</p>
+          <a class="link media" href="img/hill-mode.jpg" data-title="Skirmish or LAN setup → Mode → King of the Hill">First to 180, 300 or 600 points wins →</a>
+        </div>
+        <figure>
+          <a class="media film" href="img/hill.mp4" data-title="King of the Hill · Fort capture preview">
+            <img loading="lazy" src="img/hill-preview.webp" alt="A red banner over the captured fort inside the scoring ring">
+            <span>Watch the flag change hands <small>0:11</small></span>
+          </a>
+          <figcaption>King of the Hill is playable now. These clips and screenshots preview the <a class="media" href="img/hill.jpg" data-title="The capture scoreboard with time left to win">updated scoreboard</a>, terrain and AI.</figcaption>
+        </figure>
+      </div>
+      <div class="grid moments">
+        <figure>
+          <a class="media" href="img/contested.jpg"><img loading="lazy" src="img/contested-preview.webp" alt="Contested hill with troops at the foot of the stairs"></a>
+          <figcaption><strong>Contested.</strong> Neither side scores until one clears the ring.</figcaption>
+        </figure>
+        <figure>
+          <a class="media film" href="img/hill-ai.mp4" data-title="The Rat takes the hill · AI preview, sped up"><img loading="lazy" src="img/hill-ai-preview.webp" alt="The Rat’s men climbing the fort"><span>The Rat strikes <small>0:15</small></span></a>
+          <figcaption><strong>AI rivals.</strong> Watch <a class="media" href="img/hill-ai.jpg" data-title="The Rat’s soldiers on the stairs">the Rat</a> take the tower and send reinforcements. Footage sped up.</figcaption>
+        </figure>
+        <figure>
+          <a class="media" href="img/marsh.jpg"><img loading="lazy" src="img/marsh-preview.webp" alt="The capture circle on a patch of open ground in the marsh"></a>
+          <figcaption><strong>Open ground.</strong> Where the tower and stairs won’t fit, you’ll have to defend the circle without cover.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="multiplayer">
+    <div class="wrap split reverse">
       <div>
-        <h3>Check it yourself</h3>
-        <ul class="checks">
-          <li><a href="https://github.com/YannickAaron/Strong-Hold-source">The source code</a> of all of this: the whole app except the simulation, which has no network or file code</li>
-          <li>Every release lists the DMG's SHA-256 and links its VirusTotal scan</li>
-          <li>The bundled DepotDownloader is pinned by hash; its source comes with every release</li>
+        <p class="label">Local multiplayer</p>
+        <h2>Same team tonight?</h2>
+        <p class="lead">Bring two Macs to the same network. Fight over the hill or pick a <a class="media" href="img/coop.jpg">co-op trail</a> and face the lords together.</p>
+        <dl>
+          <dt>Bring your own map</dt>
+          <dd>Host a match or join by address. Custom maps travel with the lobby. Spectators can drop in without taking a player slot.</dd>
+          <dt>Keep the siege going</dt>
+          <dd>Reconnect after a drop. If the host leaves, another player takes over. Save the match and finish it another evening.</dd>
+          <dt>Call the attack</dt>
+          <dd>Chat with allies, send a well-timed insult, pause or adjust speed for everyone. Buildings appear as soon as you place them. Hover over your ping to check each connection.</dd>
+        </dl>
+        <p class="fine">Use the same version on every Mac. LAN only; Steam matchmaking isn’t supported.</p>
+      </div>
+      <figure>
+        <a class="media film" href="img/lan.mp4" data-title="Two-player LAN · Building beside the keep"><img loading="lazy" src="img/lan-preview.webp" alt="Two newly placed houses by the keep with the host’s ping panel open"><span>Building together <small>0:08</small></span></a>
+        <figcaption>Two local players against the Rat. Watch the top centre for the <a class="media" href="img/lan.jpg" data-title="LAN ping and input delay">connection details</a> as the first houses go up.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter paper" id="beyond">
+    <div class="wrap">
+      <div class="heading">
+        <p class="label">Beyond the original</p>
+        <h2>A new rival at the gates</h2>
+        <p>Lord David von Lindschied posts archers above his workshops and sends knights after your farms. Break through his walls and he’ll have something to say about it.</p>
+      </div>
+      <div class="grid">
+        <article>
+          <a class="media film" href="lord-david/in-game.mp4" data-title="Lord David von Lindschied in battle"><img loading="lazy" src="lord-david/in-game.jpg" alt="Lord David and his guard on the keep"><span>David in battle</span></a>
+          <h3>Custom lords</h3>
+          <p>Add <a href="lord-david/">Lord David</a> from Extras or import a lord from a ZIP. Each can bring a voice, castle plans, a story and filmed reactions. Take them into skirmishes or LAN games.</p>
+        </article>
+        <article>
+          <a class="media" href="img/rules.jpg"><img loading="lazy" src="img/rules-preview.webp" alt="Competitive Start and the optional Sassanid Knight enabled in skirmish setup"></a>
+          <h3>A six-tile charge</h3>
+          <p>Turn on Extended rules to train Sassanid Knights at their own stable. Give them six tiles to charge and the first strike hits twice as hard. Leave the switch off for classic battles.</p>
+        </article>
+        <article>
+          <a class="media" href="img/game.jpg"><img loading="lazy" src="img/game.jpg" alt="Early castle walls going up on Crater Lake"></a>
+          <h3>Start from scratch</h3>
+          <p>Try Competitive Start: every human gets 100 wood, 100 bread and no gold. Pick a map from Extras or use the Map Editor to shape rivers, place keeps and set starting supplies.</p>
+        </article>
+      </div>
+      <div class="grid text">
+        <article><h3>Finer orders</h3><p>Pick one unit out of a crowd, filter a group by troop type and set separate rally flags with the number keys.</p></article>
+        <article><h3>Replay the turning point</h3><p>Save a solo or LAN replay, scrub back to the breach and slow it down. Press F3 in battle to see how the armies compare.</p></article>
+        <article><h3>Made for Mac</h3><p>Pinch to zoom and rotate on the trackpad. Fast-forward through a quiet winter. Tests on an M1 Max reached 120 fps and 12× speed.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ios">
+    <div class="wrap split">
+      <div>
+        <p class="label">iPhone &amp; iPad</p>
+        <h2>Draw a wall with your fingertip</h2>
+        <p>Pinch to survey the map. Lift your finger to place a tower. The iPhone Builder on your Mac turns your Steam copy into an app you can sideload on iOS or iPadOS 16 and later.</p>
+        <a class="link" href="ios/">Get the Builder &amp; touch guide →</a>
+      </div>
+      <a class="media phone" href="ios/iphone.jpg"><img loading="lazy" src="ios/iphone.jpg" alt="Strong Hold running on iPhone with touch controls"></a>
+    </div>
+  </section>
+
+  <section class="chapter log" id="releases">
+    <div class="wrap narrow">
+      <p class="label">Changelog</p>
+      <h2>What changed in play</h2>
+      <article>
+        <p class="label">Preview · In development</p>
+        <h3>A smarter fight for the hill</h3>
+        <p>AI lords now weigh the score and enemy strength before sending reinforcements, keeping a reserve at home. The <a href="#hill">new scoreboard</a> shows who controls the hill and how long each side needs to win. On steep or cramped terrain the fight can move to open ground.</p>
+      </article>
+      <article>
+        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.24.0">0.24.0 · 21 Dec 2026</a>
+        <h3>Less waiting in LAN battles</h3>
+        <p>Place a wall and see it immediately. Orders land sooner, quick taps select troops more reliably and the lobby now follows the host’s map. The new ping display helps you spot a slow connection. Streams and fires are quieter, too.</p>
+        <p><strong>Playing together?</strong> Everyone needs to update. 0.24.0 can’t join older builds.</p>
+      </article>
+      <article>
+        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.23.1">0.23.0–0.23.1 · 15–16 Dec 2026</a>
+        <h3>Hear your scribe in German</h3>
+        <p>The language switch arrived in 0.23.0. With 0.23.1 you can also <a href="install/#language">download German text and speech</a>. Free Build lets you place your first keep again, and clicking a good opens the right market listing.</p>
+      </article>
+      <article>
+        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.22.1">0.22.0–0.22.1 · 16 Nov 2026</a>
+        <h3>The Trail goes mobile</h3>
+        <p>The iPhone Builder brought touch controls to iPhone and iPad. On all three platforms, finishing a reloaded mission now unlocks the next one. For an older save, save again before winning so the game remembers the mission.</p>
+      </article>
+      <h3>Full release notes</h3>
+      <details><summary>December · LAN and languages</summary>
+        <ul class="rel">
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.24.0">0.24.0</a></b><span class="d">21 Dec 2026</span><p><b>Multiplayer: your ping.</b> A LAN game shows your ping at the top centre (green under 80 ms, yellow under 200 ms, red above). Hover over it for the ping of each player you are connected to and the input delay. <b>Multiplayer: buildings show at once.</b> A building you place appears on your screen right away instead of after the network delay, and orders take effect a little sooner. <b>Fix: selecting troops.</b> Quick clicks and trackpad taps on troops now select them every time. <b>Fix: multiplayer lobby.</b> A player who joins while the host is in another menu (picking a saved game, Options) now gets in and shows in the host's list, and the other players' map list scrolls to the map the host picks. <b>Fix: sound.</b> Streams, waterfalls, fire and the sea play at their proper level (a stream was about 12 times too loud), and a busy screen no longer piles up endless sound effects: 20 at once, like the original. <b>Fix: scrolling up with the mouse.</b> The map keeps scrolling when the mouse rests on the top edge of the screen. <b>Everyone in a multiplayer game needs 0.24.0:</b> it can't play together with older versions.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.23.1">0.23.1</a></b><span class="d">16 Dec 2026</span><p><b>German voice.</b> German now downloads the game's own texts <i>and</i> spoken lines: pick German in Options &gt; Player Settings &gt; Language, then "Download the game files in this language" (or a fresh install with German gets them automatically). Fix: Free Build no longer gets stuck on "Place a keep to site your castle" — the Keeps button opens while the game asks for your first keep, then locks again.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.23.0">0.23.0</a></b><span class="d">15 Dec 2026</span><p>New: <b>German</b> — pick it in Options &gt; Player Settings &gt; Language (the app's menus and its own texts translate right away; the game's own texts need the game in German, set in Steam, and the spoken lines stay English). Fixes to match the original: clicking a good in the Stockpile or Armoury opens the Marketplace on it; walling in your keep says "The Keep is complete" and shows the keep icon; the stance buttons get tooltips and the white border follows your troops' real stance; the attack-here torch ring disappears on deselect; cancelling a Mangonel or Ballista clears its preview; houses and good things cycle their styles; clicking a worker shows its portrait; and the fire and attack-alert markers draw again.</p></li>
         </ul>
-        <p class="lead" style="margin-top:14px">The <a href="ios/">iPhone Builder</a> is the same app: the same setup, the same files, plus <code>zip</code> to pack the <code>.ipa</code>, which it writes into the same folder and never uploads.</p>
-      </div>
+      </details>
+      <details><summary>November · Touch controls, achievements and the hill</summary>
+        <ul class="rel">
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.22.1">0.22.1</a></b><span class="d">16 Nov 2026</span><p>Fix: a Crusader Trail or campaign mission you saved and loaded again now unlocks the next mission when you win it, and Continue goes on to the next mission instead of back to the main menu (on Mac, iPhone and iPad). Saves from older versions don't know their mission: play that mission from the trail map once more, or save again with this version before you win.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.22.0">0.22.0</a></b><span class="d">16 Nov 2026</span><p><a href="ios/">Strong Hold on iPhone and iPad</a>. The new iPhone Builder, a Mac app on every release from now on, gets your own copy of the game like the Mac app and packs it with the engine into an app for your iPhone or iPad; you install it with Sideloadly or AltStore. Choose New Devices (iPhone 15 Pro and newer, M-chip iPads) or All Devices (any iPhone or iPad with iOS 16: the art converted to a format older chips read). Touch controls made for the game: tap, swipe and pinch the map, place a building where you lift your finger, start a wall with one touch and draw it with the next, tap then drag for a selection box, two-finger tap to cancel, three-finger tap for the pause menu. 60 fps on an iPhone 16 Pro, 120 fps on a 2018 iPad Pro.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.21.1">0.21.1</a></b><span class="d">16 Nov 2026</span><p>Fixes to 0.21.0. Winning a mission while Unlock All Missions: Temporarily is on now saves your real progress instead of unlocking the whole trail or campaign for good. The in-game cheat buttons are hidden in LAN and co-op games, and the co-op trails open with the cheat unlock. While the game is paused, build buttons and assembly-point flags no longer pick up a tool. Campaign and scenario saves keep your achievement progress for stored goods. The achievements page is easier to read, and the Tactical Powers hint sits next to its arrow.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.21.0">0.21.0</a></b><span class="d">16 Nov 2026</span><p>New: achievements (all 40 of the original's, kept on your Mac, a page in Extras and a note when you earn one), the Cheats page behind the chicken in Options (unlock or reset missions, +1000 gold, free buildings, cheat keys) and a choice of the classic or modern scribe. Hotkeys: K shows or hides the goods bar, J the objectives, F1 opens the Free Build menu in Free Build (the key sheet moved to Cmd+/), Ctrl+H puts health bars on top, F1–F10 send insults, and the map editor's Alt+H holds time. Escape cancels a hotkey you are rebinding. Assembly points work like the original: a small flag over each troop on the barracks, mercenary post and stockade panels (at the bottom on the guilds and cathedral), key 1 picks the first flag, and a right click no longer moves them all. Workshop maps from Steam's Workshop folder show in the map lists when that box is ticked. Holding Space or Down speeds up the credits. The Tactical Powers hint shows the first time you can use one.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.20.1">0.20.1</a></b><span class="d">16 Nov 2026</span><p>Fixes from a play test. In the skirmish setup the dice button adds a random lord, and on the map preview you can move players between start positions: drag a shield onto another one, or click one and then the other, and the two swap. King of the Hill: the score board is a small see-through panel in the top-right corner (a bar per side, a line only while the hill is contested or a side is taking the fort). The fort on the hill comes with stairs on two sides that anyone can climb, and it can't be destroyed: it changes hands only by holding the hill. The AI lords fight the men on the hill instead of the fort.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.20.0">0.20.0</a></b><span class="d">12 Nov 2026</span><p>Fixes from a play test. Walking troops can be clicked: the click now looks where a unit is drawn, not at the tile it just left. The delete tool takes a click anywhere on a building, walls and roof included. The gatehouse menu shows both directions again (they lay on one spot), and Tab or a middle click turns a gatehouse you hold. The mission start screen shows the lord names on their ribbons and the whole map instead of a blown-up corner. The minimap starts on the whole map and scales smoothly (Options &gt; Radar zoomed out to change it back). New: a rally flag button on the barracks, mercenary post, stockade, guild and cathedral panels (click it, then the map), and the number keys there set one troop type's flag. Hovering a building shows its owner's coat of arms and name. Space says so when it hides the buildings.</p></li>
+        </ul>
+      </details>
+      <details><summary>October · Lord David, extended rules and updates</summary>
+        <ul class="rel">
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.5">0.19.5</a></b><span class="d">26 Oct 2026</span><p>Custom lords get real version numbers, and Extras shows which one you have and which is the latest, e.g. "Installed: 1.4 — 1.5 available", on its own line under the lord's title. The latest comes from the custom lords release, not from the app's releases. Lord David von Lindschied is now version 1.5.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.4">0.19.4</a></b><span class="d">26 Oct 2026</span><p>Custom lords show their own version: in Extras next to their update button, and on their backstory page. A lord's version belongs to the lord, not the app: Extras compares it with the lords release, so a lord update never needs an app update. Lord David von Lindschied is version 2026-10-26 (his play is unchanged).</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.3">0.19.3</a></b><span class="d">26 Oct 2026</span><p>Fix: in full screen the menu bar and the window title no longer slide in when the mouse reaches the top edge, and pushing the mouse up keeps the map scrolling up (it stopped short when you moved the mouse fast).</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.2">0.19.2</a></b><span class="d">26 Oct 2026</span><p>Lord David plays the same in every game: his rules (smart raids, towers first, keeping his buildings, storming when hit, more houses) no longer need the Extended rules switch. The switch is only for game-wide additions, and its lobby label now says what it turns on: "Extended: Sassanid Knight". Built-in lords play exactly as before. Lord David's zip is unchanged.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.1">0.19.1</a></b><span class="d">26 Oct 2026</span><p>Lord David von Lindschied builds more: a second blacksmith and armourer arm his knights and swordsmen, and in Extended games he keeps building houses while his peasants wait for weapons. In 12 test wars each his army ends ahead of Frederick's in 8 and of Richard's in 10, worth 1.35 and 1.72 times theirs (0.18.0: 0.98 and 1.01). The lord update works on any app; the house rule needs this one. Players who have him get the new version in Extras (Update).</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.0">0.19.0</a></b><span class="d">25 Oct 2026</span><p>Lord David von Lindschied plays much stronger. He no longer knocks down his own towers and barracks: in the game his barracks is bigger than his castle plans left room for, so it and the buildings next to it demolished each other again and again; his castles now give it room. In Extended games he never sells or tears down his own buildings, and his siege army no longer stands under fire while his catapults work: once it takes losses, it storms. Knights ride his raids again. Against Frederick his army now ends ahead in 10 of 12 test wars (before: 5). Players who have him get the new version in Extras (Update).</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.18.0">0.18.0</a></b><span class="d">25 Oct 2026</span><p>Lord David von Lindschied builds a real castle: his corner and wall towers go up early (on Crater Lake most stand after about 20 minutes instead of 40), his battlements come after the towers, and three small lookout towers with archers watch over his houses and workshops. He opens his quarries sooner for the stone, and the economy guard that only stood at his keep now mans those towers. In Extended games his battlements wait until his towers stand. His army ends stronger; his first siege comes a few minutes later. Players who have him get the new version in Extras (Update).</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.17.1">0.17.1</a></b><span class="d">25 Oct 2026</span><p>Fixes: scrolling up by pushing the mouse against the top of the screen works in full screen (the map kept still once the menu bar took the cursor); the Options screen no longer replays the button click sound while you hover a button.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.17.0">0.17.0</a></b><span class="d">25 Oct 2026</span><p>Mouse players: mice with smooth scrolling (Logitech Options+, most Bluetooth mice) zoom with the wheel again instead of panning; a Magic Mouse pans, or zooms like the original with View > Trackpad Scrolling Pans off. Options > Controls: Scroll speed and Push map scrolling now apply. PageUp / PageDown zoom the minimap out to the whole map and back in, as in the original. The app checks for a new version at every start (not once a day). Custom lords can require a minimum app version: an older app refuses the lord and points you to the update instead of loading it wrong.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.16.0">0.16.0</a></b><span class="d">25 Oct 2026</span><p>Lord David von Lindschied is a real opponent now: his army keeps growing (as strong as Richard's), he marches on you with siege waves of 20 to 30 crossbowmen and swordsmen with engines once he is ready, and a levy of archers holds his walls meanwhile. With Extended rules his swordsmen raid only farms nobody guards, never past your troops, and ride home after. He speaks up when your army reaches his walls and after hard fights, his reactions show reliably (also after loading a save), his clips play smoothly and all his lines are shorter and as loud as the other lords'. Get the new version in Extras.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.15.1">0.15.1</a></b><span class="d">24 Oct 2026</span><p>Fix: the no-workers sign shows again over buildings that are missing a worker.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.15.0">0.15.0</a></b><span class="d">24 Oct 2026</span><p>Extended rules: an opt-in switch in the skirmish and LAN lobby with the Sassanid Knight, a lancer whose first blow after a six-tile charge strikes twice as hard, trained at the new Sassanid Stable. In the lobby: a clear game mode picker, Competitive Start, and search, sort and Show Completed in the Custom Scenarios and Free Build lists. In game: the standings (Order of Merit) panel, ally ping (Alt+P) with its marker button by the minimap, right-click rally points, add-to-group and select-all-of-a-type hotkeys, custom maps that travel over LAN and a Maps catalog in Extras, and the Classic mouse-wheel, radar zoom, planned-moat and spoken-greeting options now applied. As in the Definitive Edition: the siege tent shows at the cursor when engineers place an engine, Quit Mission and Exit Crusader ask first, the mission briefing opens in skirmishes too, buildings and troops in your player colour, hover texts on the side tabs, and the mercenary post and armoury panels tidied. Fixes: letters no longer vanish from menus after a long session, the Keeps menu is locked in games (a stray keep could move yours), smoother camera and walking under load. Lord David von Lindschied reacts to the battle with 16 new clips, carries his own banner and guard, and no longer sells his wheat and flour. macOS Game Mode in full screen.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.14.0">0.14.0</a></b><span class="d">24 Oct 2026</span><p>The app updates itself: Update in the main menu or Extras downloads the new version (about 13 MB), checks it, and Restart to update installs it, so no more new DMG for every release. Custom lords from the web: Extras lists the published lords with Get / Update, and the main menu tells you when one of yours has a newer version (Lord David von Lindschied is the first). Sturdier LAN games, and saves, settings and maps that can't be lost to a crash mid-write.</p></li>
+        </ul>
+      </details>
+      <details><summary>October · Custom lords and King of the Hill</summary>
+        <ul class="rel">
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.4">0.13.4</a></b><span class="d">24 Oct 2026</span><p>Catapults, siege towers, battering rams and fire ballistas swing round to a new direction as in the original instead of snapping.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.3">0.13.3</a></b><span class="d">24 Oct 2026</span><p>An assassin's climbing rope fades out as in the original instead of vanishing at once.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.2">0.13.2</a></b><span class="d">24 Oct 2026</span><p>Horses (and every walking unit) move evenly in a live game, also in big armies on a full screen: no more two-steps-then-pause judder when macOS paces frames unevenly.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.1">0.13.1</a></b><span class="d">24 Oct 2026</span><p>LAN: the game no longer can freeze for everyone when the host quits a game of three or more players.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.0">0.13.0</a></b><span class="d">24 Oct 2026</span><p>A new Extras button on the main menu: this build's version and folders, Check for updates, the patch notes, and your custom lords with Import lord (.zip). Importing moved here from the skirmish's Add AI panel: an imported lord simply joins the Add AI faces, and a .zip dropped on the window opens Extras with the result.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.12.3">0.12.3</a></b><span class="d">23 Oct 2026</span><p>Pressing a build hotkey the game refuses (walls without stone) no longer shows a red outline with a "Not ported in the sim yet" note at the cursor.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.12.2">0.12.2</a></b><span class="d">23 Oct 2026</span><p>Knights and other horses ride smoothly, also in big armies: no more stop-and-go on every step, no jumping back in a crowd, and they keep gliding when a large battle slows the game down.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.12.1">0.12.1</a></b><span class="d">23 Oct 2026</span><p>Importing a lord from a .zip in Add AI now opens his story page right away and plays his story video when he brings one. Custom lords can bring a full-screen story video ("Watch his story" on their page). A custom lord's keep, scores and stats now show his own name instead of the Rat's. A first custom lord to try, Lord David von Lindschied, is attached to the release as a .zip.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.12.0">0.12.0</a></b><span class="d">23 Oct 2026</span><p>Custom lords join the Add AI faces next to the built-in lords: a red (!) on a face opens his story page, and one Import tile adds a lord from a .zip. Custom lords work in LAN games and can bring their own figure on the map. Horses no longer jerk backwards while they run. The floating gold and popularity numbers over keeps and houses show their icon and number again instead of an empty scroll.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.11.2">0.11.2</a></b><span class="d">23 Oct 2026</span><p>Troops standing just behind a building now stay behind it instead of being drawn over its roof, and archers on keeps stand behind the battlements. The download is about 5 MB bigger: the art for the coming Sassanid Knight is already inside.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.11.1">0.11.1</a></b><span class="d">23 Oct 2026</span><p>Troops walking behind buildings now go behind them instead of over them. With the modern controls, ordering your lord alone no longer opens the right-click menu. The move and attack cursor is the original's size on Retina screens.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.11.0">0.11.0</a></b><span class="d">23 Oct 2026</span><p>Custom AI lords: lords from the game's CustomLords and CustomMedia folders join skirmishes with their own face, voice and videos. Click one unit out of a selected group to command it alone; in the troops panel, click a troop type to keep only that type, or right-click it to drop it from the selection.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.10.0">0.10.0</a></b><span class="d">23 Oct 2026</span><p>King of the Hill, a new skirmish and LAN mode: kill the guards of the tower on the hill, hold it alone to make it yours, and score while you keep it: first to the target wins. AI lords fight for the hill too. Buttons, checkboxes, panels and text boxes now use the game's own red-and-gold look. For King of the Hill over LAN, everyone needs 0.10.0.</p></li>
+        </ul>
+      </details>
+      <details><summary>October · The first port, campaigns and LAN</summary>
+        <ul class="rel">
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.9.0">0.9.0</a></b><span class="d">23 Oct 2026</span><p>Change the game speed during LAN games and co-op missions with the + and − keys or in Options: it changes for every player. Everyone in a LAN game needs 0.9.0.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.8.1">0.8.1</a></b><span class="d">22 Oct 2026</span><p>No more shell script inside the app (one virus scanner mistook it for a trojan), the source code of everything except the simulation is public, and a page on what the app does on your Mac.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.8.0">0.8.0</a></b><span class="d">22 Oct 2026</span><p>Map Editor part 2: keeps, buildings, walls, troops and starting goods for each player; editor maps play in Custom Skirmish. Coat of arms editor and your own player name. LAN games share coats of arms.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.7.0">0.7.0</a></b><span class="d">22 Oct 2026</span><p>Sands of Time results after each trail win, trail completion screens, campaign missions wait for the advisor, and the main menu offers missing game files (one Steam sign-in, only what is new).</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.6.0">0.6.0</a></b><span class="d">22 Oct 2026</span><p>Advisor and lord videos over the minimap, full-screen win and lose videos, victory and defeat speech, building sketches, tutorial arrows, building tooltips, multiplayer chat with insults.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.5.0">0.5.0</a></b><span class="d">22 Oct 2026</span><p>Map Editor part 1: pick a size and game type, shape the land, add water, trees, rocks and animals, save and load your maps.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.4.0">0.4.0</a></b><span class="d">21 Oct 2026</span><p>Your colour everywhere, the Allies panel, Free Build events and powers, control groups, Advanced Skirmish Options, exact projectile maths for LAN games in sync.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.3.0">0.3.0</a></b><span class="d">21 Oct 2026</span><p>In-game Help, the score screen, every building panel, market auto trading, the original hotkeys, a save dialog, credits, display modes and many options.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.2.0">0.2.0</a></b><span class="d">21 Oct 2026</span><p>New name: Strong Hold. The Crusader Trail, all historical campaign missions, Reports, full troop orders, the original camera, LAN chat, pause, saves and co-op trail.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.1.1">0.1.1</a></b><span class="d">21 Oct 2026</span><p>A notice on the main menu when a new version is out, co-op ally castles, AI sieges and squads, the tutorial.</p></li>
+          <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.1.0">0.1.0</a></b><span class="d">20 Oct 2026</span><p>First release: the native engine and the first-start setup that gets your own copy of the game. Skirmish, campaigns, sandbox and LAN.</p></li>
+        </ul>
+      </details>
+      <p>In the main menu or Extras, choose <strong>Update</strong>, then <strong>Restart to update</strong>. Your saves and settings stay in place. <a href="https://github.com/YannickAaron/Strong-Hold/releases">All downloads →</a></p>
     </div>
-  </div>
-</section>
-
-<section id="features">
-  <div class="wrap">
-    <h2>What it supports</h2>
-    <p class="lead">The whole game, natively. The port is in active development; parts of the simulation are still being verified against the original. Not yet: online multiplayer and Intel Macs.</p>
-    <div class="feat">
-      <div><h3>Single player</h3><p>Skirmish against AI lords with Advanced Skirmish Options and Extreme, your own lords from the game's CustomLords folder, King of the Hill, the historical campaigns, the Crusader Trail with Sands of Time, ranks, Customize, Skirmish Masters and custom trails, the tutorial, Free Build with events and powers.</p></div>
-      <div><h3>Multiplayer</h3><p>Local network games, King of the Hill, co-op Crusader Trail, chat to chosen players or teams, the insults, pause, game speed for everyone and multiplayer saves.</p></div>
-      <div><h3>Map Editor</h3><p>Shape the land, water, trees, rocks and animals, then place keeps, buildings, walls, troops and starting goods. Your maps play in Custom Skirmish and the Sandbox.</p></div>
-      <div><h3>Your lord</h3><p>Player name, colour and the coat of arms editor, shown on troops, flags, the lobby, trails and score screens.</p></div>
-      <div><h3>The game's own feel</h3><p>Original music, speech, advisor and lord videos, win and lose videos, in-game Help, score screens with graphs, reports, building panels, market trading, tooltips and the original hotkeys.</p></div>
-      <div><h3>On the Mac</h3><p>Native Metal at 120 fps, 12× fast-forward, menu bar, trackpad zoom and rotate, full screen, borderless or windowed, and it updates itself (and your custom lords) in two clicks.</p></div>
+  </section>
+  <section class="chapter start" id="first-start">
+    <h2>Ready to build?</h2>
+    <p>Apple Silicon · macOS 12 or later · About 9.5 GB free · Your Steam copy</p>
+    <div class="actions">
+      <a class="button" href="install/">Install Strong Hold</a>
+      <a class="button outline" href="install/#language">Switch languages</a>
     </div>
-    <figure style="margin-top:26px"><img src="img/menu.jpg" alt="The main menu: Skirmish, Historical Campaigns, Sandbox, Multiplayer, Map Editor, Roadmap"><figcaption>The main menu, running natively.</figcaption></figure>
-  </div>
-</section>
-
-<section id="beyond">
-  <div class="wrap">
-    <h2>Beyond the original</h2>
-    <p class="lead">A fan port can add what the original never had. Everything here lives outside the simulation, which stays byte for byte the original's, so saves, replays and LAN games stay exact. Rule changes are opt-in.</p>
-    <div class="feat">
-      <div><h3>Custom lords</h3><p>Add AI lords from a .zip: their own face, voice, castles, story video and reactions to the battle. Lord David von Lindschied is the first; published lords install and update from Extras.</p></div>
-      <div><h3>Extended rules</h3><p>An opt-in lobby switch for new units and rules. First in: the Sassanid Knight, a lancer whose first blow after a six-tile charge strikes twice as hard, trained at the Sassanid Stable. Classic games are untouched; custom lords such as Lord David play the same with it on or off.</p></div>
-      <div><h3>Modes and lobby</h3><p>King of the Hill (short, normal, long), a clear game mode picker, Competitive Start, custom maps that travel to everyone in a LAN game, and a Maps catalog in Extras.</p></div>
-      <div><h3>Controls</h3><p>Click one unit out of a group, filter a selection by troop type, rally points by a flag per troop type or the number keys, add to a group, select all of a type, more hotkeys, and units that move on an even clock even when the Mac is busy.</p></div>
-      <div><h3>Sturdier multiplayer</h3><p>A new host takes over when the host leaves, the host checks every message before it reaches the game, a frozen peer no longer freezes everyone, dropped players rejoin, spectators follow along.</p></div>
-      <div><h3>Tools</h3><p>Replays of every game, a frame trace and judder score for tuning, an in-app updater, and a simulation proven tick by tick against the original engine, so a port bug and an original quirk are told apart.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="releases">
-  <div class="wrap">
-    <h2>Releases</h2>
-    <p class="lead">A new version every few days. The app tells you when one is out: download the new DMG and drag it over the old app; your game files, settings and saves stay. <a href="https://github.com/YannickAaron/Strong-Hold/releases">Every release on GitHub</a>.</p>
-    <ul class="rel">
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.24.0" style="color:inherit;text-decoration:none">0.24.0</a></b><span class="d">21 Dec 2026</span><p><b>Multiplayer: your ping.</b> A LAN game shows your ping at the top centre (green under 80 ms, yellow under 200 ms, red above). Hover over it for the ping of each player you are connected to and the input delay. <b>Multiplayer: buildings show at once.</b> A building you place appears on your screen right away instead of after the network delay, and orders take effect a little sooner. <b>Fix: selecting troops.</b> Quick clicks and trackpad taps on troops now select them every time. <b>Fix: multiplayer lobby.</b> A player who joins while the host is in another menu (picking a saved game, Options) now gets in and shows in the host's list, and the other players' map list scrolls to the map the host picks. <b>Fix: sound.</b> Streams, waterfalls, fire and the sea play at their proper level (a stream was about 12 times too loud), and a busy screen no longer piles up endless sound effects: 20 at once, like the original. <b>Fix: scrolling up with the mouse.</b> The map keeps scrolling when the mouse rests on the top edge of the screen. <b>Everyone in a multiplayer game needs 0.24.0:</b> it can't play together with older versions.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.23.1" style="color:inherit;text-decoration:none">0.23.1</a></b><span class="d">16 Dec 2026</span><p><b>German voice.</b> German now downloads the game's own texts <i>and</i> spoken lines: pick German in Options &gt; Player Settings &gt; Language, then "Download the game files in this language" (or a fresh install with German gets them automatically). Fix: Free Build no longer gets stuck on "Place a keep to site your castle" — the Keeps button opens while the game asks for your first keep, then locks again.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.23.0" style="color:inherit;text-decoration:none">0.23.0</a></b><span class="d">15 Dec 2026</span><p>New: <b>German</b> — pick it in Options &gt; Player Settings &gt; Language (the app's menus and its own texts translate right away; the game's own texts need the game in German, set in Steam, and the spoken lines stay English). Fixes to match the original: clicking a good in the Stockpile or Armoury opens the Marketplace on it; walling in your keep says "The Keep is complete" and shows the keep icon; the stance buttons get tooltips and the white border follows your troops' real stance; the attack-here torch ring disappears on deselect; cancelling a Mangonel or Ballista clears its preview; houses and good things cycle their styles; clicking a worker shows its portrait; and the fire and attack-alert markers draw again.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.22.1" style="color:inherit;text-decoration:none">0.22.1</a></b><span class="d">16 Nov 2026</span><p>Fix: a Crusader Trail or campaign mission you saved and loaded again now unlocks the next mission when you win it, and Continue goes on to the next mission instead of back to the main menu (on Mac, iPhone and iPad). Saves from older versions don't know their mission: play that mission from the trail map once more, or save again with this version before you win.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.22.0" style="color:inherit;text-decoration:none">0.22.0</a></b><span class="d">16 Nov 2026</span><p><a href="ios/">Strong Hold on iPhone and iPad</a>. The new iPhone Builder, a Mac app on every release from now on, gets your own copy of the game like the Mac app and packs it with the engine into an app for your iPhone or iPad; you install it with Sideloadly or AltStore. Choose New Devices (iPhone 15 Pro and newer, M-chip iPads) or All Devices (any iPhone or iPad with iOS 16: the art converted to a format older chips read). Touch controls made for the game: tap, swipe and pinch the map, place a building where you lift your finger, start a wall with one touch and draw it with the next, tap then drag for a selection box, two-finger tap to cancel, three-finger tap for the pause menu. 60 fps on an iPhone 16 Pro, 120 fps on a 2018 iPad Pro.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.21.1" style="color:inherit;text-decoration:none">0.21.1</a></b><span class="d">16 Nov 2026</span><p>Fixes to 0.21.0. Winning a mission while Unlock All Missions: Temporarily is on now saves your real progress instead of unlocking the whole trail or campaign for good. The in-game cheat buttons are hidden in LAN and co-op games, and the co-op trails open with the cheat unlock. While the game is paused, build buttons and assembly-point flags no longer pick up a tool. Campaign and scenario saves keep your achievement progress for stored goods. The achievements page is easier to read, and the Tactical Powers hint sits next to its arrow.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.21.0" style="color:inherit;text-decoration:none">0.21.0</a></b><span class="d">16 Nov 2026</span><p>New: achievements (all 40 of the original's, kept on your Mac, a page in Extras and a note when you earn one), the Cheats page behind the chicken in Options (unlock or reset missions, +1000 gold, free buildings, cheat keys) and a choice of the classic or modern scribe. Hotkeys: K shows or hides the goods bar, J the objectives, F1 opens the Free Build menu in Free Build (the key sheet moved to Cmd+/), Ctrl+H puts health bars on top, F1–F10 send insults, and the map editor's Alt+H holds time. Escape cancels a hotkey you are rebinding. Assembly points work like the original: a small flag over each troop on the barracks, mercenary post and stockade panels (at the bottom on the guilds and cathedral), key 1 picks the first flag, and a right click no longer moves them all. Workshop maps from Steam's Workshop folder show in the map lists when that box is ticked. Holding Space or Down speeds up the credits. The Tactical Powers hint shows the first time you can use one.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.20.1" style="color:inherit;text-decoration:none">0.20.1</a></b><span class="d">16 Nov 2026</span><p>Fixes from a play test. In the skirmish setup the dice button adds a random lord, and on the map preview you can move players between start positions: drag a shield onto another one, or click one and then the other, and the two swap. King of the Hill: the score board is a small see-through panel in the top-right corner (a bar per side, a line only while the hill is contested or a side is taking the fort). The fort on the hill comes with stairs on two sides that anyone can climb, and it can't be destroyed: it changes hands only by holding the hill. The AI lords fight the men on the hill instead of the fort.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.20.0" style="color:inherit;text-decoration:none">0.20.0</a></b><span class="d">12 Nov 2026</span><p>Fixes from a play test. Walking troops can be clicked: the click now looks where a unit is drawn, not at the tile it just left. The delete tool takes a click anywhere on a building, walls and roof included. The gatehouse menu shows both directions again (they lay on one spot), and Tab or a middle click turns a gatehouse you hold. The mission start screen shows the lord names on their ribbons and the whole map instead of a blown-up corner. The minimap starts on the whole map and scales smoothly (Options &gt; Radar zoomed out to change it back). New: a rally flag button on the barracks, mercenary post, stockade, guild and cathedral panels (click it, then the map), and the number keys there set one troop type's flag. Hovering a building shows its owner's coat of arms and name. Space says so when it hides the buildings.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.5" style="color:inherit;text-decoration:none">0.19.5</a></b><span class="d">26 Oct 2026</span><p>Custom lords get real version numbers, and Extras shows which one you have and which is the latest, e.g. "Installed: 1.4 — 1.5 available", on its own line under the lord's title. The latest comes from the custom lords release, not from the app's releases. Lord David von Lindschied is now version 1.5.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.4" style="color:inherit;text-decoration:none">0.19.4</a></b><span class="d">26 Oct 2026</span><p>Custom lords show their own version: in Extras next to their update button, and on their backstory page. A lord's version belongs to the lord, not the app: Extras compares it with the lords release, so a lord update never needs an app update. Lord David von Lindschied is version 2026-10-26 (his play is unchanged).</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.3" style="color:inherit;text-decoration:none">0.19.3</a></b><span class="d">26 Oct 2026</span><p>Fix: in full screen the menu bar and the window title no longer slide in when the mouse reaches the top edge, and pushing the mouse up keeps the map scrolling up (it stopped short when you moved the mouse fast).</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.2" style="color:inherit;text-decoration:none">0.19.2</a></b><span class="d">26 Oct 2026</span><p>Lord David plays the same in every game: his rules (smart raids, towers first, keeping his buildings, storming when hit, more houses) no longer need the Extended rules switch. The switch is only for game-wide additions, and its lobby label now says what it turns on: "Extended: Sassanid Knight". Built-in lords play exactly as before. Lord David's zip is unchanged.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.1" style="color:inherit;text-decoration:none">0.19.1</a></b><span class="d">26 Oct 2026</span><p>Lord David von Lindschied builds more: a second blacksmith and armourer arm his knights and swordsmen, and in Extended games he keeps building houses while his peasants wait for weapons. In 12 test wars each his army ends ahead of Frederick's in 8 and of Richard's in 10, worth 1.35 and 1.72 times theirs (0.18.0: 0.98 and 1.01). The lord update works on any app; the house rule needs this one. Players who have him get the new version in Extras (Update).</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.19.0" style="color:inherit;text-decoration:none">0.19.0</a></b><span class="d">25 Oct 2026</span><p>Lord David von Lindschied plays much stronger. He no longer knocks down his own towers and barracks: in the game his barracks is bigger than his castle plans left room for, so it and the buildings next to it demolished each other again and again; his castles now give it room. In Extended games he never sells or tears down his own buildings, and his siege army no longer stands under fire while his catapults work: once it takes losses, it storms. Knights ride his raids again. Against Frederick his army now ends ahead in 10 of 12 test wars (before: 5). Players who have him get the new version in Extras (Update).</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.18.0" style="color:inherit;text-decoration:none">0.18.0</a></b><span class="d">25 Oct 2026</span><p>Lord David von Lindschied builds a real castle: his corner and wall towers go up early (on Crater Lake most stand after about 20 minutes instead of 40), his battlements come after the towers, and three small lookout towers with archers watch over his houses and workshops. He opens his quarries sooner for the stone, and the economy guard that only stood at his keep now mans those towers. In Extended games his battlements wait until his towers stand. His army ends stronger; his first siege comes a few minutes later. Players who have him get the new version in Extras (Update).</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.17.1" style="color:inherit;text-decoration:none">0.17.1</a></b><span class="d">25 Oct 2026</span><p>Fixes: scrolling up by pushing the mouse against the top of the screen works in full screen (the map kept still once the menu bar took the cursor); the Options screen no longer replays the button click sound while you hover a button.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.17.0" style="color:inherit;text-decoration:none">0.17.0</a></b><span class="d">25 Oct 2026</span><p>Mouse players: mice with smooth scrolling (Logitech Options+, most Bluetooth mice) zoom with the wheel again instead of panning; a Magic Mouse pans, or zooms like the original with View > Trackpad Scrolling Pans off. Options > Controls: Scroll speed and Push map scrolling now apply. PageUp / PageDown zoom the minimap out to the whole map and back in, as in the original. The app checks for a new version at every start (not once a day). Custom lords can require a minimum app version: an older app refuses the lord and points you to the update instead of loading it wrong.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.16.0" style="color:inherit;text-decoration:none">0.16.0</a></b><span class="d">25 Oct 2026</span><p>Lord David von Lindschied is a real opponent now: his army keeps growing (as strong as Richard's), he marches on you with siege waves of 20 to 30 crossbowmen and swordsmen with engines once he is ready, and a levy of archers holds his walls meanwhile. With Extended rules his swordsmen raid only farms nobody guards, never past your troops, and ride home after. He speaks up when your army reaches his walls and after hard fights, his reactions show reliably (also after loading a save), his clips play smoothly and all his lines are shorter and as loud as the other lords'. Get the new version in Extras.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.15.1" style="color:inherit;text-decoration:none">0.15.1</a></b><span class="d">24 Oct 2026</span><p>Fix: the no-workers sign shows again over buildings that are missing a worker.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.15.0" style="color:inherit;text-decoration:none">0.15.0</a></b><span class="d">24 Oct 2026</span><p>Extended rules: an opt-in switch in the skirmish and LAN lobby with the Sassanid Knight, a lancer whose first blow after a six-tile charge strikes twice as hard, trained at the new Sassanid Stable. In the lobby: a clear game mode picker, Competitive Start, and search, sort and Show Completed in the Custom Scenarios and Free Build lists. In game: the standings (Order of Merit) panel, ally ping (Alt+P) with its marker button by the minimap, right-click rally points, add-to-group and select-all-of-a-type hotkeys, custom maps that travel over LAN and a Maps catalog in Extras, and the Classic mouse-wheel, radar zoom, planned-moat and spoken-greeting options now applied. As in the Definitive Edition: the siege tent shows at the cursor when engineers place an engine, Quit Mission and Exit Crusader ask first, the mission briefing opens in skirmishes too, buildings and troops in your player colour, hover texts on the side tabs, and the mercenary post and armoury panels tidied. Fixes: letters no longer vanish from menus after a long session, the Keeps menu is locked in games (a stray keep could move yours), smoother camera and walking under load. Lord David von Lindschied reacts to the battle with 16 new clips, carries his own banner and guard, and no longer sells his wheat and flour. macOS Game Mode in full screen.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.14.0" style="color:inherit;text-decoration:none">0.14.0</a></b><span class="d">24 Oct 2026</span><p>The app updates itself: Update in the main menu or Extras downloads the new version (about 13 MB), checks it, and Restart to update installs it, so no more new DMG for every release. Custom lords from the web: Extras lists the published lords with Get / Update, and the main menu tells you when one of yours has a newer version (Lord David von Lindschied is the first). Sturdier LAN games, and saves, settings and maps that can't be lost to a crash mid-write.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.4" style="color:inherit;text-decoration:none">0.13.4</a></b><span class="d">24 Oct 2026</span><p>Catapults, siege towers, battering rams and fire ballistas swing round to a new direction as in the original instead of snapping.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.3" style="color:inherit;text-decoration:none">0.13.3</a></b><span class="d">24 Oct 2026</span><p>An assassin's climbing rope fades out as in the original instead of vanishing at once.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.2" style="color:inherit;text-decoration:none">0.13.2</a></b><span class="d">24 Oct 2026</span><p>Horses (and every walking unit) move evenly in a live game, also in big armies on a full screen: no more two-steps-then-pause judder when macOS paces frames unevenly.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.1" style="color:inherit;text-decoration:none">0.13.1</a></b><span class="d">24 Oct 2026</span><p>LAN: the game no longer can freeze for everyone when the host quits a game of three or more players.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.13.0" style="color:inherit;text-decoration:none">0.13.0</a></b><span class="d">24 Oct 2026</span><p>A new Extras button on the main menu: this build's version and folders, Check for updates, the patch notes, and your custom lords with Import lord (.zip). Importing moved here from the skirmish's Add AI panel: an imported lord simply joins the Add AI faces, and a .zip dropped on the window opens Extras with the result.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.12.3" style="color:inherit;text-decoration:none">0.12.3</a></b><span class="d">23 Oct 2026</span><p>Pressing a build hotkey the game refuses (walls without stone) no longer shows a red outline with a "Not ported in the sim yet" note at the cursor.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.12.2" style="color:inherit;text-decoration:none">0.12.2</a></b><span class="d">23 Oct 2026</span><p>Knights and other horses ride smoothly, also in big armies: no more stop-and-go on every step, no jumping back in a crowd, and they keep gliding when a large battle slows the game down.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.12.1" style="color:inherit;text-decoration:none">0.12.1</a></b><span class="d">23 Oct 2026</span><p>Importing a lord from a .zip in Add AI now opens his story page right away and plays his story video when he brings one. Custom lords can bring a full-screen story video ("Watch his story" on their page). A custom lord's keep, scores and stats now show his own name instead of the Rat's. A first custom lord to try, Lord David von Lindschied, is attached to the release as a .zip.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.12.0" style="color:inherit;text-decoration:none">0.12.0</a></b><span class="d">23 Oct 2026</span><p>Custom lords join the Add AI faces next to the built-in lords: a red (!) on a face opens his story page, and one Import tile adds a lord from a .zip. Custom lords work in LAN games and can bring their own figure on the map. Horses no longer jerk backwards while they run. The floating gold and popularity numbers over keeps and houses show their icon and number again instead of an empty scroll.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.11.2" style="color:inherit;text-decoration:none">0.11.2</a></b><span class="d">23 Oct 2026</span><p>Troops standing just behind a building now stay behind it instead of being drawn over its roof, and archers on keeps stand behind the battlements. The download is about 5 MB bigger: the art for the coming Sassanid Knight is already inside.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.11.1" style="color:inherit;text-decoration:none">0.11.1</a></b><span class="d">23 Oct 2026</span><p>Troops walking behind buildings now go behind them instead of over them. With the modern controls, ordering your lord alone no longer opens the right-click menu. The move and attack cursor is the original's size on Retina screens.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.11.0" style="color:inherit;text-decoration:none">0.11.0</a></b><span class="d">23 Oct 2026</span><p>Custom AI lords: lords from the game's CustomLords and CustomMedia folders join skirmishes with their own face, voice and videos. Click one unit out of a selected group to command it alone; in the troops panel, click a troop type to keep only that type, or right-click it to drop it from the selection.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.10.0" style="color:inherit;text-decoration:none">0.10.0</a></b><span class="d">23 Oct 2026</span><p>King of the Hill, a new skirmish and LAN mode: kill the guards of the tower on the hill, hold it alone to make it yours, and score while you keep it: first to the target wins. AI lords fight for the hill too. Buttons, checkboxes, panels and text boxes now use the game's own red-and-gold look. For King of the Hill over LAN, everyone needs 0.10.0.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.9.0" style="color:inherit;text-decoration:none">0.9.0</a></b><span class="d">23 Oct 2026</span><p>Change the game speed during LAN games and co-op missions with the + and − keys or in Options: it changes for every player. Everyone in a LAN game needs 0.9.0.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.8.1" style="color:inherit;text-decoration:none">0.8.1</a></b><span class="d">22 Oct 2026</span><p>No more shell script inside the app (one virus scanner mistook it for a trojan), the source code of everything except the simulation is public, and a page on what the app does on your Mac.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.8.0" style="color:inherit;text-decoration:none">0.8.0</a></b><span class="d">22 Oct 2026</span><p>Map Editor part 2: keeps, buildings, walls, troops and starting goods for each player; editor maps play in Custom Skirmish. Coat of arms editor and your own player name. LAN games share coats of arms.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.7.0" style="color:inherit;text-decoration:none">0.7.0</a></b><span class="d">22 Oct 2026</span><p>Sands of Time results after each trail win, trail completion screens, campaign missions wait for the advisor, and the main menu offers missing game files (one Steam sign-in, only what is new).</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.6.0" style="color:inherit;text-decoration:none">0.6.0</a></b><span class="d">22 Oct 2026</span><p>Advisor and lord videos over the minimap, full-screen win and lose videos, victory and defeat speech, building sketches, tutorial arrows, building tooltips, multiplayer chat with insults.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.5.0" style="color:inherit;text-decoration:none">0.5.0</a></b><span class="d">22 Oct 2026</span><p>Map Editor part 1: pick a size and game type, shape the land, add water, trees, rocks and animals, save and load your maps.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.4.0" style="color:inherit;text-decoration:none">0.4.0</a></b><span class="d">21 Oct 2026</span><p>Your colour everywhere, the Allies panel, Free Build events and powers, control groups, Advanced Skirmish Options, exact projectile maths for LAN games in sync.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.3.0" style="color:inherit;text-decoration:none">0.3.0</a></b><span class="d">21 Oct 2026</span><p>In-game Help, the score screen, every building panel, market auto trading, the original hotkeys, a save dialog, credits, display modes and many options.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.2.0" style="color:inherit;text-decoration:none">0.2.0</a></b><span class="d">21 Oct 2026</span><p>New name: Strong Hold. The Crusader Trail, all historical campaign missions, Reports, full troop orders, the original camera, LAN chat, pause, saves and co-op trail.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.1.1" style="color:inherit;text-decoration:none">0.1.1</a></b><span class="d">21 Oct 2026</span><p>A notice on the main menu when a new version is out, co-op ally castles, AI sieges and squads, the tutorial.</p></li>
-      <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.1.0" style="color:inherit;text-decoration:none">0.1.0</a></b><span class="d">20 Oct 2026</span><p>First release: the native engine and the first-start setup that gets your own copy of the game. Skirmish, campaigns, sandbox and LAN.</p></li>
-    </ul>
-  </div>
-</section>
+  </section>
 </main>
-
-<footer>
+<footer id="privacy">
   <div class="wrap">
-    Strong Hold is an unofficial, free, non-commercial fan project, not affiliated with, endorsed or sponsored by Firefly Studios. Stronghold and Stronghold Crusader are trademarks of Firefly Studios, used here only to say which game this engine works with. The app contains no files from the game: it needs your own copy, bought on Steam. DepotDownloader is © SteamRE, GPL-2.0. Source code (without the simulation): <a href="https://github.com/YannickAaron/Strong-Hold-source">Strong-Hold-source</a>. Firefly Studios, or anyone with a concern: please <a href="https://github.com/YannickAaron/Strong-Hold/issues">open an issue</a>.
+    <p><a href="install/#privacy">Privacy &amp; files</a> · <a href="https://github.com/YannickAaron/Strong-Hold">GitHub</a> · <a href="https://github.com/YannickAaron/Strong-Hold-source">Source code (excluding simulation)</a> · <a href="https://github.com/YannickAaron/Strong-Hold/issues">Report an issue</a></p>
+    <p>Strong Hold is a free, non-commercial fan project, unaffiliated with Firefly Studios. Stronghold and Stronghold Crusader are trademarks of Firefly Studios. The app includes no game files. DepotDownloader © SteamRE, GPL-2.0. <a href="cinzel-OFL.txt">Cinzel licence</a>.</p>
   </div>
 </footer>
 </body>
