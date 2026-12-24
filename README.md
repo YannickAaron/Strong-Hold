@@ -50,6 +50,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Release history
 
+**[0.25.11](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.11) · Map browser and victory screen.** Scroll, search and filter maps in Skirmish, LAN and Sandbox. The match pauses the moment it’s decided. Watch the winning army charge any remaining enemy lords behind the results panel, then review the statistics or save the replay. All LAN players need **0.25.11**.
+
 **[0.25.10](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.10) · King of the Hill.** Both staircases and their landings stay intact under attack, even after the fort changes hands. Everyone in a LAN match needs **0.25.10**.
 
 **[0.25.9](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.9) · Multiplayer starting positions.** The host can drag a shield to an empty spot or swap two players on the lobby map. Everyone sees the same layout and starts there. Update all players to **0.25.9** before joining.
@@ -83,6 +85,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.11](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.11) | 24 Dec 2026 | The map browser adds a scrollbar, search and filters. Matches pause immediately on victory while the final charge plays behind the results. All LAN players need 0.25.11. |
 | [0.25.10](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.10) | 24 Dec 2026 | Both staircases and landings at the King of the Hill fort are now indestructible. Everyone in a LAN match needs 0.25.10. |
 | [0.25.9](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.9) | 24 Dec 2026 | New LAN matches use the starting positions the host chose on the lobby map. Everyone in the match needs 0.25.9. |
 | [0.25.8](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.8) | 24 Dec 2026 | Extras shows David’s controls and Apple Intelligence availability under his name. Local learning and replies default to on. Saved choices take precedence, and sharing remains opt-in. |
