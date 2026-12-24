@@ -50,6 +50,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Release history
 
+**[0.25.9](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.9) · Multiplayer starting positions.** The host can drag a shield to an empty spot or swap two players on the lobby map. Everyone sees the same layout and starts there. Update all players to **0.25.9** before joining.
+
 **[0.25.8](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.8) · David’s controls in Extras.** Open **Extras → Custom lords** and look under David’s name. Local learning and on-device English replies now start on unless you switched them off. Choose **Check again** to check Apple Intelligence. [Manual sharing](https://yannickaaron.github.io/Strong-Hold/install/#david) stays off by default.
 
 **[0.25.7](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.7) · Lord David 2.2 Fund.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new conquest skirmish. He tracks iron deliveries, repairs breaches and saves for a 150-strong siege army.
@@ -79,6 +81,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.9](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.9) | 24 Dec 2026 | New LAN matches use the starting positions the host chose on the lobby map. Everyone in the match needs 0.25.9. |
 | [0.25.8](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.8) | 24 Dec 2026 | Extras shows David’s controls and Apple Intelligence availability under his name. Local learning and replies default to on. Saved choices take precedence, and sharing remains opt-in. |
 | [0.25.7](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.7) | 24 Dec 2026 | Lord David 2.2 Fund builds a larger economy, defends his castle and saves for a full siege army. Local learning, prediction sharing and on-device replies are optional. AI allies coordinate attacks on the hill. Everyone in a LAN game needs 0.25.7. |
 | [0.25.6](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.6) | 23 Dec 2026 | Saves now confirm when writing finishes. King of the Hill autosaves keep the score in sync. LAN previews use your own resources, and missions start paused during briefings. |
