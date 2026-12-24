@@ -50,6 +50,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Release history
 
+**[0.25.7](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.7) · Lord David 2.2 Fund.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new conquest skirmish. He tracks iron deliveries, repairs breaches and saves for a 150-strong siege army. Options → Player adds local learning, manual prediction sharing and on-device English replies. All three are off by default.
+
 **[0.25.6](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.6) · Saving and building in LAN games.** The game confirms a save when it finishes writing. When you join a LAN match, building and wall previews now check your own supplies.
 
 **[0.25.5](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.5) · Rapid troop orders.** With SH1 controls, a little pointer movement during a quick order no longer clears your selection. Troops head for the spot where you pressed.
@@ -75,6 +77,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.7](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.7) | 24 Dec 2026 | Lord David 2.2 Fund builds a larger economy, defends his castle and saves for a full siege army. Local learning, prediction sharing and on-device replies are optional. AI allies coordinate attacks on the hill. Everyone in a LAN game needs 0.25.7. |
 | [0.25.6](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.6) | 23 Dec 2026 | Saves now confirm when writing finishes. King of the Hill autosaves keep the score in sync. LAN previews use your own resources, and missions start paused during briefings. |
 | [0.25.5](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.5) | 22 Dec 2026 | Fixed accidental deselection during rapid SH1 orders. Faster input handling and minimap updates. Mac diagnostics now include order and minimap timing. |
 | [0.25.4](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.4) | 22 Dec 2026 | Fixed missed first placements and invisible fast selection boxes. Mac diagnostics now record both actions. |
