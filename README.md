@@ -40,8 +40,9 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 | [![Lord David](docs/lord-david/poster.jpg)](https://yannickaaron.github.io/Strong-Hold/lord-david/) | [![Competitive Start and the optional Sassanid Knight](docs/img/rules.jpg)](docs/img/rules.jpg) |
 |---|---|
-| **[Meet Lord David von Lindschied](https://yannickaaron.github.io/Strong-Hold/lord-david/)** · Get custom lords and maps in Extras or import a lord from ZIP. Lords can bring their own castles, voices, stories and reactions. | **Pick your rules.** Extended adds the Sassanid Stable and a knight whose first hit after a six-tile charge does double damage. Competitive Start gives each human 100 wood, 100 bread and no gold. |
+| **[Meet Lord David von Lindschied](https://yannickaaron.github.io/Strong-Hold/lord-david/)**, a lord you can talk to. A neural network tells him whether he can beat you, he remembers how you fight, and he sells peace for a price. Get custom lords and maps in Extras or import a lord from ZIP. | **Pick your rules.** Extended adds the Sassanid Stable and a knight whose first hit after a six-tile charge does double damage. Competitive Start gives each human 100 wood, 100 bread and no gold. |
 
+- **Talk to Lord David.** Press Enter in a skirmish, or use his name in the LAN chat. He understands English and German, on supported Macs with the help of Apple’s on-device language model, and [what you write changes what he does](https://yannickaaron.github.io/Strong-Hold/lord-david/#talk).
 - **Command your army.** Pull one soldier from a group, filter by troop type and send reinforcements to separate rally flags.
 - **Watch the turning point.** Save solo and LAN replays, seek through the battle and check the graphs with F3.
 - **Make your own battlefield.** Shape terrain in the Map Editor, place keeps and troops, then play the map in Custom Skirmish or Sandbox.
@@ -49,6 +50,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 - **[Play on iPhone & iPad](https://yannickaaron.github.io/Strong-Hold/ios/)** with touch controls and the Mac iPhone Builder.
 
 ## Release history
+
+**[0.25.13](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.13) · Lord David 2.4.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new skirmish. Press Enter and write to him: he knows what goes on in the match, sells peace and keeps his word. He farms the green land, puts out fires and judges better whether you can stop him. All LAN players need **0.25.13**.
 
 **[0.25.12](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.12) · Lord David 2.3.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new skirmish. He attacks as soon as he expects to win, builds for the map and guards his farms. Fill your walls while his army is on the road and he may turn back for more men. All LAN players need **0.25.12**.
 
@@ -87,6 +90,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.13](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.13) | 25 Dec 2026 | Write to Lord David 2.4 in a skirmish or in the LAN chat. He knows what goes on, sells five minutes of peace and helps his allies. His village fits the map and survives fires. Your last 20 matches against him stay on your Mac, and you can share one to help train him. Everyone in a LAN match needs 0.25.13. |
 | [0.25.12](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.12) | 25 Dec 2026 | Lord David 2.3 scouts his rivals, attacks as soon as he expects to win and fits his economy to the map. He guards his far farms, hunts nearby lions and has more to say about the battle. Everyone in a LAN match needs 0.25.12. |
 | [0.25.11](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.11) | 24 Dec 2026 | The map browser adds a scrollbar, search and filters. Matches pause immediately on victory while the final charge plays behind the results. All LAN players need 0.25.11. |
 | [0.25.10](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.10) | 24 Dec 2026 | Both staircases and landings at the King of the Hill fort are now indestructible. Everyone in a LAN match needs 0.25.10. |

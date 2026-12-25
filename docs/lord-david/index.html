@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Lord David von Lindschied</title>
-<meta name="description" content="A custom AI lord for Strong Hold: the Cold Rooster of the Rhineland. Story, trailer and download.">
+<meta name="description" content="A custom AI lord for Strong Hold who thinks, talks and learns: chat with him, buy peace from him, and see why he plays unlike the built-in lords.">
 <meta property="og:title" content="Lord David von Lindschied">
-<meta property="og:description" content="The Cold Rooster of the Rhineland: a custom AI lord for Strong Hold.">
+<meta property="og:description" content="An AI lord you can talk to. He judges with a neural network whether he can beat you, remembers how you fight and keeps his word.">
 <meta property="og:image" content="hero.jpg">
 <link rel="icon" href="face.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,6 +56,18 @@
   .step li { margin: 5px 0; }
   .step p { margin: 10px 0 0; color: var(--dim); font-size: 14px; }
   code { background: #0005; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: var(--gold2); word-break: break-all; }
+  .lead { max-width: 720px; font-size: 19px; margin: 0 0 26px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0 0 30px; }
+  .cardlet { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .cardlet h3 { margin: 0 0 8px; font-size: 19px; } .cardlet p { margin: 0; font-size: 15px; }
+  table.vs { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.vs th { font-family: Cinzel, serif; color: var(--gold); text-align: left; font-weight: 700; padding: 10px; border-bottom: 1px solid var(--line); }
+  table.vs td { padding: 10px; border-bottom: 1px solid #5a422866; vertical-align: top; }
+  table.vs th[scope=row] { width: 130px; } table.vs td:nth-child(2) { color: var(--dim); } table.vs td:nth-child(3) { background: #8c1f1722; }
+  .talk { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+  .shot { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 10px 40px #000a; }
+  ul.plain { margin: 0; padding-left: 20px; } ul.plain li { margin: 0 0 10px; }
+  @media (max-width: 760px) { .cards, .talk { grid-template-columns: 1fr; } table.vs th[scope=row] { width: auto; } table.vs { font-size: 14px; } }
   footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--dim); font-size: 13px; }
   .clip-cap { color: var(--dim); font-size: 14px; font-style: italic; margin-top: 10px; }
   .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 26px; }
@@ -111,12 +123,71 @@
   <div class="wrap">
     <img class="arms" src="arms.png" alt="The Lindschied arms: a black rooster on gold">
     <h1>Lord David von Lindschied</h1>
-    <p class="sub">The Cold Rooster of the Rhineland. A custom AI lord for Strong Hold.</p>
+    <p class="sub">The Cold Rooster of the Rhineland. An AI lord for Strong Hold who thinks before he marches, answers when you write to him and remembers how you fight.</p>
     <a class="btn primary" href="https://github.com/YannickAaron/Strong-Hold/releases/download/lords/Lord-David-von-Lindschied.zip">Download the lord (.zip, 54 MB)</a>
+    <a class="btn ghost" href="#different">What makes him different</a>
     <a class="btn ghost" href="#trailer">Watch his story</a>
-    <div class="meta">David 2.3 requires <a href="../">Strong Hold</a> 0.25.12 or newer.</div>
+    <div class="meta">David 2.4 requires <a href="../">Strong Hold</a> 0.25.13 or newer.</div>
   </div>
 </header>
+
+<section id="different">
+  <div class="wrap">
+    <h2>What makes him different</h2>
+    <p class="lead">The built-in lords play by fixed numbers: so many farms, so many soldiers, then the march. David looks at the map and at you, works out what pays and what would win, and changes his mind when things change. And you can talk to him.</p>
+    <div class="cards">
+      <div class="cardlet"><h3>He talks with you</h3><p>Press Enter and write to him in English or German; he answers in English. He knows what goes on in the match, sells peace, takes hints and keeps his word. In LAN games he joins the players’ chat.</p></div>
+      <div class="cardlet"><h3>He judges with a neural network</h3><p>Before he marches, a small network trained on 40,000 practice attacks tells him how the attack would end. If you fill your walls in time, he turns round.</p></div>
+      <div class="cardlet"><h3>He learns how you fight</h3><p>He remembers when you usually attack, how strong and with what, and prepares for it in your next match. All of that stays on your computer.</p></div>
+    </div>
+    <table class="vs">
+      <thead><tr><th></th><th>The built-in lords</th><th>Lord David</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Attack</th><td>March when a fixed number of soldiers is ready</td><td>Marches when he expects to win, a minute into the match if you are open. Takes a last look outside your castle and may go home for more men</td></tr>
+        <tr><th scope="row">Economy</th><td>Builds the farms and workshops of a fixed plan, on the nearest ground as the crow flies</td><td>Asks what this map pays back soonest, by the real walk from his keep: fields on green land, huts at trees, stone and iron where the way is short</td></tr>
+        <tr><th scope="row">Target</th><td>One rule for the whole match, such as the nearest or the richest</td><td>The rival who is likeliest to fall for the length of the road. A hint from you can tip the choice</td></tr>
+        <tr><th scope="row">Talk</th><td>Recorded lines at set moments</td><td>41 recorded lines and 20 videos, remarks about what you both do, and a real conversation</td></tr>
+        <tr><th scope="row">Deals</th><td>Allies take orders from a panel</td><td>Sells rivals five minutes of peace. As your ally he understands plain words, and comes by himself when your castle is stormed</td></tr>
+        <tr><th scope="row">Memory</th><td>Every match starts from zero</td><td>Knows how you fought last time, and tells you so</td></tr>
+        <tr><th scope="row">Fire</th><td>Wells where the castle plan has them</td><td>A well for every quarter, more where it burns</td></tr>
+      </tbody>
+    </table>
+    <p class="meta" style="margin-top:16px">He gets no bonus gold and no hidden information: same prices, same workers, and only what any player can see.</p>
+  </div>
+</section>
+
+<section id="talk">
+  <div class="wrap">
+    <h2>Talk to him</h2>
+    <div class="talk">
+      <figure style="margin:0"><img class="shot" src="chat.jpg" alt="The chat window: the player asks for peace, David names 700 gold, the player agrees, and David confirms five minutes of peace"><figcaption>A deal in the game: he names his price, you say yes, and his army stays at home.</figcaption></figure>
+      <div>
+        <ul class="plain">
+          <li><b>“Peace?”</b> He names a price for five minutes. Pay it, and his army turns round and his torches go out. Attack him anyway, and the peace is over.</li>
+          <li><b>“Attack the Rat instead.”</b> He thinks about it. If it is a close choice, he goes for the Rat.</li>
+          <li><b>“I will crush you!”</b> He takes you at your word and mans his walls.</li>
+          <li><b>“What are you doing?”</b> He tells you what anybody could see: that his men are on your walls, that his village burns, or that somebody else is at his gate.</li>
+          <li><b>“Help!”</b> As your ally he sends his army. “Attack the Rat”, “send me 50 stone” and “stop” work, too.</li>
+        </ul>
+        <p style="margin:18px 0 0">On a Mac with Apple Intelligence (macOS 26 or later) the language model on your own computer works out what you mean and words his small talk. What he says about the match always comes from the match itself. Without the model he goes by the words you use. Nothing you write to him in a solo game leaves your Mac.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="thinks">
+  <div class="wrap">
+    <h2>How he thinks</h2>
+    <div class="talk">
+      <div>
+        <p style="margin-top:0"><b>Every five seconds he takes stock</b>: every army, tower and wall he can see, the length of the roads, his gold and his people. A neural network with 64 inputs then tells him how an attack on each rival would end, and whom he should hire to make it better. It was trained on the graphics card with 40,000 attacks from practice matches, against computer lords and against a stand-in for a player who hires guards when he sees the army coming. In the game it runs in whole numbers on the processor, so LAN games, saves and replays stay in step.</p>
+        <p><b>He learns from you.</b> In solo games he notes when you first attack, how strong you come, how much armour your men wear and how often you raid. In the next match he is ready for it. A second small network watches your troops and warns him when you seem to be on your way.</p>
+        <p><b>You can help train him.</b> Your last 20 matches against him stay on your Mac as replays. If you like, share one in <b>Extras → Custom lords</b>. Nothing is sent by itself. <a href="../install/#david">What is stored and how to turn it off</a></p>
+      </div>
+      <figure style="margin:0"><img class="shot" src="village.jpg" alt="Orchards, dairy farms and wheat fields fill the green land"><figcaption>His land on Edessa after ten minutes: the green belongs to orchards, dairies and wheat, and huts stand at the trees.</figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <section id="trailer">
   <div class="wrap">
@@ -255,7 +326,7 @@
       <dt>Difficulty</dt><dd>Cold steel. He does not lose his temper, and rarely the battle.</dd>
       <dt>Favourite troops</dt><dd>Swordsmen, assassins and crossbowmen.</dd>
       <dt>Castles</dt><dd>Square stone fortresses, crossbows on every tower, pits before the gates. Eight castle layouts of his own.</dd>
-      <dt>Play style</dt><dd>Comes early if you are weak, tears down farms nobody guards, then storms your keep in one blow. Kind to his own people, no quarter for anyone else.</dd>
+      <dt>Play style</dt><dd>Comes early if you are weak, burns what nobody guards, then storms your keep in one blow. Write to him: his word has a price, and he keeps it.</dd>
       <dt>In his voice</dt><dd>41 spoken lines in German-accented English, and 20 reaction videos: his big lines have their own, the rest pick from nine moods.</dd>
       <dt>On the map</dt><dd>His own figure: black surcoat, rooster shield, the long sword, in every pose.</dd>
     </dl>
@@ -265,25 +336,28 @@
 
 <section>
   <div class="wrap">
-    <h2>David 2.3</h2>
-    <p>He no longer waits for a fixed army. Every few seconds he counts your men, towers and walls and judges whether an attack would succeed. Leave your keep open and he sets out at once. On long roads his swordsmen leave first and assassins catch up with them. Outside your castle he takes one last look: if you have filled the walls in the meantime, he may go home and come back with more men.</p>
-    <p>At home he builds where the walk is short, keeps his people at work and changes trades when woods and meadows run out. Guards wait among his far farms, men from the walls come to help, and a squad hunts lions that get too close. His castle walls go up once somebody threatens him or he can spare the money.</p>
-    <p>He pays the same prices as everybody and only uses what any player can see. A small neural network, trained on 36,000 practice attacks, judges his chances. It is part of the game and needs neither Apple Intelligence nor a connection.</p>
-    <p>In solo conquest games he can also learn how you attack and remember it for the next match. Open <b>Extras → Custom lords</b> to see his controls and Apple Intelligence status under his name. Local learning and replies default to on. See <a href="../install/#david">learning, replies and manual sharing</a>.</p>
+    <h2>New in David 2.4</h2>
+    <ul class="plain">
+      <li><b>The chat</b>, in solo and LAN games, with peace deals, hints and warnings that change what he does.</li>
+      <li><b>A village that fits the map.</b> No more woodcutters on farmland or in the desert, a well for every quarter, and nobody goes hungry next to a full chest.</li>
+      <li><b>A retrained network</b> that knows whether you can still hire soldiers when you see him coming.</li>
+      <li><b>Torch bearers</b> who look for houses that nobody guards.</li>
+      <li><b>Help for his allies</b> without being asked.</li>
+    </ul>
     <h2>Add him to your game</h2>
     <div class="steps">
       <div class="step">
         <h3>Strong Hold (Mac)</h3>
         <ol>
-          <li>Update Strong Hold to 0.25.12 or newer first. Open <b>Extras</b>, then choose <b>Get</b> or <b>Update</b> next to his name.</li>
+          <li>Update Strong Hold to 0.25.13 or newer first. Open <b>Extras</b>, then choose <b>Get</b> or <b>Update</b> next to his name.</li>
           <li>Or by hand: download the zip above (from the <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/lords">custom lords release</a>), leave it zipped, then Extras &gt; <b>Import lord (.zip)</b>, or drop it on the game window.</li>
           <li>His face joins the lords in Skirmish &gt; Add AI. The red (!) on it opens his page.</li>
         </ol>
         <p>LAN games: every player needs the same version of him (Extras shows Update when yours is older).</p>
-        <p>Start a new skirmish to play against <b>2.3</b>. Existing saves keep their original strategy.</p>
+        <p>Start a new skirmish to play against <b>2.4</b>. Saves with David 1.5 to 2.2 keep their original strategy.</p>
       </div>
     </div>
-    <p class="meta" style="margin-top:22px">Version 2.3 &middot; SHA-256 of the zip: <code>f697ab4bd62192bd24ff4bb412fda096932ead18f13ddc5bec18d2b33f77d44f</code></p>
+    <p class="meta" style="margin-top:22px">Version 2.4 &middot; SHA-256 of the zip: <code>9ff74298c651261c49d772b54abdedd1b77848e49c7e825efad362d789662f15</code></p>
   </div>
 </section>
 
