@@ -50,6 +50,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Release history
 
+**[0.25.12](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.12) · Lord David 2.3.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new skirmish. He attacks as soon as he expects to win, builds for the map and guards his farms. Fill your walls while his army is on the road and he may turn back for more men. All LAN players need **0.25.12**.
+
 **[0.25.11](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.11) · Map browser and victory screen.** Scroll, search and filter maps in Skirmish, LAN and Sandbox. The match pauses the moment it’s decided. Watch the winning army charge any remaining enemy lords behind the results panel, then review the statistics or save the replay. All LAN players need **0.25.11**.
 
 **[0.25.10](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.10) · King of the Hill.** Both staircases and their landings stay intact under attack, even after the fort changes hands. Everyone in a LAN match needs **0.25.10**.
@@ -85,6 +87,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.12](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.12) | 25 Dec 2026 | Lord David 2.3 scouts his rivals, attacks as soon as he expects to win and fits his economy to the map. He guards his far farms, hunts nearby lions and has more to say about the battle. Everyone in a LAN match needs 0.25.12. |
 | [0.25.11](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.11) | 24 Dec 2026 | The map browser adds a scrollbar, search and filters. Matches pause immediately on victory while the final charge plays behind the results. All LAN players need 0.25.11. |
 | [0.25.10](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.10) | 24 Dec 2026 | Both staircases and landings at the King of the Hill fort are now indestructible. Everyone in a LAN match needs 0.25.10. |
 | [0.25.9](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.9) | 24 Dec 2026 | New LAN matches use the starting positions the host chose on the lobby map. Everyone in the match needs 0.25.9. |
