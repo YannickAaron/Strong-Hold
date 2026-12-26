@@ -51,6 +51,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Release history
 
+**[0.25.14](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.14) · Lord David 2.5.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new skirmish. He is greedy now: his first gold goes into the village, he always knows how your attack on him would end, and then he turns his riches into one huge army. In longer matches he builds a castle. And he remembers: ask him what happened, who started it or why he burnt your farm. Dare him and he comes sooner; insult him and peace gets dearer. All LAN players need **0.25.14**.
+
 **[0.25.13](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.13) · Lord David 2.4.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new skirmish. Press Enter and write to him: he knows what goes on in the match, sells peace and keeps his word. He farms the green land, puts out fires and judges better whether you can stop him. All LAN players need **0.25.13**.
 
 **[0.25.12](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.12) · Lord David 2.3.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new skirmish. He attacks as soon as he expects to win, builds for the map and guards his farms. Fill your walls while his army is on the road and he may turn back for more men. All LAN players need **0.25.12**.
@@ -90,6 +92,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.14](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.14) | 26 Dec 2026 | Lord David 2.5 is greedy, with an eye on you: village first, slingers when you come, then a huge army. In longer matches he builds a castle. He keeps a diary of the match and remembers what you wrote. He follows a conversation, takes a dare and minds your manners. His men leave places where they can be shot, and his village keeps growing. Your last 50 matches against him are kept, now from LAN games, too. Everyone in a LAN match needs 0.25.14. |
 | [0.25.13](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.13) | 25 Dec 2026 | Write to Lord David 2.4 in a skirmish or in the LAN chat. He knows what goes on, sells five minutes of peace and helps his allies. His village fits the map and survives fires. Your last 20 matches against him stay on your Mac, and you can share one to help train him. Everyone in a LAN match needs 0.25.13. |
 | [0.25.12](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.12) | 25 Dec 2026 | Lord David 2.3 scouts his rivals, attacks as soon as he expects to win and fits his economy to the map. He guards his far farms, hunts nearby lions and has more to say about the battle. Everyone in a LAN match needs 0.25.12. |
 | [0.25.11](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.11) | 24 Dec 2026 | The map browser adds a scrollbar, search and filters. Matches pause immediately on victory while the final charge plays behind the results. All LAN players need 0.25.11. |

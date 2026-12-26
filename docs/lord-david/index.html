@@ -123,11 +123,11 @@
   <div class="wrap">
     <img class="arms" src="arms.png" alt="The Lindschied arms: a black rooster on gold">
     <h1>Lord David von Lindschied</h1>
-    <p class="sub">The Cold Rooster of the Rhineland. An AI lord for Strong Hold who thinks before he marches, answers when you write to him and remembers how you fight.</p>
+    <p class="sub">The Cold Rooster of the Rhineland. An AI lord for Strong Hold who thinks before he marches, talks with you and remembers what happened.</p>
     <a class="btn primary" href="https://github.com/YannickAaron/Strong-Hold/releases/download/lords/Lord-David-von-Lindschied.zip">Download the lord (.zip, 54 MB)</a>
     <a class="btn ghost" href="#different">What makes him different</a>
     <a class="btn ghost" href="#trailer">Watch his story</a>
-    <div class="meta">David 2.4 requires <a href="../">Strong Hold</a> 0.25.13 or newer.</div>
+    <div class="meta">David 2.5 requires <a href="../">Strong Hold</a> 0.25.14 or newer.</div>
   </div>
 </header>
 
@@ -136,19 +136,21 @@
     <h2>What makes him different</h2>
     <p class="lead">The built-in lords play by fixed numbers: so many farms, so many soldiers, then the march. David looks at the map and at you, works out what pays and what would win, and changes his mind when things change. And you can talk to him.</p>
     <div class="cards">
-      <div class="cardlet"><h3>He talks with you</h3><p>Press Enter and write to him in English or German; he answers in English. He knows what goes on in the match, sells peace, takes hints and keeps his word. In LAN games he joins the players’ chat.</p></div>
-      <div class="cardlet"><h3>He judges with a neural network</h3><p>Before he marches, a small network trained on 40,000 practice attacks tells him how the attack would end. If you fill your walls in time, he turns round.</p></div>
+      <div class="cardlet"><h3>He talks with you</h3><p>Press Enter and write to him in English or German; he answers in English. Ask what happened and why, make a deal, or just chat. He keeps a diary of the match and remembers what you said. In LAN games he joins the players’ chat.</p></div>
+      <div class="cardlet"><h3>He judges with a neural network</h3><p>A small network trained on 44,000 practice attacks tells him how an attack would end: his on you, and yours on him. So he only marches when it is worth it, and calls up exactly the guards he needs. If you fill your walls in time, he turns round.</p></div>
       <div class="cardlet"><h3>He learns how you fight</h3><p>He remembers when you usually attack, how strong and with what, and prepares for it in your next match. All of that stays on your computer.</p></div>
     </div>
     <table class="vs">
       <thead><tr><th></th><th>The built-in lords</th><th>Lord David</th></tr></thead>
       <tbody>
         <tr><th scope="row">Attack</th><td>March when a fixed number of soldiers is ready</td><td>Marches when he expects to win, a minute into the match if you are open. Takes a last look outside your castle and may go home for more men</td></tr>
-        <tr><th scope="row">Economy</th><td>Builds the farms and workshops of a fixed plan, on the nearest ground as the crow flies</td><td>Asks what this map pays back soonest, by the real walk from his keep: fields on green land, huts at trees, stone and iron where the way is short</td></tr>
+        <tr><th scope="row">Economy</th><td>Builds the farms and workshops of a fixed plan, on the nearest ground as the crow flies</td><td>Greedy: his first gold goes into the village, not into soldiers. He asks what this map pays back soonest, by the real walk from his keep, and after a quarter of an hour comes the harvest: every coin buys men</td></tr>
+        <tr><th scope="row">Castle</th><td>Builds its castle plan step by step from the first minute</td><td>Village first, then the army. In a longer match, or when he is rich, gates, a closed wall, battlements and towers follow, all from his own stone</td></tr>
+        <tr><th scope="row">Guards</th><td>A fixed number, whoever lives next door</td><td>As many as it takes, when it takes them. While nobody could beat him he builds. When an army comes, cheap slingers wait for it</td></tr>
         <tr><th scope="row">Target</th><td>One rule for the whole match, such as the nearest or the richest</td><td>The rival who is likeliest to fall for the length of the road. A hint from you can tip the choice</td></tr>
-        <tr><th scope="row">Talk</th><td>Recorded lines at set moments</td><td>41 recorded lines and 20 videos, remarks about what you both do, and a real conversation</td></tr>
+        <tr><th scope="row">Talk</th><td>Recorded lines at set moments</td><td>41 recorded lines and 20 videos, remarks about what you both do, and a real conversation that he remembers</td></tr>
         <tr><th scope="row">Deals</th><td>Allies take orders from a panel</td><td>Sells rivals five minutes of peace. As your ally he understands plain words, and comes by himself when your castle is stormed</td></tr>
-        <tr><th scope="row">Memory</th><td>Every match starts from zero</td><td>Knows how you fought last time, and tells you so</td></tr>
+        <tr><th scope="row">Memory</th><td>Every match starts from zero</td><td>Knows how you fought last time and who won. During a match he remembers every raid, attack and broken promise</td></tr>
         <tr><th scope="row">Fire</th><td>Wells where the castle plan has them</td><td>A well for every quarter, more where it burns</td></tr>
       </tbody>
     </table>
@@ -160,16 +162,22 @@
   <div class="wrap">
     <h2>Talk to him</h2>
     <div class="talk">
-      <figure style="margin:0"><img class="shot" src="chat.jpg" alt="The chat window: the player asks for peace, David names 700 gold, the player agrees, and David confirms five minutes of peace"><figcaption>A deal in the game: he names his price, you say yes, and his army stays at home.</figcaption></figure>
+      <div>
+        <figure style="margin:0"><img class="shot" src="chat.jpg" alt="The chat window: the player asks for peace, David names 700 gold, the player agrees, and David confirms five minutes of peace"><figcaption>A deal in the game: he names his price, you say yes, and his army stays at home.</figcaption></figure>
+        <figure style="margin:24px 0 0"><img class="shot" src="talk.jpg" alt="The chat window: David answers a joke about his towers, quotes what the player wrote in minute 2 and says that his army has just left" loading="lazy"><figcaption>Small talk with a memory: he follows the conversation, quotes you, and tells you where his army is.</figcaption></figure>
+      </div>
       <div>
         <ul class="plain">
           <li><b>“Peace?”</b> He names a price for five minutes. Pay it, and his army turns round and his torches go out. Attack him anyway, and the peace is over.</li>
           <li><b>“Attack the Rat instead.”</b> He thinks about it. If it is a close choice, he goes for the Rat.</li>
-          <li><b>“I will crush you!”</b> He takes you at your word and mans his walls.</li>
+          <li><b>“I will crush you!”</b> He takes you at your word and mans his walls. If your attack fails, he quotes you.</li>
+          <li><b>“Why did you burn my farm?”</b> He looks into his diary: “You began. In minute 4 you tore down 3 farms and a bakery of mine.” “What happened?”, “who started it?” and “what did I say?” work, too.</li>
+          <li><b>“Come and get me!”</b> Dare him and he marches as soon as the odds are fair, without waiting for better ones. He still stays at home with an army that is bound to lose.</li>
+          <li><b>Manners.</b> He never swears back. But insults make his peace dearer, and if you go on he stops answering until you apologise.</li>
           <li><b>“What are you doing?”</b> He tells you what anybody could see: that his men are on your walls, that his village burns, or that somebody else is at his gate.</li>
           <li><b>“Help!”</b> As your ally he sends his army. “Attack the Rat”, “send me 50 stone” and “stop” work, too.</li>
         </ul>
-        <p style="margin:18px 0 0">On a Mac with Apple Intelligence (macOS 26 or later) the language model on your own computer works out what you mean and words his small talk. What he says about the match always comes from the match itself. Without the model he goes by the words you use. Writing needs a keyboard, so for now it works on the Mac, not on iPhone and iPad. Nothing you write to him in a solo game leaves your Mac.</p>
+        <p style="margin:18px 0 0">On a Mac with Apple Intelligence (macOS 26 or later) the language model on your own computer works out what you mean and follows the conversation in his small talk. What he says about the match always comes from the match itself. Without the model he goes by the words you use. Writing needs a keyboard, so for now it works on the Mac, not on iPhone and iPad. Nothing you write to him in a solo game leaves your Mac.</p>
       </div>
     </div>
   </div>
@@ -180,12 +188,14 @@
     <h2>How he thinks</h2>
     <div class="talk">
       <div>
-        <p style="margin-top:0"><b>Every five seconds he takes stock</b>: every army, tower and wall he can see, the length of the roads, his gold and his people. A neural network with 64 inputs then tells him how an attack on each rival would end, and whom he should hire to make it better. It was trained on the graphics card with 40,000 attacks from practice matches, against computer lords and against a stand-in for a player who hires guards when he sees the army coming. In the game it runs in whole numbers on the processor, so LAN games, saves and replays stay in step.</p>
+        <p style="margin-top:0"><b>Every five seconds he takes stock</b>: every army, tower and wall he can see, the length of the roads, his gold and his people. A neural network with 64 inputs then tells him how an attack on each rival would end, and how each rival’s attack on <em>him</em> would. It was trained on the graphics card with 44,000 attacks from practice matches: on computer lords, on a stand-in for a player who hires men when he sees the army coming, and on himself. In the game it runs in whole numbers on the processor, so LAN games, saves and replays stay in step.</p>
+        <p><b>So he can afford to be greedy.</b> As long as nobody could beat him today, every coin goes into the village. If that changes he calls up slingers, 12 gold each, as many as it takes. In trials a thousand gold in slingers saved his castle three times out of four; the same money in crossbowmen was no better than no guard at all. After a quarter of an hour comes the harvest: an army of assassins, and he marches when the network says he will win.</p>
         <p><b>He learns from you.</b> In solo games he notes when you first attack, how strong you come, how much armour your men wear and how often you raid. In the next match he is ready for it. A second small network watches your troops and warns him when you seem to be on your way.</p>
-        <p><b>You can help train him.</b> Your last 20 matches against him stay on your Mac as replays. If you like, share one in <b>Extras → Custom lords</b>. Nothing is sent by itself. <a href="../install/#david">What is stored and how to turn it off</a></p>
+        <p><b>You can help train him.</b> Your last 50 matches against him stay on your Mac as replays, solo and LAN. If you like, share one in <b>Extras → Custom lords</b>. Nothing is sent by itself. <a href="../install/#david">What is stored and how to turn it off</a></p>
       </div>
       <figure style="margin:0"><img class="shot" src="village.jpg" alt="Orchards, dairy farms and wheat fields fill the green land"><figcaption>His land on Edessa after ten minutes: the green belongs to orchards, dairies and wheat, and huts stand at the trees.</figcaption></figure>
     </div>
+    <figure style="margin:28px 0 0"><img class="shot" src="castle.jpg" alt="A stone castle with six square towers, two gates and battlements, a village with orchards around it" loading="lazy"><figcaption>His castle on The Forest Oasis after 18 minutes: two gates, a closed wall, six towers, and 250 people around it.</figcaption></figure>
   </div>
 </section>
 
@@ -324,9 +334,9 @@
     <h2>At a glance</h2>
     <dl class="glance">
       <dt>Difficulty</dt><dd>Cold steel. He does not lose his temper, and rarely the battle.</dd>
-      <dt>Favourite troops</dt><dd>Swordsmen, assassins and crossbowmen.</dd>
+      <dt>Favourite troops</dt><dd>Assassins for the storm, slingers at home.</dd>
       <dt>Castles</dt><dd>Square stone fortresses, crossbows on every tower, pits before the gates. Eight castle layouts of his own.</dd>
-      <dt>Play style</dt><dd>Comes early if you are weak, burns what nobody guards, then storms your keep in one blow. Write to him: his word has a price, and he keeps it.</dd>
+      <dt>Play style</dt><dd>Greedy, with an eye on you: he builds first, burns what nobody guards, and storms your keep in one blow when he expects to win. Write to him: his word has a price, and he keeps it.</dd>
       <dt>In his voice</dt><dd>41 spoken lines in German-accented English, and 20 reaction videos: his big lines have their own, the rest pick from nine moods.</dd>
       <dt>On the map</dt><dd>His own figure: black surcoat, rooster shield, the long sword, in every pose.</dd>
     </dl>
@@ -336,28 +346,32 @@
 
 <section>
   <div class="wrap">
-    <h2>New in David 2.4</h2>
+    <h2>New in David 2.5</h2>
     <ul class="plain">
-      <li><b>The chat</b>, in solo and LAN games, with peace deals, hints and warnings that change what he does.</li>
-      <li><b>A village that fits the map.</b> No more woodcutters on farmland or in the desert, a well for every quarter, and nobody goes hungry next to a full chest.</li>
-      <li><b>A retrained network</b> that knows whether you can still hire soldiers when you see him coming.</li>
-      <li><b>Torch bearers</b> who look for houses that nobody guards.</li>
-      <li><b>Help for his allies</b> without being asked.</li>
+      <li><b>Greedy.</b> His first gold goes into the village: on good land 180 people after five minutes instead of 120. He finds places for quarries and mines he used to miss, and after a quarter of an hour comes the harvest: a huge army.</li>
+      <li><b>An eye on you.</b> He works out all the time how your attack on him would end. While it would fail he builds; when it would not he calls up slingers, as many as it takes.</li>
+      <li><b>He beats the old David.</b> In 136 duels with David 2.4 on 68 maps, from both sides, he won 73 and lost 19; the rest were undecided after half an hour.</li>
+      <li><b>A castle.</b> Gates, a closed wall, battlements and towers in longer matches, all from his own stone.</li>
+      <li><b>A memory.</b> A diary of the match, what you wrote to him, and who won the last time.</li>
+      <li><b>A real conversation.</b> His small talk follows what was said before, and he minds your manners.</li>
+      <li><b>Out of the arrows.</b> His men leave places where archers can shoot them and they cannot strike back, and he notices archers who shoot his farmers from far away.</li>
+      <li><b>No idle hands.</b> If you wall yourself in, his torch bearers go back to work.</li>
+      <li><b>A village that keeps growing</b> in long matches, also when the woods are gone.</li>
     </ul>
     <h2>Add him to your game</h2>
     <div class="steps">
       <div class="step">
         <h3>Strong Hold (Mac)</h3>
         <ol>
-          <li>Update Strong Hold to 0.25.13 or newer first. Open <b>Extras</b>, then choose <b>Get</b> or <b>Update</b> next to his name.</li>
+          <li>Update Strong Hold to 0.25.14 or newer first. Open <b>Extras</b>, then choose <b>Get</b> or <b>Update</b> next to his name.</li>
           <li>Or by hand: download the zip above (from the <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/lords">custom lords release</a>), leave it zipped, then Extras &gt; <b>Import lord (.zip)</b>, or drop it on the game window.</li>
           <li>His face joins the lords in Skirmish &gt; Add AI. The red (!) on it opens his page.</li>
         </ol>
         <p>LAN games: every player needs the same version of him (Extras shows Update when yours is older).</p>
-        <p>Start a new skirmish to play against <b>2.4</b>. Saves with David 1.5 to 2.2 keep their original strategy.</p>
+        <p>Start a new skirmish to play against <b>2.5</b>. Saves with David 1.5 to 2.2 keep their original strategy.</p>
       </div>
     </div>
-    <p class="meta" style="margin-top:22px">Version 2.4 &middot; SHA-256 of the zip: <code>9ff74298c651261c49d772b54abdedd1b77848e49c7e825efad362d789662f15</code></p>
+    <p class="meta" style="margin-top:22px">Version 2.5 &middot; SHA-256 of the zip: <code>7e729cd894765e6f484b8dd0233299e7dcccc9bdf136172d2dc56cf3c4df96a3</code></p>
   </div>
 </section>
 
