@@ -37,7 +37,7 @@
     <h1 class="gap-s">Lord David<br>von Lindschied</h1>
     <p class="deck">An AI lord with a neural network, a memory and a sharp tongue.</p>
     <p class="actions"><a class="button gold" href="https://github.com/YannickAaron/Strong-Hold/releases/download/lords/Lord-David-von-Lindschied.zip">Get Lord David</a><a class="button outline" href="#thinks">See his brain</a></p>
-    <p class="fine gap-s">Version 2.6, 54 MB. Needs <a href="../">Strong Hold</a> 0.25.17 or newer.</p>
+    <p class="fine gap-s">Version 2.7, 54 MB. Needs <a href="../">Strong Hold</a> 0.25.19 or newer.</p>
   </div></div>
 </section>
 
@@ -45,19 +45,19 @@
 
 <section class="black band" id="thinks">
   <div class="wrap">
-    <h2>This is his whole brain</h2>
-    <p class="lead">6,339 numbers, and every square is one of them. Gold pushes a thought up, blue holds it down. The file is 13 KB, smaller than this website’s icon.</p>
+    <h2>This is the part of his brain that judges you</h2>
+    <p class="lead">6,851 numbers, and nearly every square is one of them. Gold pushes a thought up, blue holds it down. A second network of the same size knows computer lords and large fortresses. Both together are 28 KB.</p>
     <div class="brain gap">
-      <div style="flex:1 1 210px"><h3>What he sees</h3><ul class="sees"><li>Both armies, by troop type</li><li>Towers, and walls in the way</li><li>The real road to your keep</li><li>People and workshops</li><li>Can you still hire guards?</li><li>The clock, and who you are</li></ul></div>
-      <figure style="flex:2.2 1 400px"><h3>64 inputs meet 64 neurons</h3><img class="pixels" src="brain-1.png" width="64" height="64" alt="The weights of the first layer, 64 by 64 squares in gold and blue"></figure>
+      <div style="flex:1 1 210px"><h3>What he sees</h3><ul class="sees"><li>Both armies, by troop type</li><li>Towers, and walls in the way</li><li>Archers along the road, and your moat</li><li>The real road to your keep</li><li>People and workshops</li><li>Can you still hire guards?</li><li>The clock, and who you are</li></ul></div>
+      <figure style="flex:2.2 1 400px"><h3>72 inputs meet 64 neurons</h3><img class="pixels" src="brain-1.png" width="72" height="64" alt="The weights of the first layer, 72 by 64 squares in gold and blue"></figure>
       <div class="stack" style="flex:2 1 380px">
         <figure><h3>Then 32</h3><img class="pixels" src="brain-2.png" width="64" height="32" alt="The weights of the second layer, 64 by 32 squares"></figure>
         <figure><h3>Then three answers</h3><img class="pixels" src="brain-3.png" width="32" height="3" alt="The weights of the last layer, 32 by 3 squares"><figcaption class="answers"><span>Does the lord fall?</span><span>How badly is he hurt?</span><span>How many men does it cost?</span></figcaption></figure>
       </div>
     </div>
     <div class="grid rule gap-l" style="--min:240px">
-      <p class="figure"><strong>44,000</strong>practice attacks to learn from, trained on the graphics card.</p>
-      <p class="figure"><strong>9 of 10</strong>right about attacks on a stand-in for a human, on maps he had never seen.</p>
+      <p class="figure"><strong>50,000</strong>practice attacks to learn from, trained on the graphics card.</p>
+      <p class="figure"><strong>88 of 100</strong>right about storms on real players’ castles and stand-ins, on maps it had never seen.</p>
       <p class="figure"><strong>5 seconds</strong>between two looks at every army, tower and wall in sight.</p>
       <p class="figure"><strong>0 decimals</strong>He thinks in whole numbers, so every Mac in a LAN game agrees with him.</p>
     </div>
@@ -99,7 +99,7 @@
     <h2>He learns how you fight</h2>
     <div class="grid gap-s">
       <div><h3 class="accent">He remembers you</h3><p>When you first attack, how strong you come, how often you raid.</p></div>
-      <div><h3 class="accent">He sees you coming</h3><p>A second network watches your troops and goes on learning on your Mac.</p></div>
+      <div><h3 class="accent">He sees you coming</h3><p>A third network watches your troops and goes on learning on your Mac.</p></div>
       <div><h3 class="accent">It stays with you</h3><p>All of it is on your computer. <a href="../install/#david">What is stored, and how to switch it off</a></p></div>
     </div>
     <table class="gap-l">
@@ -118,14 +118,24 @@
 <section class="livery band">
   <div class="wrap">
     <div class="split">
-      <div><h2>Each version has to beat the last</h2><p class="gap-s">Castles taken when both versions went on from the same moments of real players’ matches, 102 lords in all.</p></div>
+      <div><h2>Each version has to beat the last</h2><p class="gap-s">Castles taken within twenty minutes when both versions went on from the same moments of real players’ matches, 102 lords in all.</p></div>
       <div class="big">
-        <p class="meter-label"><span>David 2.6</span><span>57</span></p><div class="meter" style="--v:55.9%"></div>
-        <p class="meter-label"><span>David 2.5</span><span>30</span></p><div class="meter" style="--v:29.4%;--c:#7a5a10"></div>
-        <p>What still stops him: a large fortress, built late.</p>
+        <p class="meter-label"><span>David 2.7</span><span>67</span></p><div class="meter" style="--v:65.7%"></div>
+        <p class="meter-label"><span>David 2.6</span><span>61</span></p><div class="meter" style="--v:59.8%;--c:#7a5a10"></div>
+        <p>What still stops him: a fortress that has grown for more than half an hour, and players who ride out against his engines.</p>
       </div>
     </div>
     <details class="gap">
+      <summary>New in David 2.7</summary>
+      <ul>
+      <li><b>He besieges you.</b> If you have thirty archers or more and his men alone have no fair chance, he builds up to twelve engines: trebuchets that outrange the ballista on your tower, then catapults. They aim at your archers, and he storms when the odds are good.</li>
+      <li><b>He still rushes.</b> Where men alone will do, he does not wait for engines. From 56 moments in the first fourteen minutes of four LAN games his first castle typically fell after 3:23 minutes, with David 2.6 after 4:48.</li>
+      <li><b>A network for you.</b> It learned from storms on castles of real players and sees the archers along the road, tiles under fire, your moat and your allies.</li>
+      <li><b>A late fortress can fall.</b> Between minutes 22 and 30 of the match he once lost he now takes 5 of 10 castles, David 2.6 took none. After minute 32 he still takes none.</li>
+      <li><b>Your answer:</b> ride out. When twelve swordsmen went for his engines every two minutes, he took 3 of 20 late castles instead of 7.</li>
+      </ul>
+    </details>
+    <details>
       <summary>New in David 2.6</summary>
       <ul>
       <li><b>Over the water.</b> Slaves with shovels fill your moat, and the army goes in behind them. When the way is dry they become torch bearers.</li>
@@ -193,9 +203,9 @@
       <ul>
         <li>Download the zip above (from the <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/lords">custom lords release</a>), leave it zipped, then choose <strong>Extras → Import lord (.zip)</strong> or drop it on the game window.</li>
         <li>The red (!) on his face in the lobby opens his page.</li>
-        <li>Start a new skirmish to play against 2.6. Saves with David 1.5 to 2.2 keep their original strategy.</li>
+        <li>Start a new skirmish to play against 2.7. Saves with David 1.5 to 2.2 keep their original strategy.</li>
         <li>The zip holds only this lord’s own files: personality, castles, pictures, voice, videos and his map figure, all made for him.</li>
-        <li>Version 2.6, SHA-256 of the zip: <code>66affb6d02257d5532f083c86eab151e409d4047afd889f9e5eb77f4182e76d1</code></li>
+        <li>Version 2.7, SHA-256 of the zip: <code>f0ac594f98c17dd097628b1cc4070d63c9a2e604dcd4d1e299ee5353633286a9</code></li>
       </ul>
     </details>
   </div>
