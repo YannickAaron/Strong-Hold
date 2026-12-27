@@ -14,7 +14,7 @@ The original music, familiar lords and one more mission before bed.</p>
 |---|---|---|
 | **The Trail.** Classic, Extreme, Sands of Time, ranks and custom trails. Return to the historical campaigns with their story pages. | **The battle.** The same troop orders, stances, rally flags, hotkeys and rival lords. Play skirmishes with Advanced Options or build in peace in Free Build. | **Your castle.** Your colours and shield, the scribe, reports, market, original voices, music and lord videos. Earn 38 of the 40 achievements locally (the other two need Steam Workshop and a newsletter). |
 
-[▶ Watch castle life on Mac](https://yannickaaron.github.io/Strong-Hold/#video) · The simulation is checked against the original as development continues.
+[▶ Watch it start and run in real time](https://yannickaaron.github.io/Strong-Hold/#video) · The simulation is checked against the original as development continues.
 
 ## King of the Hill
 
