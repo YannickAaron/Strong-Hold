@@ -210,7 +210,7 @@
     <ul class="plain">
       <li>The app on your device doesn't update itself: build it again with the newest Builder when a new version is out.</li>
       <li>The credits list and the picture behind the Crusader Trail screen are missing on iOS for now.</li>
-      <li>LAN games ask for local network access the first time. Multiplayer between a Mac and an iPhone hasn't been tested yet.</li>
+      <li>LAN games ask for local network access the first time. Multiplayer between a Mac and an iPhone, and invite codes on an iPhone, haven't been tested yet.</li>
       <li>A trackpad, mouse or keyboard on an iPad hasn't been tested yet: the game is made for touch.</li>
       <li>Writing to <a href="../lord-david/">Lord David</a> needs a keyboard, so for now it works on the Mac. He plays the same on iPhone and iPad.</li>
       <li>Older devices with little memory (2 to 3 GB) may close the game in big battles.</li>
@@ -223,7 +223,7 @@
     <h2>What it does</h2>
     <ul class="plain">
       <li><b>The Builder</b> does what the Mac app's setup does (Steam download through Valve's DepotDownloader, or your copy on the Mac) and writes the <code>.ipa</code> into <code>~/Library/Application Support/Strong Hold/</code>. It never uploads it anywhere.</li>
-      <li><b>The app on your device</b> keeps its saves and settings in its own storage. It goes online only for LAN games on your network and to list the custom lords and maps in Extras (from GitHub).</li>
+      <li><b>The app on your device</b> keeps its saves and settings in its own storage. It goes online only for multiplayer (on your network, or over the internet when you use an <a href="../install/#online">invite code</a>) and to list the custom lords and maps in Extras (from GitHub).</li>
       <li>Source code: <a href="https://github.com/YannickAaron/Strong-Hold-source">Strong-Hold-source</a> (<code>viewer/src/ipa.rs</code>, <code>viewer/bundle_ios.sh</code>, the touch controls in <code>viewer/src/gestures.rs</code>).</li>
     </ul>
   </div>

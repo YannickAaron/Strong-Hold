@@ -18,10 +18,11 @@
 html { scroll-padding-top: 85px }
 body { margin: 0; background: var(--night); color: var(--copy); font: 16px/1.65 system-ui, sans-serif }
 h1,h2,h3,p,figure,dl,dd { margin: 0 }
-h1,h2,h3,dt,strong { color: var(--heading) }
+h1,h2,h3,h4,dt,strong { color: var(--heading) }
 h1,h2,.brand { font: 600 clamp(2rem,3.55vw,3.25rem)/1.13 var(--display); text-wrap: balance }
-h3,dt { font: bold 1.4rem/1.25 var(--serif) }
+h3,h4,dt { font: bold 1.4rem/1.25 var(--serif) }
 h3 { margin-top: 22px }
+h4 { margin: 1.2rem 0 0 }
 p,dl,ul,ol { margin-top: .9em }
 li + li { margin-top: .6em }
 a { color: var(--gold); text-underline-offset: .2em; text-decoration-thickness: 1px }
@@ -132,6 +133,16 @@ a.media.film { cursor: pointer }
 .text,.moments { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 2.4rem }
 .text h3 { margin: 0 }
 dt { margin: 1.3rem 0 .25rem; font-size: 1.2rem }
+.sub { font: 600 clamp(1.5rem,2.5vw,2.15rem)/1.2 var(--display); text-align: center; margin: 4.5rem 0 1.6rem }
+.sub + .after { margin: -.7rem auto 1.6rem }
+.wide { max-width: 930px; margin: 3.4rem auto 0; text-align: center }
+#multiplayer ol,#multiplayer details ul { padding-left: 1.4rem }
+#multiplayer .grid h4 { margin: 0 }
+table { width: 100%; border-collapse: collapse }
+table :is(td,th) { padding: .85rem 1.2rem .85rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top }
+thead th { font: bold 1.2rem/1.25 var(--serif) }
+tbody th { width: 22%; color: var(--heading) }
+tbody td { width: 39% }
 .phone img { aspect-ratio: auto }
 a.phone.media { border-radius: 20px; border: 6px solid #050505 }
 .log { background: #181d1e }
@@ -222,6 +233,8 @@ dialog img,dialog video { max-height: 79dvh; object-fit: contain; background: #0
   .split .film::before { width: 50px }
   .pair { grid-template-columns: 1fr }
   .viewer-bar { padding-inline: .5rem; gap: .5rem; font-size: .8rem }
+  table { font-size: .88rem; line-height: 1.5 }
+  table :is(td,th) { padding: .7rem .7rem .7rem 0 }
   .label::before,.label::after { width: 32px }
 }
 @media (max-width: 420px) {

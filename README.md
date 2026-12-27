@@ -28,14 +28,14 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Multiplayer built for a long siege
 
-| [![Two-player game with ping and new houses](docs/img/lan.jpg)](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4) | [![Four co-op trails](docs/img/coop.jpg)](docs/img/coop.jpg) |
+| [![Two-player game with ping and new houses](docs/img/lan.jpg)](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4) | [![Co-op trails](docs/img/coop.jpg)](docs/img/coop.jpg) |
 |---|---|
 | **[▶ See LAN play](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4)** · Buildings show up immediately. Hover over your ping to check each connection. | **Fight side by side.** Play co-op trails, chat privately or by team, send insults and change speed or pause for everyone. |
 
 - **Play over the internet with an invite code.** Host a game, click **Invite friends** and send the code. Your friend clicks **Multiplayer → Paste invite code**. No account, no router settings, nothing else to install.
 - Or host and join on the same local network. Custom maps travel with the lobby. Spectators can join a running game without taking a player slot.
 - Drop out and rejoin. If the host leaves a local game, another player takes over; in an internet game every player keeps the match as a save to host again. Save the match and finish it another evening.
-- Use the **same version** on every Mac. Steam matchmaking isn’t supported.
+- Use the **same version** on every Mac. Steam matchmaking isn’t supported. [How multiplayer works, and everything you can do together](https://yannickaaron.github.io/Strong-Hold/#multiplayer)
 
 ## Beyond the original
 
