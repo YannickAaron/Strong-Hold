@@ -16,15 +16,34 @@ The original music, familiar lords and one more mission before bed.</p>
 
 [▶ Watch it start and run in real time](https://yannickaaron.github.io/Strong-Hold/#video) · The simulation is checked against the original as development continues.
 
-## King of the Hill
+## Improvements to the core game
 
-[![King of the Hill: red troops have captured the fort](docs/img/hill.jpg)](https://yannickaaron.github.io/Strong-Hold/#hill)
+Built in for everybody, whichever mods you play.
 
-Switch it on under **Extras → Mods**, or click the **Mods** line in a skirmish or LAN lobby. Drive the guards out and hold the ring. Your team earns **one point per game second** while you’re alone. One enemy inside stops the clock. Hold for **20 seconds** to claim the fort and put your archers above the fight. First to 180, 300 or 600 wins.
+- **Play on Mac.** Trackpad zoom and rotation, windowed or full screen, in-app updates. Tests on an M1 Max reached 120 fps and 12× fast-forward.
+- **[Play on iPhone & iPad](https://yannickaaron.github.io/Strong-Hold/ios/)** with touch controls and the Mac iPhone Builder.
+- **Command your army.** Pull one soldier from a group, filter by troop type and send reinforcements to separate rally flags.
+- **Watch the turning point.** Save solo and LAN replays, seek through the battle and check the graphs with F3.
+- **Make your own battlefield.** Shape terrain in the Map Editor, place keeps and troops, then play the map in Custom Skirmish or Sandbox.
 
-**[▶ Watch the fort change hands](https://yannickaaron.github.io/Strong-Hold/img/hill.mp4) · [▶ Watch the Rat take the hill](https://yannickaaron.github.io/Strong-Hold/img/hill-ai.mp4) · [See the Mods page](docs/img/mods.jpg)**
+### Multiplayer built for a long siege
 
-Look for your score in gold. **Hold to win** shows how long you still need to control the hill uncontested. Use **−** to shrink the scoreboard and **+** to expand it.
+| [![Two-player game with ping and new houses](docs/img/lan.jpg)](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4) | [![Co-op trails](docs/img/coop.jpg)](docs/img/coop.jpg) |
+|---|---|
+| **[▶ See LAN play](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4)** · Buildings show up immediately. Hover over your ping to check each connection. | **Fight side by side.** Play co-op trails, chat privately or by team, send insults and change speed or pause for everyone. |
+
+- **Play over the internet with an invite code.** Host a game, click **Invite friends** and send the code. Your friend clicks **Multiplayer → Paste invite code**. No account, no router settings, nothing else to install.
+- Or host and join on the same local network. Custom maps travel with the lobby. Spectators can join a running game without taking a player slot.
+- Drop out and rejoin. If the host leaves a local game, another player takes over; in an internet game every player keeps the match as a save to host again. Save the match and finish it another evening.
+- Use the **same version** on every Mac. Steam matchmaking isn’t supported. [How multiplayer works, and everything you can do together](https://yannickaaron.github.io/Strong-Hold/multiplayer/)
+
+## Lord David
+
+[![Lord David](docs/lord-david/poster.jpg)](https://yannickaaron.github.io/Strong-Hold/lord-david/)
+
+**[Meet Lord David von Lindschied](https://yannickaaron.github.io/Strong-Hold/lord-david/)**, a lord you can talk to. A neural network tells him whether he can beat you, he remembers how you fight, and he sells peace for a price. Get custom lords and maps in Extras or import a lord from ZIP.
+
+- **Talk to Lord David.** Press Enter in a skirmish, or use his name in the LAN chat. He understands English and German, on supported Macs with the help of Apple’s on-device language model, and [what you write changes what he does](https://yannickaaron.github.io/Strong-Hold/lord-david/#talk).
 
 ## Mods
 
@@ -41,33 +60,19 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 Building Interiors is Lionbanner’s work, used with his permission. None of his files are in Strong Hold: when you click **Get**, the app downloads them from his GitHub page (65 MB) and converts them on your Mac.
 
-## Multiplayer built for a long siege
+### King of the Hill
 
-| [![Two-player game with ping and new houses](docs/img/lan.jpg)](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4) | [![Co-op trails](docs/img/coop.jpg)](docs/img/coop.jpg) |
-|---|---|
-| **[▶ See LAN play](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4)** · Buildings show up immediately. Hover over your ping to check each connection. | **Fight side by side.** Play co-op trails, chat privately or by team, send insults and change speed or pause for everyone. |
+[![King of the Hill: red troops have captured the fort](docs/img/hill.jpg)](https://yannickaaron.github.io/Strong-Hold/king-of-the-hill/)
 
-- **Play over the internet with an invite code.** Host a game, click **Invite friends** and send the code. Your friend clicks **Multiplayer → Paste invite code**. No account, no router settings, nothing else to install.
-- Or host and join on the same local network. Custom maps travel with the lobby. Spectators can join a running game without taking a player slot.
-- Drop out and rejoin. If the host leaves a local game, another player takes over; in an internet game every player keeps the match as a save to host again. Save the match and finish it another evening.
-- Use the **same version** on every Mac. Steam matchmaking isn’t supported. [How multiplayer works, and everything you can do together](https://yannickaaron.github.io/Strong-Hold/multiplayer/)
+Switch it on under **Extras → Mods**, or click the **Mods** line in a skirmish or LAN lobby. Drive the guards out and hold the ring. Your team earns **one point per game second** while you’re alone. One enemy inside stops the clock. Hold for **20 seconds** to claim the fort and put your archers above the fight. First to 180, 300 or 600 wins.
 
-## Beyond the original
+**[▶ Watch the fort change hands](https://yannickaaron.github.io/Strong-Hold/img/hill.mp4) · [▶ Watch the Rat take the hill](https://yannickaaron.github.io/Strong-Hold/img/hill-ai.mp4) · [See the Mods page](docs/img/mods.jpg)**
 
-| [![Lord David](docs/lord-david/poster.jpg)](https://yannickaaron.github.io/Strong-Hold/lord-david/) | [![The Mods page with its switches](docs/img/mods.jpg)](docs/img/mods.jpg) |
-|---|---|
-| **[Meet Lord David von Lindschied](https://yannickaaron.github.io/Strong-Hold/lord-david/)**, a lord you can talk to. A neural network tells him whether he can beat you, he remembers how you fight, and he sells peace for a price. Get custom lords and maps in Extras or import a lord from ZIP. | **Pick your rules** under Extras → Mods. Sassanid Knight adds the Sassanid Stable and a knight whose first hit after a six-tile charge does double damage. Competitive Start gives each human 100 wood, 100 bread and no gold. |
-
-- **Talk to Lord David.** Press Enter in a skirmish, or use his name in the LAN chat. He understands English and German, on supported Macs with the help of Apple’s on-device language model, and [what you write changes what he does](https://yannickaaron.github.io/Strong-Hold/lord-david/#talk).
-- **Command your army.** Pull one soldier from a group, filter by troop type and send reinforcements to separate rally flags.
-- **Watch the turning point.** Save solo and LAN replays, seek through the battle and check the graphs with F3.
-- **Make your own battlefield.** Shape terrain in the Map Editor, place keeps and troops, then play the map in Custom Skirmish or Sandbox.
-- **Play on Mac.** Trackpad zoom and rotation, windowed or full screen, in-app updates. Tests on an M1 Max reached 120 fps and 12× fast-forward.
-- **[Play on iPhone & iPad](https://yannickaaron.github.io/Strong-Hold/ios/)** with touch controls and the Mac iPhone Builder.
+Look for your score in gold. **Hold to win** shows how long you still need to control the hill uncontested. Use **−** to shrink the scoreboard and **+** to expand it.
 
 ## Release history
 
-**[0.25.20](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.20) · Look inside your buildings.** Open **Extras → Mods**, click **Get** next to Building Interiors and rest the mouse on a building in your next game. The mod is by [Lionbanner](https://zoltron-tech.github.io/lionbanner/). The same page switches King of the Hill, the Sassanid Knight and the Competitive Start, and remembers them. Turning a large map no longer stutters as it did. Works in multiplayer games with 0.25.19.
+**[0.25.20](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.20) · New mod: look inside your buildings.** Open **Extras → Mods**, click **Get** next to Building Interiors and rest the mouse on a building in your next game. The mod is by [Lionbanner](https://zoltron-tech.github.io/lionbanner/). The same page switches King of the Hill, the Sassanid Knight and the Competitive Start, and remembers them. Turning a large map no longer stutters as it did. Works in multiplayer games with 0.25.19.
 
 **[0.25.19](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.19) · Lord David 2.7.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new skirmish. A large fortress no longer keeps him out for good: he brings trebuchets that outrange your ballistas, then catapults, and storms when enough of your archers have fallen. Where men alone will do, he still rushes. Ride out against his engines. All players need **0.25.19**.
 
