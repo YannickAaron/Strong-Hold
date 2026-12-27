@@ -4,93 +4,98 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install Strong Hold · Steam setup and languages</title>
-  <meta name="description" content="Install Strong Hold on Apple Silicon, sign in with Steam or use an existing copy, and switch between English and German text and voices.">
+  <meta name="description" content="Install Strong Hold on Apple Silicon, sign in with Steam or use an existing copy, and switch between English, German and Polish text and voices.">
+  <meta property="og:title" content="Install Strong Hold · Steam setup and languages">
+  <meta property="og:description" content="Install Strong Hold on Apple Silicon, sign in with Steam or use an existing copy, and switch between English, German and Polish text and voices.">
+  <meta property="og:image" content="https://yannickaaron.github.io/Strong-Hold/img/hero.jpg">
   <link rel="icon" href="../img/icon.png">
+  <link rel="preload" href="../cinzel-semibold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../site.css">
   <script defer src="../site.js"></script>
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="../"><img src="../img/icon.png" width="44" height="44" alt="">Strong Hold</a>
-    <nav aria-label="Guide">
-      <a href="#install">Install on Mac</a>
-      <a href="#steam">Steam setup</a>
-      <a href="#language">Languages</a>
-      <a href="#privacy">Privacy</a>
+    <a class="brand" href="../"><img src="../img/icon.png" width="42" height="42" alt="">Strong Hold</a>
+    <nav aria-label="Main">
+      <a href="../#features">Original &amp; new</a>
+      <a href="../#works">What works</a>
+      <a href="../engine/">Engine</a>
+      <a href="../multiplayer/">Multiplayer</a>
+      <a href="../lord-david/">Lord David</a>
+      <a href="../ios/">iPhone &amp; iPad</a>
+      <a href="../install/" aria-current="page">Install</a>
     </nav>
-    <a class="guide" href="../ios/">iPhone &amp; iPad →</a>
   </div>
 </header>
 <main>
-  <section class="chapter start" id="install">
-    <p class="label">Mac install guide</p>
-    <h1>From Steam to your keep</h1>
-    <p>Apple Silicon (M1 or newer) · macOS 12+ · About 9.5 GB free</p>
-    <p>You’ll need your own <a href="https://store.steampowered.com/app/3024040/">Stronghold Crusader: Definitive Edition</a> on Steam.</p>
-    <div class="actions">
-      <a class="button" href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg">Download for Mac</a>
-      <a class="button outline" href="#language">Switch languages ↓</a>
+<section class="night band" id="install">
+  <div class="wrap split" style="align-items:flex-end">
+    <div class="big"><h1>From Steam to your keep</h1><p class="lead">Three steps and a few minutes of waiting.</p></div>
+    <div>
+      <p>M1 or newer · macOS 12 or newer<br>About 9.5 GB free<br><a href="https://store.steampowered.com/app/3024040/">Your own Steam copy</a></p>
+      <p class="actions"><a class="button" href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg"><svg width="20" height="20" aria-hidden="true"><use href="../img/icons.svg#download"/></svg>Download for Mac</a></p>
     </div>
-  </section>
-  <div class="paper chapter">
-    <div class="wrap instructions">
-      <section>
-        <h2>1. Open Strong Hold</h2>
-        <p>Open the downloaded DMG. Drag <strong>Strong Hold</strong> into <strong>Applications</strong>, then open it from there.</p>
-        <p>The app isn’t notarized by Apple. If macOS blocks it, verify you downloaded it from <a href="https://github.com/YannickAaron/Strong-Hold/releases/latest">the official project release</a> before continuing.</p>
-        <ul>
-          <li><strong>macOS 15 or later:</strong> after trying to open it, go to System Settings → Privacy &amp; Security → Open Anyway.</li>
-          <li><strong>macOS 12–14:</strong> in Applications, Control-click Strong Hold and choose Open. Confirm once.</li>
-        </ul>
-      </section>
-      <section id="steam">
-        <h2>2. Get your game files</h2>
-        <p>The download contains the port. Setup gets the art, maps, music and voices from your copy. Pick whichever route works for you.</p>
-        <div class="pair">
-          <article>
-            <a class="media" href="../img/setup-steam.jpg"><img src="../img/setup-steam.jpg" alt="First-time setup with Download from Steam at the bottom right"></a>
-            <h3>Download from Steam</h3>
-            <p>Stay online and choose <strong>Download from Steam</strong>. Scan the QR code with Steam Mobile, or enter your Steam username, password and Steam Guard code. Use the account that owns the game.</p>
-            <p>You don’t need Steam installed on your Mac. Strong Hold passes your password to DepotDownloader once and doesn’t store it.</p>
-          </article>
-          <article>
-            <a class="media" href="../img/setup.jpg"><img src="../img/setup.jpg" alt="Setup has found a local copy and offers Use This Copy"></a>
-            <h3>Already on this Mac?</h3>
-            <p>If setup finds the game, including a CrossOver installation, click <strong>Use This Copy</strong>. Otherwise click <strong>Choose Game Folder…</strong> and select the installed game’s folder.</p>
-            <p>This skips the Steam download. The original installation and its saves stay where they are.</p>
-          </article>
-        </div>
-      </section>
-      <section>
-        <h2>3. Let setup finish</h2>
-        <p>Give the app a few minutes to <a class="media" href="../img/setup-progress.jpg" data-title="Preparing game files">prepare your files</a>. If the download stops, <strong>Try Again</strong> resumes it. When the main menu opens, you’re ready. Next time you’ll go straight to the game.</p>
-      </section>
-      <section id="language">
-        <h2>Switch languages</h2>
-        <ol>
+  </div>
+</section>
+
+<section class="paper band">
+  <div class="wrap stack" style="gap:72px">
+    <div class="split">
+      <div><h2>1. Open it</h2><p class="lead">Drag Strong Hold into Applications and open it there.</p><p class="gap-s">Apple has not notarized the app, so macOS asks once. If you got it from <a href="https://github.com/YannickAaron/Strong-Hold/releases/latest">our release page</a>:</p></div>
+      <div class="stack" style="gap:14px">
+        <p class="note"><strong>macOS 15 or newer</strong>After trying to open it: System Settings → Privacy &amp; Security → <strong>Open Anyway</strong></p>
+        <p class="note"><strong>macOS 12 to 14</strong>Control-click the app in Applications, then <strong>Open</strong></p>
+      </div>
+    </div>
+    <div class="split" id="steam">
+      <div>
+        <h2>2. Bring your game</h2><p class="lead">The download has no game files in it. Setup gets them from your copy.</p>
+        <h3 class="gap-s">From Steam</h3><p>Choose <strong>Download from Steam</strong>, then scan the QR code with Steam Mobile or sign in with the account that owns the game. You don’t need Steam on your Mac, and we don’t store your password.</p>
+        <h3 class="gap-s">Already on this Mac</h3><p>Setup finds it, CrossOver too. Click <strong><a class="media" href="../img/setup.jpg">Use This Copy</a></strong>, or choose the game’s folder. Your installation and its saves stay where they are.</p>
+      </div>
+      <a class="media" href="../img/setup-steam.jpg"><img loading="lazy" src="../img/setup-steam.jpg" width="680" height="592" alt="The setup window with the button Download from Steam" style="width:100%"></a>
+    </div>
+    <div class="split">
+      <div><h2>3. Wait a little</h2><p class="lead">Setup prepares your files once. Next time you go straight to the game.</p><p class="gap-s">Did the download stop? <strong>Try Again</strong> goes on where it left off.</p></div>
+      <a class="media" href="../img/setup-progress.jpg"><img loading="lazy" src="../img/setup-progress.jpg" width="680" height="592" alt="The setup window preparing the files, at 36 percent" style="width:100%"></a>
+    </div>
+  </div>
+</section>
+
+<section class="wine band" id="language">
+  <div class="wrap">
+    <div class="split">
+      <div><h2>English, Deutsch, Polski</h2><p class="lead">Game Options → Player Settings → Language.</p><p class="gap-s">Click the current language to change it. Missing voices or texts? One click gets them from Steam.</p></div>
+      <a class="media" href="../img/german.jpg" data-title="Deutsch: Spieloptionen → Spieler-Einstellungen → Sprache"><img loading="lazy" src="../img/german.jpg" width="1600" height="900" alt="The player settings in German" style="width:100%"></a>
+    </div>
+    <details class="gap">
+      <summary>Languages in detail</summary>
+      <ol>
           <li>From the main menu, open <strong>Game Options → Player Settings → Language</strong>.</li>
           <li>Click the current language to cycle through the choices. Select <strong>Deutsch</strong> for German, <strong>Polski</strong> for Polish or <strong>English</strong> to switch back. The port’s menus change immediately.</li>
           <li>If the matching files are missing, click <strong>Download the game files in this language</strong> and sign in to Steam again. You get the matching game text and voices, and your other game files stay as they are.</li>
         </ol>
-        <div class="pair">
-          <a class="media" href="../img/english.jpg"><img loading="lazy" src="../img/english.jpg" alt="English: Game Options → Player Settings → Language"></a>
-          <a class="media" href="../img/german.jpg"><img loading="lazy" src="../img/german.jpg" alt="Deutsch: Spieloptionen → Spieler-Einstellungen → Sprache"></a>
-        </div>
-        <p><strong>In German:</strong> Spieloptionen → Spieler-Einstellungen → Sprache. The download button reads “Die Spieldateien für diese Sprache herunterladen”. <strong>In Polish</strong> it reads “Pobierz pakiet językowy”.</p>
+      <p><strong>In German:</strong> Spieloptionen → Spieler-Einstellungen → Sprache. The download button reads “Die Spieldateien für diese Sprache herunterladen”. <strong>In Polish</strong> it reads “Pobierz pakiet językowy”.</p>
         <p>Steam downloads here support English, German and Polish. A line without a recording in your language plays in English. Other languages may appear if their text is already installed.</p>
-      </section>
-      <section>
-        <h2>Updates &amp; multiplayer</h2>
-        <p>Open <strong>Extras → Check for updates</strong>. Choose <strong>Update</strong>, then <strong>Restart to update</strong>. If you’re running from the DMG, move the app to Applications first. Your saves and settings stay in place.</p>
-        <p>For LAN play, use the same release on each Mac, connect to the same network and allow local network access if asked. One player hosts in Multiplayer and the others join. <a href="../#multiplayer">More about multiplayer →</a></p>
-      </section>
-    </div>
+    </details>
+    <details id="updates">
+      <summary>Updates</summary>
+      <p>Open <strong>Extras → Check for updates</strong>. Choose <strong>Update</strong>, then <strong>Restart to update</strong>. If you’re running from the DMG, move the app to Applications first. Your saves and settings stay in place.</p>
+    </details>
   </div>
-  <section id="privacy" class="chapter">
-    <div class="wrap narrow">
-      <h2>Privacy &amp; files</h2>
-      <p>No telemetry, analytics, ads or separate Strong Hold account.</p>
+</section>
+
+<section class="night band" id="privacy">
+  <div class="wrap">
+    <h2>What leaves your Mac</h2>
+    <p class="lead">No telemetry, analytics, ads or separate Strong Hold account.</p>
+    <div class="grid gap">
+      <div><h3 class="accent">Steam, when you ask</h3><p>Your sign-in goes to Steam through an open-source tool. Strong Hold doesn’t store it.</p></div>
+      <div><h3 class="accent">GitHub, once a day</h3><p>The app looks for new versions, lords and maps.</p></div>
+      <div><h3 class="accent">Friends, when you invite</h3><p>Internet matches and their chat are encrypted from end to end.</p></div>
+    </div>
+    <div class="gap">
       <details id="david">
         <summary>Lord David: learning, chat, kept matches and sharing</summary>
         <p>Open <strong>Extras → Custom lords</strong> and look directly below Lord David von Lindschied. Three options start on unless you switched them off, and you can change each one independently. David 2.6 needs Strong Hold 0.25.17 or later.</p>
@@ -128,11 +133,15 @@
         <p>Check the <a href="https://github.com/YannickAaron/Strong-Hold-source">source (excluding the simulation)</a> or see <a href="https://github.com/YannickAaron/Strong-Hold/releases">release downloads</a> for hashes, VirusTotal links and the bundled DepotDownloader source.</p>
       </details>
     </div>
-  </section>
+  </div>
+</section>
 </main>
-<footer><div class="wrap">
-  <p><a href="../">← Back to Strong Hold</a> · <a href="../#releases">Changelog</a> · <a href="https://github.com/YannickAaron/Strong-Hold/issues">Get help</a></p>
-  <p>Unofficial fan project, unaffiliated with Firefly Studios. Stronghold and Stronghold Crusader are trademarks of Firefly Studios.</p>
-</div></footer>
+<footer id="legal">
+  <div class="wrap">
+    <p><strong>A free fan project. No game files are included.</strong>Not made, endorsed or sponsored by Firefly Studios. Stronghold and Stronghold Crusader are trademarks of Firefly Studios, and the game art in the pictures is theirs. You need your own copy of the game.</p>
+    <p><a href="../install/#privacy">Privacy &amp; files</a> · <a href="../#releases">Changelog</a> · <a href="https://github.com/YannickAaron/Strong-Hold">GitHub</a> · <a href="https://github.com/YannickAaron/Strong-Hold-source">Source code (excluding simulation)</a> · <a href="https://github.com/YannickAaron/Strong-Hold/issues">Report a problem</a></p>
+    <p>DepotDownloader © SteamRE, GPL-2.0. <a href="../cinzel-OFL.txt">Cinzel licence</a>.</p>
+  </div>
+</footer>
 </body>
 </html>

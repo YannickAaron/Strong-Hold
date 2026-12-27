@@ -12,7 +12,7 @@ The original music, familiar lords and one more mission before bed.</p>
 
 | [![Crusader Trail map](docs/img/trail.jpg)](docs/img/trail.jpg) | [![Armies and siege towers on the march](docs/img/siege.jpg)](docs/img/siege.jpg) | [![The coat of arms editor](docs/img/arms.jpg)](docs/img/arms.jpg) |
 |---|---|---|
-| **The Trail.** Classic, Extreme, Sands of Time, ranks and custom trails. Return to the historical campaigns with their story pages. | **The battle.** The same troop orders, stances, rally flags, hotkeys and rival lords. Play skirmishes with Advanced Options or build in peace in Free Build. | **Your castle.** Your colours and shield, the scribe, reports, market, original voices, music and lord videos. Earn all 40 achievements locally. |
+| **The Trail.** Classic, Extreme, Sands of Time, ranks and custom trails. Return to the historical campaigns with their story pages. | **The battle.** The same troop orders, stances, rally flags, hotkeys and rival lords. Play skirmishes with Advanced Options or build in peace in Free Build. | **Your castle.** Your colours and shield, the scribe, reports, market, original voices, music and lord videos. Earn 38 of the 40 achievements locally (the other two need Steam Workshop and a newsletter). |
 
 [▶ Watch castle life on Mac](https://yannickaaron.github.io/Strong-Hold/#video) · The simulation is checked against the original as development continues.
 
@@ -35,7 +35,7 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 - **Play over the internet with an invite code.** Host a game, click **Invite friends** and send the code. Your friend clicks **Multiplayer → Paste invite code**. No account, no router settings, nothing else to install.
 - Or host and join on the same local network. Custom maps travel with the lobby. Spectators can join a running game without taking a player slot.
 - Drop out and rejoin. If the host leaves a local game, another player takes over; in an internet game every player keeps the match as a save to host again. Save the match and finish it another evening.
-- Use the **same version** on every Mac. Steam matchmaking isn’t supported. [How multiplayer works, and everything you can do together](https://yannickaaron.github.io/Strong-Hold/#multiplayer)
+- Use the **same version** on every Mac. Steam matchmaking isn’t supported. [How multiplayer works, and everything you can do together](https://yannickaaron.github.io/Strong-Hold/multiplayer/)
 
 ## Beyond the original
 

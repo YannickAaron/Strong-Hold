@@ -33,7 +33,7 @@ if (viewer.showModal) {
       if (movie) {
         file.controls = true;
         file.playsInline = true;
-        file.poster = link.querySelector('img').src;
+        file.poster = link.querySelector('img')?.src ?? '';
         file.setAttribute('aria-label', title);
       } else {
         file.alt = title;
@@ -45,3 +45,33 @@ if (viewer.showModal) {
     });
   }
 }
+
+// A link to a fold (install/#david) or into one opens it.
+const unfold = () => {
+  const target = document.getElementById(location.hash.slice(1));
+  let fold = target?.closest('details');
+  if (!fold) return;
+  for (; fold; fold = fold.parentElement.closest('details')) fold.open = true;
+  target.scrollIntoView();
+};
+addEventListener('hashchange', unfold);
+unfold();
+
+// Silent clips play while they are on screen; with Reduce Motion they wait for a click instead.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const clips = document.querySelectorAll('video.loop');
+const seen = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting && !still.matches) target.play().catch(() => { target.controls = true; });
+    else target.pause();
+  }
+});
+const setClips = () => {
+  for (const clip of clips) {
+    clip.controls = still.matches;
+    seen.unobserve(clip);
+    seen.observe(clip);
+  }
+};
+still.addEventListener('change', setClips);
+setClips();

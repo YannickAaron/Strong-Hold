@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- shields: how much of a thing is ours. Pale = Firefly's game, red = Strong Hold -->
+  <symbol id="original" viewBox="0 0 24 28"><path d="M2 2h20v12.2c0 6.4-4.6 10-10 12.3C6.6 24.2 2 20.6 2 14.2Z" fill="#ecdcb8" stroke="#2a1a10" stroke-width="1.6"/><path d="M4.2 4.2h15.6v9.8c0 5-3.5 7.9-7.8 9.9-4.3-2-7.8-4.9-7.8-9.9Z" fill="none" stroke="#efc783"/></symbol>
+  <symbol id="improved" viewBox="0 0 24 28"><path d="M2 2h20v12.2c0 6.4-4.6 10-10 12.3C6.6 24.2 2 20.6 2 14.2Z" fill="#ecdcb8"/><path d="M12 2h10v12.2c0 6.4-4.6 10-10 12.3Z" fill="#a93326"/><path d="M2 2h20v12.2c0 6.4-4.6 10-10 12.3C6.6 24.2 2 20.6 2 14.2Z" fill="none" stroke="#2a1a10" stroke-width="1.6"/><path d="M4.2 4.2h15.6v9.8c0 5-3.5 7.9-7.8 9.9-4.3-2-7.8-4.9-7.8-9.9Z" fill="none" stroke="#efc783"/></symbol>
+  <symbol id="new" viewBox="0 0 24 28"><path d="M2 2h20v12.2c0 6.4-4.6 10-10 12.3C6.6 24.2 2 20.6 2 14.2Z" fill="#a93326" stroke="#2a1a10" stroke-width="1.6"/><path d="M4.2 4.2h15.6v9.8c0 5-3.5 7.9-7.8 9.9-4.3-2-7.8-4.9-7.8-9.9Z" fill="none" stroke="#efc783"/></symbol>
+  <!-- flags: does it work? Flying, half-mast, bare pole -->
+  <symbol id="works" viewBox="0 0 24 28"><path d="M5 2v25" stroke="#efc783" stroke-width="2.2" stroke-linecap="round"/><path d="M6 3h15l-4 4.5 4 4.5H6Z" fill="#efc783"/></symbol>
+  <symbol id="limits" viewBox="0 0 24 28"><path d="M5 2v25" stroke="#efc783" stroke-width="2.2" stroke-linecap="round"/><path d="M6 13h15l-4 4.5 4 4.5H6Z" fill="none" stroke="#efc783" stroke-width="1.7"/></symbol>
+  <symbol id="missing" viewBox="0 0 24 28"><path d="M5 2v25" stroke="#8d897f" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5" fill="none" stroke="#fff1d6" stroke-width="2"/></symbol>
+</svg>

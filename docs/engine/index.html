@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forged in Rust · The engine of Strong Hold</title>
+  <meta name="description" content="How Strong Hold runs Stronghold Crusader: Definitive Edition natively on Apple Silicon: 230,000 lines of Rust, 0.04 watts for the simulation and a neural network of 13 KB.">
+  <meta property="og:title" content="Forged in Rust · The engine of Strong Hold">
+  <meta property="og:description" content="How Strong Hold runs Stronghold Crusader: Definitive Edition natively on Apple Silicon: 230,000 lines of Rust, 0.04 watts for the simulation and a neural network of 13 KB.">
+  <meta property="og:image" content="https://yannickaaron.github.io/Strong-Hold/img/hero.jpg">
+  <link rel="icon" href="../img/icon.png">
+  <link rel="preload" href="../cinzel-semibold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../site.css">
+  <script defer src="../site.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../img/icon.png" width="42" height="42" alt="">Strong Hold</a>
+    <nav aria-label="Main">
+      <a href="../#features">Original &amp; new</a>
+      <a href="../#works">What works</a>
+      <a href="../engine/" aria-current="page">Engine</a>
+      <a href="../multiplayer/">Multiplayer</a>
+      <a href="../lord-david/">Lord David</a>
+      <a href="../ios/">iPhone &amp; iPad</a>
+      <a href="../install/">Install</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="deep band">
+  <div class="wrap">
+    <h1 class="accent" style="font-size:clamp(3rem,9.6vw,8.9rem);line-height:.95;letter-spacing:-.03em">Forged<br>in Rust</h1>
+    <p class="lead" style="font-size:1.5rem">The original runs on Unity and Windows. We built the game again for Apple Silicon, line by line, and kept the feel.</p>
+    <div class="stones gap-l"><div style="flex:132;background:#efc783">The simulation<span>132,000 lines</span></div><div style="flex:94;background:#d9a95f">Picture, menus, network<span>94,000 lines</span></div><div style="flex:5;padding:0;background:#b99a68"></div></div>
+    <p style="margin-top:8px;padding:16px 20px;background:#2f3837"><strong>Metal, your Mac’s own way to its graphics chip</strong></p>
+    <p class="fine gap-s">The narrow stone at the end: sound, file formats and setup, 5,000 lines.</p>
+  </div>
+</section>
+
+<section class="paper band">
+  <div class="wrap split">
+    <div>
+      <h2>It sips your battery</h2>
+      <p class="lead">The simulation of a whole match uses about as much power as a small LED.</p>
+      <p class="fine gap-s">Measured on an M5 Max with a two-lord match at normal speed. Drawing the picture and the screen come on top.</p>
+    </div>
+    <div class="with-icon" style="flex-direction:row;gap:34px">
+      <svg width="110" height="174" viewBox="0 0 120 190" aria-hidden="true" style="flex:none"><circle cx="60" cy="62" r="58" fill="#efc783" fill-opacity=".45"/><path d="M34 96V60a26 26 0 0 1 52 0v36Z" fill="#a93326" stroke="#322315" stroke-width="3"/><path d="M28 96h64v12H28z" fill="#a93326" stroke="#322315" stroke-width="3"/><path d="M48 108v74M72 108v58" stroke="#322315" stroke-width="4"/><path d="M46 62a14 14 0 0 1 14-14" fill="none" stroke="#fff1d2" stroke-width="4" stroke-linecap="round"/></svg>
+      <p class="figure"><strong style="white-space:nowrap;font-size:clamp(2.7rem,7vw,6.5rem)">0.04 W</strong>at normal speed, 40 steps a second</p>
+    </div>
+  </div>
+</section>
+
+<section class="night band">
+  <div class="wrap">
+    <h2>Your Mac is mostly waiting for you</h2>
+    <div class="squares gap" role="img" aria-label="500 squares, 40 of them lit"></div>
+    <p class="ends"><strong class="accent">40 steps a second: a match at normal speed</strong><span>500: what an M1 Max can do in the app</span></p>
+    <div class="grid gap plain">
+      <p class="figure"><strong>120 fps</strong>measured on an M1 Max</p>
+      <p class="figure"><strong>12×</strong>fast-forward when nothing happens</p>
+      <p class="figure"><strong>1 second</strong>or so to load a match</p>
+    </div>
+  </div>
+</section>
+
+<section class="slate band">
+  <div class="wrap grid" style="--min:420px;gap:4rem">
+    <div><svg viewBox="0 0 520 110" role="img" aria-label="Two rows of ticks, one for the original and one for Strong Hold, lined up step by step"><g stroke-width="3"><path d="M8 14v28M40 14v28M72 14v28M104 14v28M136 14v28M168 14v28M200 14v28M232 14v28M264 14v28M296 14v28M328 14v28M360 14v28M392 14v28M424 14v28M456 14v28M488 14v28" stroke="#ecdcb8"></path><path d="M8 68v28M40 68v28M72 68v28M104 68v28M136 68v28M168 68v28M200 68v28M232 68v28M264 68v28M296 68v28M328 68v28M360 68v28M392 68v28M424 68v28M456 68v28M488 68v28" stroke="#cf4a38"></path></g><path d="M8 46v18M40 46v18M72 46v18M104 46v18M136 46v18M168 46v18M200 46v18M232 46v18M264 46v18M296 46v18M328 46v18M360 46v18M392 46v18M424 46v18M456 46v18M488 46v18" stroke="#6d7472" stroke-width="2" stroke-dasharray="2 4"></path></svg><h3>Checked step by step</h3><p>We play recordings of the original next to ours and compare every step. That is how the old feel survives. The checks go on.</p></div>
+    <div><svg viewBox="0 0 520 110" role="img" aria-label="Three Macs that each run the whole match and send each other only small orders"><path d="M112 55h108M300 55h108" stroke="#efc783" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"></path><g fill="#1b2122" stroke="#ecdcb8" stroke-width="3"><path d="M20 20h84v56H20zM218 20h84v56h-84zM416 20h84v56h-84z"></path></g><path d="M8 84h108M206 84h108M404 84h108" stroke="#ecdcb8" stroke-width="5" stroke-linecap="round"></path><g fill="#cf4a38"><path d="M48 60V42h6v6h5v-6h6v6h5v-6h6v18zM246 60V42h6v6h5v-6h6v6h5v-6h6v18zM444 60V42h6v6h5v-6h6v6h5v-6h6v18z"></path></g></svg><h3>Every Mac plays the whole match</h3><p>Only your orders travel, so eight players need little bandwidth. Every five seconds the Macs compare notes.</p></div>
+    <div>
+      <p class="fine">Original on a LAN: 10 steps</p><div class="steps-bar" style="--n:10;--c:#ecdcb8"></div>
+      <p class="fine"><strong class="accent">Strong Hold on a LAN: 4 steps</strong></p><div class="steps-bar" style="--n:4;--c:#cf4a38;width:40%"></div>
+      <h3>Orders land sooner</h3><p>The wait between click and action follows your connection. New buildings show up at once.</p>
+    </div>
+    <div><div class="pages" aria-hidden="true"></div><h3>Repair, don’t restart</h3><p>If a Mac drifts, it gets the few 4 KB pages that differ. A friend who joins a running match needs about 2 MB.</p></div>
+  </div>
+</section>
+
+<section class="coal band">
+  <div class="wrap split">
+    <div><img class="pixels" src="../lord-david/brain-1.png" width="64" height="64" alt="The weights of Lord David’s neural network as gold and blue squares" style="max-width:480px"></div>
+    <div class="big">
+      <h2 class="accent">A brain of 13 KB</h2>
+      <p class="lead">Lord David’s neural network was trained on the graphics card, 512 candidates side by side, with 44,000 practice attacks.</p>
+      <p class="gap-s">In the game it runs in whole numbers. So every Mac, every replay and every save comes to the same decision.</p>
+      <p class="actions"><a class="button gold" href="../lord-david/">Meet Lord David</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="deep band">
+  <div class="wrap">
+    <h2>We ship the engine. You bring the game.</h2>
+    <div class="grid gap">
+      <div><svg class="icon" style="--w:56px" aria-hidden="true"><use href="../img/icons.svg#new"/></svg><h3 class="gap-s">In the download</h3><p>Our own code, 56 MB. No art, no voices, no maps, no music from the game.</p></div>
+      <div><svg class="icon" style="--w:56px" aria-hidden="true"><use href="../img/icons.svg#original"/></svg><h3 class="gap-s">From your copy</h3><p>Setup reads the game files you own, once, on your Mac. They are never uploaded.</p></div>
+      <div><svg class="icon" style="--w:56px" aria-hidden="true"><use href="../img/icons.svg#improved"/></svg><h3 class="gap-s">A fan project</h3><p>Not connected to Firefly Studios. If you like the game, <a href="https://store.steampowered.com/app/3024040/">buy it from them</a>.</p></div>
+    </div>
+    <p class="actions"><a class="button outline" href="https://github.com/YannickAaron/Strong-Hold-source">Read the source code</a></p>
+    <p class="fine gap-s">Everything except the simulation is public.</p>
+  </div>
+</section>
+</main>
+<footer id="legal">
+  <div class="wrap">
+    <p><strong>A free fan project. No game files are included.</strong>Not made, endorsed or sponsored by Firefly Studios. Stronghold and Stronghold Crusader are trademarks of Firefly Studios, and the game art in the pictures is theirs. You need your own copy of the game.</p>
+    <p><a href="../install/#privacy">Privacy &amp; files</a> · <a href="../#releases">Changelog</a> · <a href="https://github.com/YannickAaron/Strong-Hold">GitHub</a> · <a href="https://github.com/YannickAaron/Strong-Hold-source">Source code (excluding simulation)</a> · <a href="https://github.com/YannickAaron/Strong-Hold/issues">Report a problem</a></p>
+    <p>DepotDownloader © SteamRE, GPL-2.0. <a href="../cinzel-OFL.txt">Cinzel licence</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Strong Hold · Stronghold Crusader: Definitive Edition on Mac</title>
-  <meta name="description" content="Return to the Crusader Trail on Apple Silicon. See the native fan port in action, fight for the hill, play with friends online or on your network and meet a new rival. Requires your Steam copy.">
+  <meta name="description" content="A free fan project that runs Stronghold Crusader: Definitive Edition natively on Apple Silicon. See what is original, what is better, what is new and what doesn’t work. No game files included: you need your Steam copy.">
+  <meta property="og:title" content="Strong Hold · Stronghold Crusader: Definitive Edition on Mac">
+  <meta property="og:description" content="A free fan project that runs Stronghold Crusader: Definitive Edition natively on Apple Silicon. See what is original, what is better, what is new and what doesn’t work. No game files included: you need your Steam copy.">
   <meta property="og:image" content="https://yannickaaron.github.io/Strong-Hold/img/hero.jpg">
   <link rel="icon" href="img/icon.png">
   <link rel="preload" href="cinzel-semibold.ttf" as="font" type="font/ttf" crossorigin>
@@ -14,413 +16,218 @@
 <body>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="./"><img src="img/icon.png" width="44" height="44" alt="">Strong Hold</a>
+    <a class="brand" href="./"><img src="img/icon.png" width="42" height="42" alt="">Strong Hold</a>
     <nav aria-label="Main">
-      <a href="#features" aria-label="The original, one to one"><span>The original</span><span>1:1</span></a>
-      <a href="#hill">King of the Hill</a>
-      <a href="#multiplayer">Multiplayer</a>
-      <a href="#beyond">Extras</a>
-      <a href="#releases">Changelog</a>
+      <a href="#features">Original &amp; new</a>
+      <a href="#works">What works</a>
+      <a href="engine/">Engine</a>
+      <a href="multiplayer/">Multiplayer</a>
+      <a href="lord-david/">Lord David</a>
+      <a href="ios/">iPhone &amp; iPad</a>
+      <a href="install/">Install</a>
     </nav>
-    <a class="guide" href="install/">Install guide <span aria-hidden="true">→</span></a>
   </div>
 </header>
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="intro">
-        <p class="label">Native on Apple Silicon</p>
-        <h1>Strong Hold</h1>
-        <p class="deck">Stronghold Crusader: Definitive Edition<br>on your Mac.</p>
-        <p>Raise the walls, fill the granary and listen for the first warning from your scribe. The Crusader Trail awaits.</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>
-            Download for Mac</a>
-          <a class="button outline" href="install/">How to install</a>
-        </div>
-        <p class="fine">Free fan port · macOS 12+ · Requires <a href="https://store.steampowered.com/app/3024040/">your Steam copy</a></p>
-        <a class="link" href="ios/">Play on iPhone &amp; iPad →</a>
+<section class="hero">
+  <img src="img/hero.webp" width="1920" height="1080" alt="A crusader with a red shield raising his axe in front of a castle under siege" fetchpriority="high">
+  <div class="wrap"><div class="intro">
+    <h1>Strong Hold</h1>
+    <p class="deck">Stronghold Crusader: Definitive Edition, native on your Mac.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg"><svg width="20" height="20" aria-hidden="true"><use href="img/icons.svg#download"/></svg>Download for Mac</a>
+      <a class="button outline" href="#features">See what’s new</a>
+    </div>
+    <p class="fine gap-s">Free. For Apple Silicon, macOS 12 or newer, with <a href="https://store.steampowered.com/app/3024040/">your Steam copy</a>.</p>
+  </div></div>
+</section>
+
+<section class="deep band" id="fan">
+  <div class="wrap split">
+    <div>
+      <h2>A fan project.<br>No game files inside.</h2>
+      <p class="gap-s">Strong Hold is not connected to Firefly Studios or the official game. The download holds only our own engine. Art, voices, maps and music come from the copy you bought.</p>
+    </div>
+    <div class="sum">
+      <div><svg class="icon" style="--w:76px" aria-hidden="true"><use href="img/icons.svg#new"/></svg><p><strong>Our engine</strong>56 MB</p></div>
+      <span aria-hidden="true">+</span>
+      <div><svg class="icon" style="--w:76px" aria-hidden="true"><use href="img/icons.svg#original"/></svg><p><strong>Your Steam copy</strong>stays yours</p></div>
+      <span aria-hidden="true">=</span>
+      <div><svg class="icon" style="--w:76px" aria-hidden="true"><use href="img/icons.svg#improved"/></svg><p><strong>The game</strong>on your Mac</p></div>
+    </div>
+  </div>
+</section>
+
+<a class="challenge" href="lord-david/">
+  <div>
+    <img src="lord-david/arms.png" width="150" height="150" alt="">
+    <div>
+      <h2>Are you ready for a challenge?</h2>
+      <p>Lord David is our own AI lord. A neural network tells him whether he can beat you. So far, it is usually right.</p>
+      <span class="button">Face Lord David</span>
+    </div>
+  </div>
+  <img src="lord-david/portrait.jpg" width="700" height="700" alt="Lord David in mail and a black cloak with a golden rooster shield, hands on his sword">
+</a>
+
+<section class="paper band" id="features">
+  <div class="wrap">
+    <h2>What is original,<br>and what we made better</h2>
+    <div class="grid legend gap">
+      <div><svg class="icon" style="--w:62px" aria-hidden="true"><use href="img/icons.svg#original"/></svg><p><strong>Original</strong>Firefly’s game, unchanged, from your own copy.</p></div>
+      <div><svg class="icon" style="--w:62px" aria-hidden="true"><use href="img/icons.svg#improved"/></svg><p><strong>Improved</strong>Firefly’s idea. The red half is our work.</p></div>
+      <div><svg class="icon" style="--w:62px" aria-hidden="true"><use href="img/icons.svg#new"/></svg><p><strong>New</strong>Made for Strong Hold. All red, all ours.</p></div>
+    </div>
+    <div class="scroll gap" id="video">
+      <div class="pins">
+        <img src="img/castle.webp" width="1600" height="900" alt="A castle by the sea in the game: keep, workshops, walls and round towers, with the build bar and the scribe below">
+        <span style="left:12%;top:5%"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#original"/></svg>Every wall, tower and workshop</span>
+        <span style="left:3%;top:63%"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#original"/></svg>Same people, same economy</span>
+        <span style="left:42%;top:72%"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#original"/></svg>The build bar and its hotkeys</span>
+        <span style="right:1.5%;top:66%"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#original"/></svg>Your scribe</span>
+        <span style="left:67%;top:34%"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#improved"/></svg>Pinch to zoom, twist to turn</span>
+        <a class="media film" href="img/gameplay.mp4" data-title="Life inside the castle" style="right:1.5%;top:4%">Watch castle life (0:15)</a>
       </div>
     </div>
-  </section>
-
-  <section id="video" class="wrap reels" aria-label="Gameplay videos">
-    <a class="media film" href="img/gameplay.mp4" data-title="Life inside the castle">
-      <img src="img/gameplay.jpg" alt="" width="1280" height="596">
-      <span>Castle life <small>0:15</small></span>
-    </a>
-    <a class="media film" href="img/hill.mp4" data-title="King of the Hill · Fort capture preview">
-      <img src="img/hill-preview.webp" alt="" width="800" height="450">
-      <span>King of the Hill <small>0:11</small></span>
-    </a>
-    <a class="media film" href="img/lan.mp4" data-title="Two-player LAN · Building beside the keep">
-      <img src="img/lan-preview.webp" alt="" width="800" height="450">
-      <span>LAN play <small>0:08</small></span>
-    </a>
-    <a class="media film" href="lord-david/trailer.mp4" data-title="Lord David von Lindschied · Trailer">
-      <img src="lord-david/poster.jpg" alt="" width="1280" height="720">
-      <span>Lord David <small>0:36</small></span>
-    </a>
-  </section>
-
-  <section class="paper chapter" id="features">
-    <div class="wrap">
-      <div class="heading">
-        <p class="label">The 1:1 details</p>
-        <h2>Back on the Crusader Trail</h2>
-        <p>The music starts. A chicken wanders across the map. Your next rival is waiting at the end of a dotted line. Strong Hold uses the art, voices, maps and music from your own copy of the game.</p>
-      </div>
-      <div class="grid">
-        <article>
-          <a class="media" href="img/trail.jpg"><img loading="lazy" src="img/trail-preview.webp" alt="The first Crusader Trail laid out on the wooden campaign table"></a>
-          <h3>One more mission</h3>
-          <p>Take the classic trails, ride into Sands of Time or test yourself in Extreme. Chase a better rank, try a custom trail or return to <a class="media" href="img/campaigns.jpg">the historical campaigns</a>, story pages and all.</p>
-        </article>
-        <article>
-          <a class="media" href="img/castle.jpg"><img loading="lazy" src="img/castle-preview.webp" alt="A seaside keep flanked by workshops, walls and round towers"></a>
-          <h3>From wheat to bread</h3>
-          <p>Watch the miller at work, set rations and taxes, then click a good in the stockpile to trade it. The familiar reports, market, hotkeys and advisor videos are all here.</p>
-        </article>
-        <article>
-          <a class="media" href="img/siege.jpg"><img loading="lazy" src="img/siege-preview.webp" alt="Archers and siege towers massing in the desert during a campaign mission"></a>
-          <h3>Under your banner</h3>
-          <p>Pick your colours and <a class="media" href="img/arms.jpg">design your coat of arms</a>. Rally archers to the walls, set their stance and listen to the enemy lord’s taunts. All 40 original achievements are tracked locally.</p>
-        </article>
-      </div>
-      <p class="after">Start with the tutorial or settle into Free Build with events and powers. The port is still in development, and checks against the original are ongoing.</p>
+    <div class="grid gap-s" style="--min:240px;gap:22px">
+      <figure class="tile" style="--ratio:3/2;--at:42% 50%"><a class="media" href="img/trail.jpg"><img loading="lazy" src="img/trail-preview.webp" width="800" height="450" alt="The first Crusader Trail on the wooden campaign table"></a><figcaption><svg class="icon" style="--w:22px" aria-hidden="true"><use href="img/icons.svg#original"/></svg>Crusader Trails</figcaption></figure>
+      <figure class="tile" style="--ratio:3/2;--at:22% 50%"><a class="media" href="img/campaigns.jpg"><img loading="lazy" src="img/campaigns-preview.webp" width="800" height="450" alt="The historical campaigns beside a leather-bound book"></a><figcaption><svg class="icon" style="--w:22px" aria-hidden="true"><use href="img/icons.svg#original"/></svg>Historical campaigns</figcaption></figure>
+      <figure class="tile" style="--ratio:3/2;--at:24% 0"><a class="media" href="img/siege.jpg"><img loading="lazy" src="img/siege-preview.webp" width="800" height="450" alt="Archers, swordsmen and siege towers massing in the desert"></a><figcaption><svg class="icon" style="--w:22px" aria-hidden="true"><use href="img/icons.svg#original"/></svg>Armies and rival lords</figcaption></figure>
+      <figure class="tile" style="--ratio:3/2;--at:72% 50%"><a class="media" href="img/arms.jpg"><img loading="lazy" src="img/arms-preview.webp" width="800" height="450" alt="The coat of arms editor"></a><figcaption><svg class="icon" style="--w:22px" aria-hidden="true"><use href="img/icons.svg#original"/></svg>Your coat of arms</figcaption></figure>
     </div>
-  </section>
 
-  <section class="chapter wine" id="hill">
-    <div class="wrap">
-      <div class="split">
-        <div>
-          <p class="label">A Strong Hold original · Solo &amp; multiplayer</p>
-          <h2>King of the Hill</h2>
-          <p class="lead">One enemy spearman inside the ring can stop your whole army from scoring.</p>
-          <p>Choose <strong>Mode → King of the Hill</strong> in the skirmish or multiplayer lobby. Clear the guards and hold the circle with your soldiers. Your side earns <strong>one point per game second</strong> while no rivals are inside. Allies score together.</p>
-          <p>Hold it alone for <strong>20 seconds</strong> to claim the fort. Your archers take the high ground, but the stairs stay open to both sides. Leave enough troops at home to protect your lord.</p>
-          <a class="link media" href="img/hill-mode.jpg" data-title="Skirmish or multiplayer setup → Mode → King of the Hill">First to 180, 300 or 600 points wins →</a>
-        </div>
-        <figure>
-          <a class="media film" href="img/hill.mp4" data-title="King of the Hill · Fort capture preview">
-            <img loading="lazy" src="img/hill-preview.webp" alt="A red banner over the captured fort inside the scoring ring">
-            <span>Watch the flag change hands <small>0:11</small></span>
-          </a>
-          <figcaption>Look for your score in gold on the <a class="media" href="img/hill.jpg" data-title="The capture scoreboard with time left to win">scoreboard</a>. Use − to shrink it and + to expand it.</figcaption>
-        </figure>
-      </div>
-      <div class="grid moments">
-        <figure>
-          <a class="media" href="img/contested.jpg"><img loading="lazy" src="img/contested-preview.webp" alt="Contested hill with troops at the foot of the stairs"></a>
-          <figcaption><strong>Contested.</strong> Neither side scores until one clears the ring.</figcaption>
-        </figure>
-        <figure>
-          <a class="media film" href="img/hill-ai.mp4" data-title="The Rat takes the hill · AI preview, sped up"><img loading="lazy" src="img/hill-ai-preview.webp" alt="The Rat’s men climbing the fort"><span>The Rat strikes <small>0:15</small></span></a>
-          <figcaption><strong>AI rivals.</strong> Watch <a class="media" href="img/hill-ai.jpg" data-title="The Rat’s soldiers on the stairs">the Rat</a> take the tower and send reinforcements. Footage sped up.</figcaption>
-        </figure>
-        <figure>
-          <a class="media" href="img/marsh.jpg"><img loading="lazy" src="img/marsh-preview.webp" alt="The capture circle on a patch of open ground in the marsh"></a>
-          <figcaption><strong>Open ground.</strong> Where the tower and stairs won’t fit, you’ll have to defend the circle without cover.</figcaption>
-        </figure>
+    <div class="titled gap-l"><svg class="icon" style="--w:48px" aria-hidden="true"><use href="img/icons.svg#improved"/></svg><h2>Improved</h2><p class="lead" style="margin:0">First of all, it runs on your Mac. The original needs Windows.</p></div>
+    <table class="thumbs gap-s">
+      <thead><tr><td style="width:32%"></td><th scope="col" class="was" style="width:24%">In the original</th><th scope="col">In Strong Hold</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><div class="with-icon"><img class="thumb" loading="lazy" src="img/invite-buttons.webp" width="400" height="225" alt="">Play together</div></th><td class="was">Through Steam</td><td><strong>Invite code or local network.</strong> No account</td></tr>
+        <tr><th scope="row"><div class="with-icon"><img class="thumb" loading="lazy" src="img/chat-preview.webp" width="1000" height="562" alt="">Speed with friends</div></th><td class="was">Fixed in the lobby, no pause</td><td><strong>Faster, slower or pause,</strong> by any player, mid-match</td></tr>
+        <tr><th scope="row"><div class="with-icon"><a class="media" href="img/replay.jpg" data-title="A replay with its timeline and the graphs (F3)"><img class="thumb" loading="lazy" src="img/replay-preview.webp" width="400" height="225" alt="A replay with its timeline and a population graph"></a>After the battle</div></th><td class="was">A results screen</td><td><strong>Replays</strong> you can scrub and slow down, and army graphs</td></tr>
+        <tr><th scope="row"><div class="with-icon"><img class="thumb" loading="lazy" src="img/troops.webp" width="300" height="170" alt="">Your troops</div></th><td class="was">Orders for the whole group</td><td><strong>Pick one soldier out of a crowd,</strong> or filter by troop type</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wine band" id="beyond">
+  <div class="wrap">
+    <div class="titled"><svg class="icon" style="--w:48px" aria-hidden="true"><use href="img/icons.svg#new"/></svg><h2>New in Strong Hold</h2></div>
+    <div class="scene gap-s" id="hill">
+      <a class="media film" href="img/hill.mp4" data-title="King of the Hill · Fort capture preview"><img loading="lazy" src="img/hill.webp" width="1600" height="900" alt="King of the Hill: a stone tower with a red banner inside a marked ring, the scoreboard at the top right"></a>
+      <h3>King of the Hill</h3>
+    </div>
+    <div class="grid gap-s">
+      <p class="figure"><strong>1 a second</strong>Points for your side while no enemy stands in the ring.</p>
+      <p class="figure"><strong>20 seconds</strong>Hold it alone that long and the tower is yours. The Rat <a class="media" href="img/hill-ai.mp4" data-title="The Rat takes the hill · AI preview, sped up">knows that, too</a>.</p>
+      <p class="figure"><strong>180, 300, 600</strong>First side to the target wins. <a class="media" href="img/hill-mode.jpg" data-title="Skirmish or multiplayer setup → Mode → King of the Hill">You pick the length</a>.</p>
+    </div>
+    <div class="mosaic gap-l">
+      <article>
+        <img loading="lazy" src="img/sassanid.webp" width="715" height="387" alt="Five Sassanid Knights with lances riding out in front of their stable">
+        <div><h3>Sassanid Knights</h3><p>Six tiles of run-up and their first strike hits twice as hard. A switch in the lobby, off by default.</p></div>
+      </article>
+      <div class="stack">
+        <article class="tile"><a href="ios/"><img class="phone" style="aspect-ratio:auto" loading="lazy" src="ios/iphone.webp" width="1600" height="736" alt="Strong Hold running on an iPhone"></a><h3>iPhone and iPad</h3><p>Draw a wall with your fingertip. <a href="ios/">Get it</a></p></article>
+        <article class="tile" style="--at:100% 100%"><a class="media" href="img/rules.jpg"><img loading="lazy" src="img/rules-preview.webp" width="800" height="450" alt="The rules in the lobby with Competitive Start switched on"></a><h3>Competitive Start</h3><p>100 wood, 100 bread, no gold. Good luck.</p></article>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="chapter" id="multiplayer">
-    <div class="wrap">
-      <div class="split reverse">
-        <div>
-          <p class="label">Multiplayer · Online &amp; LAN</p>
-          <h2>Same team tonight?</h2>
-          <p class="lead">Send a friend an invite code, or bring your Macs to the same network. Up to eight lords share the map, friends and AI together, and spectators can watch.</p>
-          <p>There is no account to make and nothing else to install. Everyone needs the same version of Strong Hold and their own copy of the game.</p>
-          <a class="link" href="#start-match">Start a match</a> · <a class="link" href="#online-lan">Online or LAN?</a> · <a class="link" href="#together">All features</a>
-        </div>
-        <figure>
-          <a class="media film" href="img/lan.mp4" data-title="Two-player LAN · Building beside the keep"><img loading="lazy" src="img/lan-preview.webp" alt="Two newly placed houses by the keep with the host’s ping panel open"><span>Building together <small>0:08</small></span></a>
-          <figcaption>Two local players against the Rat. Watch the top centre for the <a class="media" href="img/lan.jpg" data-title="LAN ping and input delay">connection details</a> as the first houses go up.</figcaption>
-        </figure>
-      </div>
+<section class="night band rampart" id="works">
+  <div class="wrap">
+    <h2>What works, and what doesn’t</h2>
+    <p class="flags"><span><svg class="icon" style="--w:30px" aria-hidden="true"><use href="img/icons.svg#works"/></svg>Works</span><span><svg class="icon" style="--w:30px" aria-hidden="true"><use href="img/icons.svg#limits"/></svg>Works, with limits</span><span><svg class="icon" style="--w:30px" aria-hidden="true"><use href="img/icons.svg#missing"/></svg>Not there</span></p>
+    <table class="gap-s">
+      <thead><tr><td style="width:30%"></td><th scope="col" style="width:35%">Mac</th><th scope="col">iPhone &amp; iPad</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trails, campaigns, skirmish</th><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#works"/></svg>Works</div></td><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#limits"/></svg>Credits and the picture behind the trail map are missing</div></td></tr>
+        <tr><th scope="row">Big battles</th><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#works"/></svg>Works</div></td><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#limits"/></svg>Devices with 2 to 3 GB of memory may close the game</div></td></tr>
+        <tr><th scope="row">Local network games</th><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#works"/></svg>Works, up to 8 lords</div></td><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#limits"/></svg>Mac and iPhone together: not tested yet</div></td></tr>
+        <tr><th scope="row">Internet games by invite code</th><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#limits"/></svg><span>Brand new. <a href="https://github.com/YannickAaron/Strong-Hold/issues">Tell us</a> if a code fails</span></div></td><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#limits"/></svg>Not tested yet</div></td></tr>
+        <tr><th scope="row">Writing to Lord David</th><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#works"/></svg>Works. He answers most freely with Apple Intelligence</div></td><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#missing"/></svg>Needs a keyboard. He plays the same</div></td></tr>
+        <tr><th scope="row">Updates in the app</th><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#works"/></svg>Works</div></td><td><div class="with-icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#missing"/></svg>Build the app again with the new Builder</div></td></tr>
+      </tbody>
+    </table>
+    <h2 class="gap-l" style="font-size:clamp(1.6rem,2.6vw,2.25rem)">Not in Strong Hold</h2>
+    <ul class="wall">
+      <li><p><strong>The Steam version</strong>Strong Hold only plays with Strong Hold.</p></li>
+      <li><p><strong>Finding strangers</strong>You play with the people you invite.</p></li>
+      <li><p><strong>Extreme modes</strong>Extreme troops and powers are solo only.</p></li>
+      <li><p><strong>Map events</strong>The Map Editor can’t script invasions or messages.</p></li>
+      <li><p><strong>Making trails</strong>Custom trails play, but you can’t build one here.</p></li>
+      <li><p><strong>Steam Workshop</strong>No uploads. 38 of the 40 achievements can be earned.</p></li>
+    </ul>
+  </div>
+</section>
 
-      <h3 class="sub" id="start-match">Start a match</h3>
-      <div class="pair">
-        <article>
-          <a class="media" href="img/lobby.jpg" data-title="The host’s lobby with three players, two AI lords and the invite code copied"><img loading="lazy" src="img/lobby-preview.webp" alt="The host’s lobby: Anna, Ben, Clara, the Rat and the Snake, and a button that says Code copied: send it" width="800" height="450"></a>
-          <h4>Online, with an invite code</h4>
-          <ol>
-            <li><strong>You host.</strong> Open <strong>Multiplayer → Host a game</strong> and click <strong>Invite friends</strong>. A moment later the code is in your clipboard.</li>
-            <li><strong>Send it</strong> to your friends in any message. One code is enough for everybody.</li>
-            <li><strong>Your friends</strong> copy the message and click <strong>Multiplayer → Paste invite code</strong>. The app finds the code in the text.</li>
-            <li>When all are in the lobby, click the pointing hand at the bottom right.</li>
-          </ol>
-          <p class="fine">Whoever has the code can join, so treat it like a door key. Each game gets a new one.</p>
-        </article>
-        <article>
-          <a class="media" href="img/invite.jpg" data-title="Main menu → Multiplayer"><img loading="lazy" src="img/invite-preview.webp" alt="The Multiplayer screen with Host a game, Paste invite code, the list of games on your network and a field for an address" width="800" height="450"></a>
-          <h4>On the same network</h4>
-          <ol>
-            <li><strong>You host.</strong> Open <strong>Multiplayer → Host a game</strong>. That’s all: no code, no internet.</li>
-            <li><strong>Your friends</strong> open <strong>Multiplayer</strong>. Your game shows up under <strong>Games on your network</strong> within a few seconds. They click it.</li>
-            <li>Not there? They type your Mac’s address, such as 192.168.1.20, and click <strong>Join</strong>.</li>
-            <li>When all are in the lobby, click the pointing hand at the bottom right.</li>
-          </ol>
-          <p class="fine">If macOS asks about the local network or incoming connections, click Allow on every Mac. Guest Wi-Fi often keeps computers apart.</p>
-        </article>
-      </div>
-
-      <h3 class="sub" id="online-lan">Online or LAN?</h3>
-      <p class="after">The match is the same, with the same maps, modes, lords, chat and saves. This is what differs:</p>
-      <table>
-        <thead><tr><td></td><th scope="col">Online</th><th scope="col">LAN</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Getting in</th><td>By invite code</td><td>From the list of games, or by address</td></tr>
-          <tr><th scope="row">Connection</th><td>Straight between the Macs if the routers allow it. If not, a relay server passes the encrypted data on.</td><td>Straight between the Macs. Works without internet.</td></tr>
-          <tr><th scope="row">Your orders</th><td>Take effect a little later the farther apart you live</td><td>Take effect after about a tenth of a second</td></tr>
-          <tr><th scope="row">Joining a running match</th><td>With the same code. Everybody waits, about 20 seconds through a relay server.</td><td>From the list. The match stops for a moment.</td></tr>
-          <tr><th scope="row">The host leaves</th><td>Every player keeps the match as a save. One of you hosts it again and sends a new code.</td><td>Another player takes over and the match goes on</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="sub" id="together">Everything you can do together</h3>
-      <div class="grid">
-        <article>
-          <h4>Seat your allies</h4>
-          <p>The host drags one face onto another at the <a class="media" href="img/round-table.jpg" data-title="The round table: Anna and Ben fight side by side">round table</a> and the two fight side by side, friends and AI lords alike. Guests can look at the table. Drag a shield on the map to pick who starts where.</p>
-        </article>
-        <article>
-          <h4>Choose the battle</h4>
-          <p>Fight until one side is left, or race for the points in <a href="#hill">King of the Hill</a>. The host picks the map, the AI lords, the starting goods and the balance of gold, and can turn on Competitive Start or the Sassanid Knight.</p>
-        </article>
-        <article>
-          <h4>Bring your own map</h4>
-          <p>Play a map from the Map Editor or from Extras. Friends who don’t have it get it from the host in the lobby. Custom lords can come along, too: every player needs the same lord installed, and the lobby tells you who lacks one.</p>
-        </article>
-        <article>
-          <h4>Take a trail for two</h4>
-          <p>Win <a class="media" href="img/coop.jpg">three co-op trails</a> with ten missions each. Your progress is kept for each partner. Lost? The host restarts the mission without anybody joining again. The co-op map has its own <strong>Invite friends</strong> button.</p>
-        </article>
-        <article>
-          <h4>Talk, or taunt</h4>
-          <p>Press Return for the <a class="media" href="img/chat.jpg" data-title="The chat during a match">chat</a>. Write to everyone, your team, your enemies or one player; Tab switches. There are 20 spoken taunts, and you can mute anyone. <a href="lord-david/#talk">Lord David</a> answers when you use his name.</p>
-        </article>
-        <article>
-          <h4>Help your ally</h4>
-          <p>Send goods to an ally or ask for some. Tell an allied AI lord whom to attack or to defend you. Press Alt+P to mark the spot you’re looking at: your team gets a button that jumps there.</p>
-        </article>
-        <article>
-          <h4>Set the pace</h4>
-          <p>Any player can change the speed for everyone, or pause up to three times a match. Buildings appear the moment you place them. Hover over the ping at the top to check each player’s connection.</p>
-        </article>
-        <article>
-          <h4>Watch a match</h4>
-          <p>Join a running match as a spectator without taking a player’s place. After it ends, save the replay, go back to the breach and compare the armies.</p>
-        </article>
-        <article>
-          <h4>Come back to it</h4>
-          <p>If a player drops out, the match waits up to 30 seconds for them. Press Cmd+S to save, and another evening the host loads the match in a lobby with the same number of players.</p>
-        </article>
-      </div>
-
-      <figure class="wide">
-        <a class="media" href="img/chat.jpg" data-title="The chat during a match"><img loading="lazy" src="img/chat.jpg" alt="Three players writing to each other in the chat window beside a new keep" width="1600" height="900"></a>
-        <figcaption>Anna, Ben and Clara plan their first attack.</figcaption>
-      </figure>
-
-      <h3 class="sub">Good to know</h3>
-      <details>
-        <summary>How does it work?</summary>
-        <p>Every Mac plays the whole match itself. Only your orders travel between you, so even eight players need little bandwidth. All Macs carry out each order at the same moment. That is why an order takes effect a little later than your click, and the game keeps adjusting this delay to your connection.</p>
-        <p>Every few seconds the Macs compare notes. If one of them went a different way, the host sends it the right state and the match goes on after a short pause. If one Mac is too slow, the others wait for it.</p>
-        <p>The host’s Mac passes the orders on to the others, so let the player with the best connection host.</p>
-      </details>
-      <details>
-        <summary>What happens when a connection drops?</summary>
-        <p>Everybody waits up to 30 seconds. The player goes back in the same way as before: online with the same code, on your network by clicking <strong>rejoin</strong> in the list. They get their castle back as it stands. If they take longer, their castle is removed and the others play on. They can still come back to watch.</p>
-        <p>If the host of an online match is gone, the game tries to reach them for about 20 seconds. Then every player has the match as a save with “online” in its name. One of you hosts a new game, clicks the key in the lobby to load the save, and sends a new code. Whoever hosts their own save gets their own castle back.</p>
-      </details>
-      <details>
-        <summary>Is an online match private?</summary>
-        <p>Yes, what you play and write is encrypted from end to end. Players in a match can see each other’s IP address. The app goes online for this only when you invite somebody or use a code. <a href="install/#online">What internet games share</a></p>
-      </details>
-      <details>
-        <summary>What doesn’t work?</summary>
-        <ul>
-          <li>Playing with the original game on Steam, or finding strangers. Strong Hold only plays with Strong Hold, among people you invite.</li>
-          <li>Different versions together. After an update, everybody needs to update.</li>
-          <li>Extreme Troop Mode, Extreme Powers and Advanced Skirmish Options. They work only when you play alone.</li>
-          <li>Mac and iPhone in one match may work, but we haven’t tested it yet.</li>
-        </ul>
-        <p>Invite codes are new. If one doesn’t work between your Macs, please <a href="https://github.com/YannickAaron/Strong-Hold/issues">tell us</a>.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="chapter paper" id="beyond">
-    <div class="wrap">
-      <div class="heading">
-        <p class="label">Beyond the original</p>
-        <h2>A new rival at the gates</h2>
-        <p>Meet a lord you can talk to. <a href="lord-david/">Lord David von Lindschied</a> judges with a neural network whether he can beat you, remembers how you fight and answers when you write to him. Ask him for peace and he names his price. <a href="lord-david/#different">What makes him different</a></p>
-      </div>
-      <div class="grid">
-        <article>
-          <a class="media film" href="lord-david/in-game.mp4" data-title="Lord David von Lindschied in battle"><img loading="lazy" src="lord-david/in-game.jpg" alt="Lord David and his guard on the keep"><span>David in battle</span></a>
-          <h3>Custom lords</h3>
-          <p>Add <a href="lord-david/">Lord David</a> from Extras or import a lord from a ZIP. Each can bring a voice, castle plans, a story and filmed reactions. Take them into skirmishes or multiplayer games, where David joins the chat.</p>
-        </article>
-        <article>
-          <a class="media" href="img/rules.jpg"><img loading="lazy" src="img/rules-preview.webp" alt="Competitive Start and the optional Sassanid Knight enabled in skirmish setup"></a>
-          <h3>A six-tile charge</h3>
-          <p>Turn on Extended rules to train Sassanid Knights at their own stable. Give them six tiles to charge and the first strike hits twice as hard. Leave the switch off for classic battles.</p>
-        </article>
-        <article>
-          <a class="media" href="img/game.jpg"><img loading="lazy" src="img/game.jpg" alt="Early castle walls going up on Crater Lake"></a>
-          <h3>Start from scratch</h3>
-          <p>Try Competitive Start: every human gets 100 wood, 100 bread and no gold. Pick a map from Extras or use the Map Editor to shape rivers, place keeps and set starting supplies.</p>
-        </article>
-      </div>
-      <div class="grid text">
-        <article><h3>Finer orders</h3><p>Pick one unit out of a crowd, filter a group by troop type and set separate rally flags with the number keys.</p></article>
-        <article><h3>Replay the turning point</h3><p>Save a solo or multiplayer replay, scrub back to the breach and slow it down. Press F3 in battle to see how the armies compare.</p></article>
-        <article><h3>Made for Mac</h3><p>Pinch to zoom and rotate on the trackpad. Fast-forward through a quiet winter. Tests on an M1 Max reached 120 fps and 12× speed.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter" id="ios">
-    <div class="wrap split">
+<section class="slate band" id="multiplayer">
+  <div class="wrap">
+    <div class="split">
+      <a class="media big" href="img/round-table.jpg"><img loading="lazy" src="img/round-table-preview.webp" width="915" height="490" alt="The round table in the lobby: Anna and Ben are allies, Clara, the Rat and the Snake sit across"></a>
       <div>
-        <p class="label">iPhone &amp; iPad</p>
-        <h2>Draw a wall with your fingertip</h2>
-        <p>Pinch to survey the map. Lift your finger to place a tower. The iPhone Builder on your Mac turns your Steam copy into an app you can sideload on iOS or iPadOS 16 and later.</p>
-        <a class="link" href="ios/">Get the Builder &amp; touch guide →</a>
+        <h2>Same team tonight?</h2>
+        <p class="lead">Send one code, or share a network. Up to eight lords, friends and AI together.</p>
+        <p class="actions"><a class="button outline" href="multiplayer/">How multiplayer works</a></p>
       </div>
-      <a class="media phone" href="ios/iphone.jpg"><img loading="lazy" src="ios/iphone.jpg" alt="Strong Hold running on iPhone with touch controls"></a>
     </div>
-  </section>
+    <div class="grid gap" style="--min:240px">
+      <div><svg viewBox="0 0 240 84" width="240" height="84" aria-hidden="true"><path d="M10 52h220" stroke="#6d7472" stroke-width="4"></path><path d="M10 52h138" stroke="#efc783" stroke-width="4"></path><path d="M10 40v24M65 44v16M120 44v16M175 44v16M230 40v24" stroke="#bbb7ac" stroke-width="2"></path><path d="M136 14h24v18l-12 14-12-14Z" fill="#a93326" stroke="#efc783" stroke-width="2"></path></svg><h3>Change the speed</h3><p>Anyone can, in the middle of the match.</p></div>
+      <div><svg viewBox="0 0 240 84" width="240" height="84" aria-hidden="true"><g fill="#efc783"><path d="M10 18h14v48H10zM34 18h14v48H34zM84 18h14v48H84zM108 18h14v48h-14zM158 18h14v48h-14zM182 18h14v48h-14z"></path></g></svg><h3>Pause for the doorbell</h3><p>Three times per player and match.</p></div>
+      <div><svg viewBox="0 0 240 84" width="240" height="84" aria-hidden="true"><path d="M10 42h70M160 42h70" stroke="#efc783" stroke-width="4"></path><path d="M80 42c14-34 66-34 80 0" fill="none" stroke="#efc783" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"></path><circle cx="80" cy="42" r="8" fill="#1b2122" stroke="#efc783" stroke-width="3"></circle><circle cx="160" cy="42" r="8" fill="#a93326" stroke="#efc783" stroke-width="3"></circle></svg><h3>Drop out, come back</h3><p>The match waits 30 seconds. Your castle is still there.</p></div>
+      <div><svg viewBox="0 0 240 84" width="240" height="84" aria-hidden="true"><g fill="#4b5251"><path d="M10 12h26v16H10zM42 12h26v16H42zM74 12h26v16H74zM106 12h26v16h-26zM138 12h26v16h-26zM170 12h26v16h-26zM10 34h26v16H10zM42 34h26v16H42zM106 34h26v16h-26zM138 34h26v16h-26zM170 34h26v16h-26zM10 56h26v16H10zM42 56h26v16H42zM74 56h26v16H74zM106 56h26v16h-26zM170 56h26v16h-26z"></path></g><g fill="#efc783"><path d="M74 34h26v16H74zM138 56h26v16h-26z"></path></g></svg><h3>Stay in step</h3><p>If one Mac drifts, it gets only the pieces that differ. No long resync.</p></div>
+    </div>
+  </div>
+</section>
 
-  <section class="chapter log" id="releases">
-    <div class="wrap narrow">
-      <p class="label">Changelog</p>
-      <h2>What changed in play</h2>
+<section class="deep band" id="engine">
+  <div class="wrap">
+    <h2 class="accent" style="font-size:clamp(2.7rem,7.2vw,6.5rem);line-height:1">Forged in Rust</h2>
+    <p class="lead">No Unity, no Windows layer. 230,000 lines of Rust that talk straight to your Mac’s graphics chip.</p>
+    <div class="split gap">
+      <div class="big">
+        <div class="squares" role="img" aria-label="500 squares, 40 of them lit"></div>
+        <p class="ends"><strong class="accent">40 steps a second: your match</strong><span>500: what an M1 Max can do</span></p>
+      </div>
+      <div><h3>Easy on the battery</h3><p>The simulation uses about as much power as a small LED: 0.04 watts, measured on an M5 Max. Only drawing the picture comes on top.</p></div>
+    </div>
+    <div class="grid rule gap plain" style="--min:240px">
+      <p class="figure"><strong>120 fps</strong>measured on an M1 Max</p>
+      <p class="figure"><strong>12×</strong>fast-forward through a quiet winter</p>
+      <p class="figure"><strong>1 second</strong>or so to load a match</p>
+      <p class="figure"><strong>13 KB</strong>is all of <a href="lord-david/#thinks">Lord David’s brain</a></p>
+    </div>
+    <p class="actions"><a class="button outline" href="engine/">Look under the hood</a></p>
+  </div>
+</section>
+
+<section class="paper band" id="releases">
+  <div class="wrap">
+    <div class="titled" style="justify-content:space-between">
+      <h2>Latest on the trail</h2>
+      <div class="titled"><a href="https://github.com/YannickAaron/Strong-Hold/releases">All downloads</a><a class="button" href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg"><svg width="20" height="20" aria-hidden="true"><use href="img/icons.svg#download"/></svg>Download for Mac</a></div>
+    </div>
+    <!-- The newest four releases, newest first. scripts/check_release.py reads the first one. -->
+    <div class="trail gap">
       <article>
         <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.18">0.25.18 · 27 Dec 2026</a>
         <h3>Play over the internet</h3>
-        <p>Host a game, click <strong>Invite friends</strong> and send the code. Your friend clicks <strong>Multiplayer → Paste invite code</strong> and is in the lobby. No account, no router settings, up to 8 lords. The same code brings back a player who dropped out. <a href="install/#online">What internet games share</a>. LAN games play as before. All players need 0.25.18.</p>
       </article>
       <article>
         <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.17">0.25.17 · 27 Dec 2026</a>
         <h3>Lord David crosses your moat</h3>
-        <p>Update Strong Hold first, then get <a href="lord-david/">David 2.6</a> in Extras and start a new skirmish. His slaves fill the moat, and the army goes in behind them. He brings armour against your archers, calls off an attack that gets stuck and fears you and your ally as one army. In the chat he answers freely in his role. LAN games have a new chat window, and your orders take effect sooner. All LAN players need 0.25.17.</p>
       </article>
       <article>
         <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.16">0.25.16 · 27 Dec 2026</a>
         <h3>Strong Hold speaks Polish</h3>
-        <p>Choose <a href="install/#language">Polski in Player Settings</a> and download the game’s own Polish text and voices from Steam. Your English files stay as they are. The translation comes from <a href="https://github.com/YannickAaron/Strong-Hold-source/pull/1">michalloska</a>, a player. The German download works again, too, and the main menu stops offering the same new game files over and over.</p>
       </article>
       <article>
         <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.15">0.25.15 · 26 Dec 2026</a>
         <h3>Choose your allies in a LAN game</h3>
-        <p>Every player and every AI lord has a seat at the round table now. The host clicks or drags one face onto another, and the two fight side by side. The host of a co-op mission can also restart it without everybody joining again. All LAN players need 0.25.15.</p>
       </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.14">0.25.14 · 26 Dec 2026</a>
-        <h3>Lord David gets greedy, builds a castle and remembers you</h3>
-        <p>Update Strong Hold first, then get <a href="lord-david/">David 2.5</a> in Extras and start a new skirmish. His first gold goes into his village now, he always knows how your attack on him would end, and then he turns his riches into one huge army. In longer matches he puts up a castle. He keeps a diary of the match: ask him what happened, who started it or why he burnt your farm. Dare him and he comes sooner. Insult him and peace gets dearer. All LAN players need 0.25.14.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.13">0.25.13 · 25 Dec 2026</a>
-        <h3>Write to Lord David and he will answer</h3>
-        <p>Update Strong Hold first, then get <a href="lord-david/">David 2.4</a> in Extras and start a new skirmish. Press Enter to write to him, or use his name in the LAN chat. He knows what goes on in the match. Pay his price and his army stays at home for five minutes; threaten him and he mans his walls. He farms the green land, puts out fires and burns houses you leave unguarded. All LAN players need 0.25.13.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.12">0.25.12 · 25 Dec 2026</a>
-        <h3>Leave your keep open and Lord David will come</h3>
-        <p>Update Strong Hold first, then get <a href="lord-david/">David 2.3</a> in Extras and start a new skirmish. He attacks as soon as he expects to win. If you fill your walls while his army is on the road, he may turn back for more men. Guards watch his far farms, and he tears down yours if nobody does. All LAN players need 0.25.12.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.11">0.25.11 · 24 Dec 2026</a>
-        <h3>Find a map and watch the final charge</h3>
-        <p>Scroll, search and filter maps in Skirmish, LAN and Sandbox. Choose Fits in the lobby to see maps with room for everyone. When the battle ends, the scores freeze and the winning army rushes any remaining enemy lords. Review the statistics or save the replay from the results panel. All LAN players need 0.25.11.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.10">0.25.10 · 24 Dec 2026</a>
-        <h3>Both routes up the hill stay open</h3>
-        <p>In King of the Hill, attacks and tunnellers can no longer destroy the fort’s stairs or landings. Both routes stay open after capture. Player-built walls still take damage. All LAN players need 0.25.10.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.9">0.25.9 · 24 Dec 2026</a>
-        <h3>Start where the host placed your shield</h3>
-        <p>In the LAN lobby, the host can drag a shield to an empty spot or onto another shield to swap places. Everyone sees the same layout, and the match starts with those positions. All players need 0.25.9.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.8">0.25.8 · 24 Dec 2026</a>
-        <h3>Check David’s AI under his name in Extras</h3>
-        <p>Open Extras → Custom lords to see whether Apple Intelligence is ready for English replies. Use “Check again” after enabling it. David uses written lines if the model is unavailable.</p>
-        <p>Local learning and replies start on unless you switched them off. Learning works independently of Apple Intelligence. Saving predictions for manual sharing stays off by default. <a href="install/#david">What stays on your Mac</a></p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.7">0.25.7 · 24 Dec 2026</a>
-        <h3>Give Lord David time and he’ll bring 150 soldiers</h3>
-        <p>Update Strong Hold first, then get <a href="lord-david/">David 2.2 Fund</a> in Extras. In a new conquest skirmish he tracks deliveries, repairs breaches and sells spare equipment to pay for his siege.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.6">0.25.6 · 23 Dec 2026</a>
-        <h3>Save your progress and check your own supplies</h3>
-        <p>Wait for the “Saved” message before quitting. It now appears when the save finishes writing. In King of the Hill, autosaves capture the score and the battlefield at the same moment.</p>
-        <p>Joining a LAN game? Building and wall previews now check your castle’s supplies. Campaign and Trail missions with an opening briefing stay paused until you press Start.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.5">0.25.5 · 22 Dec 2026</a>
-        <h3>Keep your troops selected through rapid orders</h3>
-        <p>With SH1 controls, moving the pointer slightly during a quick order keeps your group selected. Your troops head for the spot where you pressed. The game also responds sooner to input and updates the minimap faster.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.4">0.25.4 · 22 Dec 2026</a>
-        <h3>Place buildings immediately and see fast selections</h3>
-        <p>Pick a building and click the map straight away, even before the preview appears. If you finish a selection drag between frames, the outline appears briefly where you released. You can give orders immediately.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.3">0.25.3 · 22 Dec 2026</a>
-        <h3>Select troops with a quick click or drag</h3>
-        <p>Quick clicks and trackpad taps keep their original position when you move away. Fast selection boxes keep both corners, even if you press, drag and release within one frame. This works with SH1 and modern controls.</p>
-        <p><strong>Edge scrolling on Mac.</strong> Push Map Scrolling now recognizes fractional positions along the top and left edges of Retina displays. With Lock Cursor to Window enabled, scrolling continues when the game moves the pointer back inside the window.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.2">0.25.2 · 22 Dec 2026</a>
-        <h3>Report a problem from the game</h3>
-        <p>Choose <strong>Extras → Report a Problem</strong> or press <strong>Cmd+Shift+I</strong> to record. Mark a problem with <strong>Cmd+Shift+B</strong>. Press <strong>Cmd+Shift+I</strong> to finish, then choose Finder for private sharing or draft a public GitHub issue. <a href="install/#input-logs">What the log contains</a></p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.1">0.25.1 · 22 Dec 2026</a>
-        <h3>Report a missed click</h3>
-        <p>On Mac, press <strong>Cmd+Shift+I</strong> to start recording input. If selection or edge scrolling fails, press <strong>Cmd+Shift+B</strong> to mark it. Press <strong>Cmd+Shift+I</strong> again to save and show the file in Finder. <a href="install/#input-logs">What the log contains</a></p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.0">0.25.0 · 22 Dec 2026</a>
-        <h3>A smarter fight for the hill</h3>
-        <p>AI lords now weigh the score and enemy strength before sending reinforcements, keeping a reserve at home. The <a href="#hill">new scoreboard</a> shows who controls the hill and how long each side needs to win. On steep or cramped terrain the fight can move to open ground.</p>
-        <p><strong>Multiplayer:</strong> Outposts stop recruiting at your army limit and can replace losses. Everyone in the match needs 0.25.0.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.24.0">0.24.0 · 21 Dec 2026</a>
-        <h3>Less waiting in LAN battles</h3>
-        <p>Place a wall and see it immediately. Orders land sooner, quick taps select troops more reliably and the lobby now follows the host’s map. The new ping display helps you spot a slow connection. Streams and fires are quieter, too.</p>
-        <p><strong>Playing together?</strong> Everyone needs to update. 0.24.0 can’t join older builds.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.23.1">0.23.0–0.23.1 · 15–16 Dec 2026</a>
-        <h3>Hear your scribe in German</h3>
-        <p>The language switch arrived in 0.23.0. With 0.23.1 you can also <a href="install/#language">download German text and speech</a>. Free Build lets you place your first keep again, and clicking a good opens the right market listing.</p>
-      </article>
-      <article>
-        <a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.22.1">0.22.0–0.22.1 · 16 Nov 2026</a>
-        <h3>The Trail goes mobile</h3>
-        <p>The iPhone Builder brought touch controls to iPhone and iPad. On all three platforms, finishing a reloaded mission now unlocks the next one. For an older save, save again before winning so the game remembers the mission.</p>
-      </article>
-      <h3>Full release notes</h3>
+    </div>
+    <details class="gap">
+      <summary>Every version since October</summary>
       <details><summary>December · King of the Hill, LAN and languages</summary>
         <ul class="rel">
           <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.18">0.25.18</a></b><span class="d">27 Dec 2026</span><p>Play over the internet with an invite code: the host clicks Invite friends and sends the code, a friend clicks Paste invite code and is in the lobby. No account, no router settings, up to 8 lords. The same code brings back a player who dropped out and lets others watch. If the host of an internet game leaves, every player keeps the match as a save. LAN games play as before, and a joining player gets half as much data. Everyone in a multiplayer match needs 0.25.18.</p></li>
@@ -506,22 +313,16 @@
           <li><b><a href="https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.1.0">0.1.0</a></b><span class="d">20 Oct 2026</span><p>First release: the native engine and the first-start setup that gets your own copy of the game. Skirmish, campaigns, sandbox and LAN.</p></li>
         </ul>
       </details>
-      <p>In the main menu or Extras, choose <strong>Update</strong>, then <strong>Restart to update</strong>. Your saves and settings stay in place. <a href="https://github.com/YannickAaron/Strong-Hold/releases">All downloads →</a></p>
-    </div>
-  </section>
-  <section class="chapter start" id="first-start">
-    <h2>Ready to build?</h2>
-    <p>Apple Silicon · macOS 12 or later · About 9.5 GB free · Your Steam copy</p>
-    <div class="actions">
-      <a class="button" href="install/">Install Strong Hold</a>
-      <a class="button outline" href="install/#language">Switch languages</a>
-    </div>
-  </section>
+      <p>In the main menu or Extras, choose <strong>Update</strong>, then <strong>Restart to update</strong>. Your saves and settings stay in place.</p>
+    </details>
+  </div>
+</section>
 </main>
 <footer id="privacy">
   <div class="wrap">
-    <p><a href="install/#privacy">Privacy &amp; files</a> · <a href="https://github.com/YannickAaron/Strong-Hold">GitHub</a> · <a href="https://github.com/YannickAaron/Strong-Hold-source">Source code (excluding simulation)</a> · <a href="https://github.com/YannickAaron/Strong-Hold/issues">Report an issue</a></p>
-    <p>Strong Hold is a free, non-commercial fan project, unaffiliated with Firefly Studios. Stronghold and Stronghold Crusader are trademarks of Firefly Studios. The app includes no game files. DepotDownloader © SteamRE, GPL-2.0. <a href="cinzel-OFL.txt">Cinzel licence</a>.</p>
+    <p><strong>A free fan project. No game files are included.</strong>Not made, endorsed or sponsored by Firefly Studios. Stronghold and Stronghold Crusader are trademarks of Firefly Studios, and the game art in the pictures is theirs. You need your own copy of the game.</p>
+    <p><a href="install/#privacy">Privacy &amp; files</a> · <a href="#releases">Changelog</a> · <a href="https://github.com/YannickAaron/Strong-Hold">GitHub</a> · <a href="https://github.com/YannickAaron/Strong-Hold-source">Source code (excluding simulation)</a> · <a href="https://github.com/YannickAaron/Strong-Hold/issues">Report a problem</a></p>
+    <p>DepotDownloader © SteamRE, GPL-2.0. <a href="cinzel-OFL.txt">Cinzel licence</a>.</p>
   </div>
 </footer>
 </body>
