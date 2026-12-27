@@ -20,11 +20,26 @@ The original music, familiar lords and one more mission before bed.</p>
 
 [![King of the Hill: red troops have captured the fort](docs/img/hill.jpg)](https://yannickaaron.github.io/Strong-Hold/#hill)
 
-In a skirmish or LAN lobby, click **Mode → King of the Hill**. Drive the guards out and hold the ring. Your team earns **one point per game second** while you’re alone. One enemy inside stops the clock. Hold for **20 seconds** to claim the fort and put your archers above the fight. First to 180, 300 or 600 wins.
+Switch it on under **Extras → Mods**, or click the **Mods** line in a skirmish or LAN lobby. Drive the guards out and hold the ring. Your team earns **one point per game second** while you’re alone. One enemy inside stops the clock. Hold for **20 seconds** to claim the fort and put your archers above the fight. First to 180, 300 or 600 wins.
 
-**[▶ Watch the fort change hands](https://yannickaaron.github.io/Strong-Hold/img/hill.mp4) · [▶ Watch the Rat take the hill](https://yannickaaron.github.io/Strong-Hold/img/hill-ai.mp4) · [See the mode picker](docs/img/hill-mode.jpg)**
+**[▶ Watch the fort change hands](https://yannickaaron.github.io/Strong-Hold/img/hill.mp4) · [▶ Watch the Rat take the hill](https://yannickaaron.github.io/Strong-Hold/img/hill-ai.mp4) · [See the Mods page](docs/img/mods.jpg)**
 
 Look for your score in gold. **Hold to win** shows how long you still need to control the hill uncontested. Use **−** to shrink the scoreboard and **+** to expand it.
+
+## Mods
+
+[![Building Interiors by Lionbanner: the great keep with its front open, a hall, a bedroom and people at work](docs/img/rooms.jpg)](docs/img/rooms.jpg)
+
+**Extras → Mods** has a switch for each one. With all of them off, the game follows the original’s rules.
+
+| Mod | What it does | Made by |
+|---|---|---|
+| **[Building Interiors](https://yannickaaron.github.io/Strong-Hold/interiors/)** | Rest the mouse on a keep, tower, gatehouse, church, barracks or house and it opens. Only you see it, no rule changes. Needs a mouse, so it isn’t on iPhone and iPad | **[Lionbanner](https://zoltron-tech.github.io/lionbanner/)** · [all his mods](https://github.com/adilqayyum/CrusaderDE-Enhanced) |
+| **[King of the Hill](https://yannickaaron.github.io/Strong-Hold/king-of-the-hill/)** | Hold the fort in the middle to score | Strong Hold |
+| **[Sassanid Knight](https://yannickaaron.github.io/Strong-Hold/sassanid-knight/)** | A new stable, and a lancer whose first hit after a six-tile charge does double damage | Strong Hold |
+| **Competitive Start** | Every human player starts with 100 wood, 100 bread and no gold | Strong Hold |
+
+Building Interiors is Lionbanner’s work, used with his permission. None of his files are in Strong Hold: when you click **Get**, the app downloads them from his GitHub page (65 MB) and converts them on your Mac.
 
 ## Multiplayer built for a long siege
 
@@ -39,9 +54,9 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 ## Beyond the original
 
-| [![Lord David](docs/lord-david/poster.jpg)](https://yannickaaron.github.io/Strong-Hold/lord-david/) | [![Competitive Start and the optional Sassanid Knight](docs/img/rules.jpg)](docs/img/rules.jpg) |
+| [![Lord David](docs/lord-david/poster.jpg)](https://yannickaaron.github.io/Strong-Hold/lord-david/) | [![The Mods page with its switches](docs/img/mods.jpg)](docs/img/mods.jpg) |
 |---|---|
-| **[Meet Lord David von Lindschied](https://yannickaaron.github.io/Strong-Hold/lord-david/)**, a lord you can talk to. A neural network tells him whether he can beat you, he remembers how you fight, and he sells peace for a price. Get custom lords and maps in Extras or import a lord from ZIP. | **Pick your rules.** Extended adds the Sassanid Stable and a knight whose first hit after a six-tile charge does double damage. Competitive Start gives each human 100 wood, 100 bread and no gold. |
+| **[Meet Lord David von Lindschied](https://yannickaaron.github.io/Strong-Hold/lord-david/)**, a lord you can talk to. A neural network tells him whether he can beat you, he remembers how you fight, and he sells peace for a price. Get custom lords and maps in Extras or import a lord from ZIP. | **Pick your rules** under Extras → Mods. Sassanid Knight adds the Sassanid Stable and a knight whose first hit after a six-tile charge does double damage. Competitive Start gives each human 100 wood, 100 bread and no gold. |
 
 - **Talk to Lord David.** Press Enter in a skirmish, or use his name in the LAN chat. He understands English and German, on supported Macs with the help of Apple’s on-device language model, and [what you write changes what he does](https://yannickaaron.github.io/Strong-Hold/lord-david/#talk).
 - **Command your army.** Pull one soldier from a group, filter by troop type and send reinforcements to separate rally flags.
@@ -51,6 +66,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 - **[Play on iPhone & iPad](https://yannickaaron.github.io/Strong-Hold/ios/)** with touch controls and the Mac iPhone Builder.
 
 ## Release history
+
+**[0.25.20](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.20) · Look inside your buildings.** Open **Extras → Mods**, click **Get** next to Building Interiors and rest the mouse on a building in your next game. The mod is by [Lionbanner](https://zoltron-tech.github.io/lionbanner/). The same page switches King of the Hill, the Sassanid Knight and the Competitive Start, and remembers them. Turning a large map no longer stutters as it did. Works in multiplayer games with 0.25.19.
 
 **[0.25.19](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.19) · Lord David 2.7.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new skirmish. A large fortress no longer keeps him out for good: he brings trebuchets that outrange your ballistas, then catapults, and storms when enough of your archers have fallen. Where men alone will do, he still rushes. Ride out against his engines. All players need **0.25.19**.
 
@@ -103,6 +120,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.20](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.20) | 27 Dec 2026 | Look inside your buildings: rest the mouse on a keep, tower, gatehouse, church, barracks or house and it opens, with people at work and fires burning, from every side of the map. The mod Building Interiors is by Lionbanner, and Extras → Mods gets it from his GitHub page. The new Mods page also switches King of the Hill, the Sassanid Knight and the Competitive Start, and the game remembers your choice. Turning the map is about six times faster on the largest maps. Fix: ticking a mute box in the LAN chat no longer undoes trail and campaign progress made since the app started. Works in multiplayer games with 0.25.19. |
 | [0.25.19](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.19) | 27 Dec 2026 | Lord David 2.7 besieges your fortress. If you have thirty archers or more and his men alone have no fair chance, he builds trebuchets that outrange the ballista on your tower, then catapults, and storms when enough of your archers have fallen. Where men alone will do, he still rushes, now a little faster. A second neural network judges the castles of players: it sees the archers along the road, your moat and your allies. Ride out against his engines. Everyone in a multiplayer match needs 0.25.19. |
 | [0.25.18](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.18) | 27 Dec 2026 | Play over the internet with an invite code: the host clicks Invite friends and sends the code, a friend clicks Paste invite code and is in the lobby. No account, no router settings, up to 8 lords. The same code brings back a player who dropped out and lets others watch. If the host of an internet game leaves, every player keeps the match as a save. LAN games play as before, and a joining player gets half as much data. Everyone in a multiplayer match needs 0.25.18. |
 | [0.25.17](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.17) | 27 Dec 2026 | Lord David 2.6 crosses your moat: slaves fill it while his army waits for them. Archers on your walls and a failed attack make him bring armour along with the assassins, and an army that gets stuck goes home. He sees fire on his way and fears two allied players as one army. In the chat he answers freely in his role, and he learns from LAN games, too. LAN games have a new chat window and orders take effect sooner. Everyone in a LAN match needs 0.25.17. |
@@ -201,6 +219,9 @@ Firefly Studios, or anyone with a concern about this project: please
 The app includes [DepotDownloader](https://github.com/SteamRE/DepotDownloader) 3.4.0 by SteamRE, licensed GPL-2.0;
 its licence is inside the app (`Contents/Resources/LICENSE-DepotDownloader.txt`) and its source is at
 https://github.com/SteamRE/DepotDownloader/tree/DepotDownloader_3.4.0 (also attached to every release).
+
+The mod Building Interiors is the work of [Lionbanner](https://zoltron-tech.github.io/lionbanner/). None of its files are in the app: it downloads them
+from his GitHub page when you click Get and converts them on your Mac.
 
 Internet games use [iroh](https://github.com/n0-computer/iroh) by number 0 (MIT / Apache-2.0) and its public relay servers.
 The app also includes other open-source Rust libraries and libvpx; their licences are in
