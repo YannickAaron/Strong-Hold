@@ -32,8 +32,9 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 |---|---|
 | **[▶ See LAN play](https://yannickaaron.github.io/Strong-Hold/img/lan.mp4)** · Buildings show up immediately. Hover over your ping to check each connection. | **Fight side by side.** Play co-op trails, chat privately or by team, send insults and change speed or pause for everyone. |
 
-- Host or join on the same local network. Custom maps travel with the lobby. Spectators can join a running game without taking a player slot.
-- Drop out and rejoin. If the host leaves, another player takes over. Save the match and finish it another evening.
+- **Play over the internet with an invite code.** Host a game, click **Invite friends** and send the code. Your friend clicks **Multiplayer → Paste invite code**. No account, no router settings, nothing else to install.
+- Or host and join on the same local network. Custom maps travel with the lobby. Spectators can join a running game without taking a player slot.
+- Drop out and rejoin. If the host leaves a local game, another player takes over; in an internet game every player keeps the match as a save to host again. Save the match and finish it another evening.
 - Use the **same version** on every Mac. Steam matchmaking isn’t supported.
 
 ## Beyond the original
@@ -50,6 +51,8 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 - **[Play on iPhone & iPad](https://yannickaaron.github.io/Strong-Hold/ios/)** with touch controls and the Mac iPhone Builder.
 
 ## Release history
+
+**[0.25.18](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.18) · Play over the internet.** Host a game, click **Invite friends** and send the code. Your friend clicks **Multiplayer → Paste invite code** and is in the lobby. No account, no router settings, up to 8 lords. The same code brings back a player who dropped out. LAN games play as before. All players need **0.25.18**.
 
 **[0.25.17](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.17) · Lord David 2.6.** Update Strong Hold first, then get [David](https://yannickaaron.github.io/Strong-Hold/lord-david/) in Extras and start a new skirmish. A moat no longer stops him: his slaves fill it, and the army goes in behind them. He brings armour against your archers, calls off an attack that gets stuck and fears you and your ally as one army. In the chat he answers freely in his role. LAN games have a new chat window. All LAN players need **0.25.17**.
 
@@ -98,6 +101,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.18](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.18) | 27 Dec 2026 | Play over the internet with an invite code: the host clicks Invite friends and sends the code, a friend clicks Paste invite code and is in the lobby. No account, no router settings, up to 8 lords. The same code brings back a player who dropped out and lets others watch. If the host of an internet game leaves, every player keeps the match as a save. LAN games play as before, and a joining player gets half as much data. Everyone in a multiplayer match needs 0.25.18. |
 | [0.25.17](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.17) | 27 Dec 2026 | Lord David 2.6 crosses your moat: slaves fill it while his army waits for them. Archers on your walls and a failed attack make him bring armour along with the assassins, and an army that gets stuck goes home. He sees fire on his way and fears two allied players as one army. In the chat he answers freely in his role, and he learns from LAN games, too. LAN games have a new chat window and orders take effect sooner. Everyone in a LAN match needs 0.25.17. |
 | [0.25.16](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.16) | 27 Dec 2026 | Strong Hold speaks Polish: pick Polski in Player Settings and download the game’s Polish text and voices from Steam. The German download now really fetches German, and your English game files stay as they are. The main menu no longer offers the same new game files again after every download. Works in LAN games with 0.25.15. |
 | [0.25.15](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.15) | 26 Dec 2026 | Teams work in LAN games: every player and every AI lord has a seat at the round table, and the host allies them by clicking or dragging one face onto another. Guests can look at the table. The host of a co-op mission can restart it without everybody joining again. Everyone in a LAN match needs 0.25.15. |
@@ -195,5 +199,6 @@ The app includes [DepotDownloader](https://github.com/SteamRE/DepotDownloader) 3
 its licence is inside the app (`Contents/Resources/LICENSE-DepotDownloader.txt`) and its source is at
 https://github.com/SteamRE/DepotDownloader/tree/DepotDownloader_3.4.0 (also attached to every release).
 
-The app also includes open-source Rust libraries and libvpx; their licences are in
+Internet games use [iroh](https://github.com/n0-computer/iroh) by number 0 (MIT / Apache-2.0) and its public relay servers.
+The app also includes other open-source Rust libraries and libvpx; their licences are in
 `Contents/Resources/THIRD-PARTY-NOTICES.txt` inside the app.

@@ -104,6 +104,13 @@
         <p>The app checks GitHub daily and on request for releases, custom lords and maps. GitHub sees your IP address and app version. Downloads start when you choose Get or Update. The app checks published SHA-256 hashes before installation.</p>
         <p>LAN hosting and joining use UDP port 47777 for discovery and TCP 47778 for play.</p>
       </details>
+      <details id="online">
+        <summary>Internet games by invite code</summary>
+        <p>The app goes online for this only when you click <strong>Invite friends</strong> or use an invite code. It uses <a href="https://github.com/n0-computer/iroh">iroh</a>, an open-source library built into the app, and the public servers of its makers, number 0.</p>
+        <p>All game data, your player name and the chat are encrypted from end to end between the players. If two computers can’t connect directly, one of iroh’s relay servers passes the encrypted data on.</p>
+        <p>Players in the same game can see each other’s IP address. iroh’s servers see your IP address, when you play and how much data passes through, not its content. While a game is open, its code and the relay server it uses are listed in iroh’s address service, without your IP address.</p>
+        <p>Whoever has the code can join the game or watch it, so only send it to people you want to play with. Each game gets a new code, and the code stops working when the game ends.</p>
+      </details>
       <details id="input-logs">
         <summary>Optional diagnostic logs and GitHub reports</summary>
         <p>Choose <strong>Extras → Report a Problem</strong> or press <strong>Cmd+Shift+I</strong> in a game. Mark the problem with <strong>Cmd+Shift+B</strong>, then press <strong>Cmd+Shift+I</strong> to finish. Recording also stops when you quit, after two minutes or at about 16 MiB. Use Help → Show Latest Diagnostic Log to find it later.</p>
