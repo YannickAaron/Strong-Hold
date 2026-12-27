@@ -34,7 +34,7 @@ Look for your score in gold. **Hold to win** shows how long you still need to co
 
 | Mod | What it does | Made by |
 |---|---|---|
-| **[Building Interiors](https://yannickaaron.github.io/Strong-Hold/interiors/)** | Rest the mouse on a keep, tower, gatehouse, church, barracks or house and it opens. Only you see it, no rule changes. Needs a mouse, so it isn’t on iPhone and iPad | **[Lionbanner](https://zoltron-tech.github.io/lionbanner/)** · [all his mods](https://github.com/adilqayyum/CrusaderDE-Enhanced) |
+| **[Building Interiors](https://zoltron-tech.github.io/lionbanner/#interiors)** | Rest the mouse on a keep, tower, gatehouse, church, barracks or house and it opens. Only you see it, no rule changes. Needs a mouse, so it isn’t on iPhone and iPad | **[Lionbanner](https://zoltron-tech.github.io/lionbanner/)** · [all his mods](https://github.com/adilqayyum/CrusaderDE-Enhanced) |
 | **[King of the Hill](https://yannickaaron.github.io/Strong-Hold/king-of-the-hill/)** | Hold the fort in the middle to score | Strong Hold |
 | **[Sassanid Knight](https://yannickaaron.github.io/Strong-Hold/sassanid-knight/)** | A new stable, and a lancer whose first hit after a six-tile charge does double damage | Strong Hold |
 | **Competitive Start** | Every human player starts with 100 wood, 100 bread and no gold | Strong Hold |
