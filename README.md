@@ -1,12 +1,14 @@
 <h1 align="center">Strong Hold</h1>
-<p align="center"><b>Stronghold Crusader: Definitive Edition, native on Apple Silicon.</b><br>
+<p align="center"><b>Stronghold Crusader: Definitive Edition, native on Apple Silicon and Linux.</b><br>
 The original music, familiar lords and one more mission before bed.</p>
 
-<p align="center"><a href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg"><b>Download for Mac</b></a> · <a href="https://yannickaaron.github.io/Strong-Hold/install/">Install &amp; Steam guide</a> · <a href="https://yannickaaron.github.io/Strong-Hold/install/#language">Switch languages</a> · <a href="https://yannickaaron.github.io/Strong-Hold/ios/">iPhone &amp; iPad</a> · <a href="https://yannickaaron.github.io/Strong-Hold/">Website &amp; videos</a></p>
+<p align="center"><a href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold.dmg"><b>Download for Mac</b></a> · <a href="https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold-x86_64.AppImage"><b>Download for Linux (beta)</b></a> · <a href="https://yannickaaron.github.io/Strong-Hold/install/">Install &amp; Steam guide</a> · <a href="https://yannickaaron.github.io/Strong-Hold/install/#language">Switch languages</a> · <a href="https://yannickaaron.github.io/Strong-Hold/ios/">iPhone &amp; iPad</a> · <a href="https://yannickaaron.github.io/Strong-Hold/">Website &amp; videos</a></p>
 
 [![A walled castle overlooking the sea, running in Strong Hold on Mac](docs/img/castle.jpg)](https://yannickaaron.github.io/Strong-Hold/#video)
 
 **Free, unofficial fan port.** You need an M1 or newer Mac, macOS 12+, about 9.5 GB free and your own [Definitive Edition on Steam](https://store.steampowered.com/app/3024040/). Use an existing installation or sign in to Steam during setup. No Windows, CrossOver or Mac Steam client required.
+
+**Linux beta.** [Download the AppImage](https://github.com/YannickAaron/Strong-Hold/releases/latest/download/Strong-Hold-x86_64.AppImage), allow it to run as a program and open it. Install the Definitive Edition with Steam on the same computer first. You need a 64-bit Intel or AMD PC, a graphics driver with Vulkan and a system as new as Ubuntu 22.04. It has only run on a virtual PC so far: [tell us how it runs on yours](https://github.com/YannickAaron/Strong-Hold/issues). [How to install it](https://yannickaaron.github.io/Strong-Hold/install/#linux)
 
 ## What carries over 1:1
 
