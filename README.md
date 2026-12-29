@@ -66,13 +66,15 @@ Building Interiors is Lionbanner’s work, used with his permission. None of his
 
 [![King of the Hill: red troops have captured the fort](docs/img/hill.jpg)](https://yannickaaron.github.io/Strong-Hold/king-of-the-hill/)
 
-Switch it on under **Extras → Mods**, or click the **Mods** line in a skirmish or LAN lobby. Drive the guards out and hold the ring. Your team earns **one point per game second** while you’re alone. One enemy inside stops the clock. Hold for **20 seconds** to claim the fort and put your archers above the fight. First to 180, 300 or 600 wins.
+Switch it on under **Extras → Mods**, then click **Mode** in a skirmish or LAN lobby to pick the length of the game. Conquest plays without the hill. Drive the guards out and hold the ring. Your team earns **one point per game second** while you’re alone. One enemy inside stops the clock. Hold for **20 seconds** to claim the fort and put your archers above the fight. First to 180, 300 or 600 wins.
 
 **[▶ Watch the fort change hands](https://yannickaaron.github.io/Strong-Hold/img/hill.mp4) · [▶ Watch the Rat take the hill](https://yannickaaron.github.io/Strong-Hold/img/hill-ai.mp4) · [See the Mods page](docs/img/mods.jpg)**
 
 Look for your score in gold. **Hold to win** shows how long you still need to control the hill uncontested. Use **−** to shrink the scoreboard and **+** to expand it.
 
 ## Release history
+
+**[0.25.21](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.21) · A tidier game setup.** Switch mods under **Extras → Mods**; the setup screen no longer lists them. With King of the Hill on, click **Mode** there for Conquest, Short, Normal or Long. The game remembers your pick. Works in multiplayer games with 0.25.19 and 0.25.20.
 
 **[0.25.20](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.20) · New mod: look inside your buildings.** Open **Extras → Mods**, click **Get** next to Building Interiors and rest the mouse on a building in your next game. The mod is by [Lionbanner](https://zoltron-tech.github.io/lionbanner/). The same page switches King of the Hill, the Sassanid Knight and the Competitive Start, and remembers them. Turning a large map no longer stutters as it did. Works in multiplayer games with 0.25.19.
 
@@ -127,6 +129,7 @@ Choose **Update → Restart to update** from the main menu or Extras. Your saves
 
 | Version | Date | What's new |
 |---|---|---|
+| [0.25.21](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.21) | 29 Dec 2026 | Mods are switched in one place, Extras → Mods, and the game setup no longer lists them. With King of the Hill on, the setup offers the mode: click it for Conquest, Short, Normal or Long, and the game remembers your pick. In multiplayer the host switches mods before hosting, and guests see the mode. Works in multiplayer games with 0.25.19 and 0.25.20. |
 | [0.25.20](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.20) | 27 Dec 2026 | Look inside your buildings: rest the mouse on a keep, tower, gatehouse, church, barracks or house and it opens, with people at work and fires burning, from every side of the map. The mod Building Interiors is by Lionbanner, and Extras → Mods gets it from his GitHub page. The new Mods page also switches King of the Hill, the Sassanid Knight and the Competitive Start, and the game remembers your choice. Turning the map is about six times faster on the largest maps. Fix: ticking a mute box in the LAN chat no longer undoes trail and campaign progress made since the app started. Works in multiplayer games with 0.25.19. |
 | [0.25.19](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.19) | 27 Dec 2026 | Lord David 2.7 besieges your fortress. If you have thirty archers or more and his men alone have no fair chance, he builds trebuchets that outrange the ballista on your tower, then catapults, and storms when enough of your archers have fallen. Where men alone will do, he still rushes, now a little faster. A second neural network judges the castles of players: it sees the archers along the road, your moat and your allies. Ride out against his engines. Everyone in a multiplayer match needs 0.25.19. |
 | [0.25.18](https://github.com/YannickAaron/Strong-Hold/releases/tag/v0.25.18) | 27 Dec 2026 | Play over the internet with an invite code: the host clicks Invite friends and sends the code, a friend clicks Paste invite code and is in the lobby. No account, no router settings, up to 8 lords. The same code brings back a player who dropped out and lets others watch. If the host of an internet game leaves, every player keeps the match as a save. LAN games play as before, and a joining player gets half as much data. Everyone in a multiplayer match needs 0.25.18. |
